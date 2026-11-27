@@ -2467,16 +2467,17 @@ setTimeout(init,30);
 }
 </script>
 <script>
-(()=>{if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
+(()=>{if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B='../';
 let reload=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reload)return;reload=true;location.reload()});
 function banner(w){if(document.getElementById('swUpd'))return;const b=document.createElement('button');b.id='swUpd';b.textContent='Neue Version verfügbar – tippen zum Laden';
 b.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;padding:12px 18px;border:0;border-radius:14px;background:#e8a04a;color:#1b1408;font:700 15px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4)';
 b.onclick=()=>{b.textContent='Lade …';w.postMessage('skip')};document.body.appendChild(b)}
-window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting&&navigator.serviceWorker.controller)banner(r.waiting);
-r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)banner(w)})});
-setInterval(()=>r.update().catch(()=>{}),30*60*1000)}).catch(()=>{})})})();
+window.addEventListener('load',async()=>{try{
+ for(const r of await navigator.serviceWorker.getRegistrations())if(/\/wildnis[12]\/$/.test(r.scope))await r.unregister();
+ const r=await navigator.serviceWorker.register(B+'sw.js',{scope:B});
+ if(r.waiting&&navigator.serviceWorker.controller)banner(r.waiting);
+ r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)banner(w)})});
+ setInterval(()=>r.update().catch(()=>{}),30*60*1000)}catch(e){}})})();
 </script>
 </body>
 </html>
-
-<!-- build 2026-11-27b -->

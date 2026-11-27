@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wildnis">
+<meta name="theme-color" content="#1b2418">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <title>Wildnis</title>
 <style>
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(#2a3a26,#121a10);color:#f2ead8;font-family:system-ui,sans-serif;padding:24px;box-sizing:border-box}
@@ -14,4 +22,17 @@ p{opacity:.7;font-size:13px;text-align:center;max-width:340px}
 <a href="wildnis2/">Wildnis II<small>Thriller im Bergtal</small></a>
 <a class="alt" href="wildnis1/">Wildnis<small>Das Original</small></a>
 <p>Tipp: Spiel öffnen → Teilen → „Zum Home-Bildschirm“ – dann startet es im Vollbild.</p>
+<script>
+(()=>{if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B='./';
+let reload=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reload)return;reload=true;location.reload()});
+function banner(w){if(document.getElementById('swUpd'))return;const b=document.createElement('button');b.id='swUpd';b.textContent='Neue Version verfügbar – tippen zum Laden';
+b.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;padding:12px 18px;border:0;border-radius:14px;background:#e8a04a;color:#1b1408;font:700 15px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4)';
+b.onclick=()=>{b.textContent='Lade …';w.postMessage('skip')};document.body.appendChild(b)}
+window.addEventListener('load',async()=>{try{
+ for(const r of await navigator.serviceWorker.getRegistrations())if(/\/wildnis[12]\/$/.test(r.scope))await r.unregister();
+ const r=await navigator.serviceWorker.register(B+'sw.js',{scope:B});
+ if(r.waiting&&navigator.serviceWorker.controller)banner(r.waiting);
+ r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)banner(w)})});
+ setInterval(()=>r.update().catch(()=>{}),30*60*1000)}catch(e){}})})();
+</script>
 </body></html>
