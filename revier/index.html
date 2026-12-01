@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Revier">
+<meta name="theme-color" content="#0d1a13">
+<title>Revier – Kartenspiel der Wildnis</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm und lebendig wie ein illustrierter Naturführer
+   IDEA: Karten wie Bildtafeln eines Bestimmungsbuchs, das Spielfeld eine Lichtung im Lauf der Jahreszeiten
+   PICTURE: gemalte Biom-Landschaften auf jeder Karte, Morgenrot-Panorama im Titel
+   COLOUR and TYPE: Nachtwaldgrün, Pergament, Gold; Alegreya SC für Namen, Alegreya Sans für Text
+   LAYOUT: Spielfeld füllt den Schirm; Hochformat gestapelt, Querformat mit Anführer-Spalte */
+:root{--bg:#0d1a13;--parch:#f4ead0;--ink:#231c10;--gold:#e6b94f;--gold2:#a87a22;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--cw:100px;--mw:80px;--hs:80px;--handH:100px;--sideW:200px;--selS:1.6;--lift:40px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--parch);font:16px/1.45 "Alegreya Sans",-apple-system,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;margin:0;line-height:1.05;font-weight:700;text-wrap:balance}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1;font-style:normal}
+svg.bgs{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bg{position:fixed;inset:0;z-index:0}
+#titleScene{position:absolute;inset:0;width:100%;height:100%}
+#seasonBg{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+body.ingame #seasonBg{opacity:1}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s}
+.sl.on{opacity:1}
+.s0{background:radial-gradient(ellipse 85% 60% at 50% 50%,#3f7647 0%,#1b3a23 55%,#0a160d 100%)}
+.s1{background:radial-gradient(ellipse 85% 60% at 50% 45%,#7f8c35 0%,#34461b 55%,#10170a 100%)}
+.s2{background:radial-gradient(ellipse 85% 60% at 50% 50%,#8d5626 0%,#422812 55%,#140c06 100%)}
+.s3{background:radial-gradient(ellipse 85% 60% at 50% 50%,#5c819b 0%,#223a4d 55%,#09121a 100%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.scr{position:fixed;inset:0;z-index:2;display:none;flex-direction:column;padding:calc(var(--sat) + 10px) calc(var(--sar) + 12px) calc(var(--sab) + 10px) calc(var(--sal) + 12px)}
+.scr.on{display:flex}
+.panel{background:linear-gradient(#0d1a13f0,#0b1610f5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 1.4em;border-radius:14px;background:linear-gradient(#f6d985,#d29d36 55%,#b07a1e);color:#2a1b04;font:700 1.12rem/1 "Alegreya SC",Georgia,serif;box-shadow:inset 0 1px 0 #fff8,0 4px 0 #6e4a10,0 8px 18px #0009;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff8,0 1px 0 #6e4a10,0 4px 10px #0009}
+.btn.alt{background:linear-gradient(#5d9a5f,#2f6338);color:var(--parch);box-shadow:inset 0 1px 0 #fff4,0 4px 0 #173a20,0 8px 18px #0009}
+.btn.ghost{background:#ffffff16;color:var(--parch);box-shadow:inset 0 0 0 1px #ffffff35}
+.btn.sm{min-height:40px;font-size:1rem;padding:0 1em}
+.btn:disabled{filter:grayscale(1) brightness(.7);pointer-events:none}
+
+/* Titel */
+#s-title{align-items:center;justify-content:space-between;text-align:center}
+#s-title::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#0d1a13cc 85%);pointer-events:none}
+.logo-wrap{position:relative;margin-top:clamp(8px,5vh,60px)}
+.logo{font:800 clamp(64px,15vw,156px)/.9 "Alegreya SC",Georgia,serif;letter-spacing:.03em;background:linear-gradient(#fff6d6,#f0c86a 55%,#b9821f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #3a2508) drop-shadow(0 12px 24px #000a)}
+.tag{font:italic 500 clamp(17px,2.4vw,24px)/1.2 "Alegreya Sans",sans-serif;color:#fff2d0;text-shadow:0 2px 8px #000c;margin:.4em 0 0}
+.menu{position:relative;display:grid;gap:12px;width:min(340px,86vw);margin-bottom:clamp(6px,3vh,36px)}
+.prog{position:relative;font-size:14px;color:#fff2d0cc;margin-top:4px}
+@media (orientation:landscape) and (max-height:560px){.menu{grid-template-columns:1fr 1fr 1fr;width:min(640px,86vw)}.logo{font-size:clamp(50px,15vh,96px)}.btn{min-height:44px}}
+.birds{animation:fly 40s linear infinite}
+@keyframes fly{from{transform:translate(-300px,330px)}to{transform:translate(1900px,170px)}}
+
+/* allgemeine Panels */
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex:none}
+.bar h2{font-size:clamp(22px,4vw,34px);flex:1}
+.bk{width:46px;height:46px;border-radius:50%;background:#ffffff18;display:grid;place-items:center;flex:none;font-size:22px}
+.bk svg{width:22px;height:22px;fill:currentColor}
+.scroll-y{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+.pill{background:#ffffff1c;border-radius:999px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.wrap{max-width:1100px;margin:0 auto;width:100%}
+.lead{max-width:68ch;opacity:.9;margin:0 0 16px;font-size:17px}
+
+/* Story */
+.chs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));padding-bottom:20px}
+.ch{position:relative;height:150px;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 6px 18px #0009,inset 0 0 0 2px #ffffff22}
+.ch .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0d1a13f0 0%,#0d1a1399 55%,#0d1a1320)}
+.ch .fe{position:absolute;right:14px;bottom:10px;font-size:82px;filter:drop-shadow(0 6px 8px #0009)}
+.ch .ct{position:absolute;left:18px;top:14px;right:112px}
+.ch .k{font-size:14px;color:var(--gold);font-weight:800}
+.ch h3{font-size:25px;margin:.12em 0 .1em}
+.ch .s{opacity:.85;font-size:15px}
+.ch .st{position:absolute;left:18px;bottom:12px;font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px;background:#000a}
+.ch.done .st{background:#2f6338}
+.ch.locked{filter:grayscale(.9) brightness(.55)}
+.ch.next{box-shadow:0 0 0 3px var(--gold),0 0 26px #e6b94f88,0 6px 18px #0009}
+
+/* Setup */
+h3.sec{font-size:22px;margin:6px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0 22px}
+.tile{position:relative;height:132px;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 4px 12px #0008,inset 0 0 0 2px #ffffff1c}
+.tile .shade{position:absolute;inset:0;background:linear-gradient(#0000 20%,#0d1a13f0)}
+.tile .fe{position:absolute;right:8px;top:6px;font-size:48px;filter:drop-shadow(0 4px 6px #0008)}
+.tile .tt{position:absolute;left:10px;right:10px;bottom:8px}
+.tile b{font:700 18px/1.1 "Alegreya SC",Georgia,serif;display:block}
+.tile small{font-size:13px;opacity:.88;display:block;line-height:1.25}
+.tile.sel{box-shadow:0 0 0 3px var(--gold),0 0 18px #e6b94f99}
+.tile.off{filter:grayscale(1) brightness(.55)}
+.seg{display:inline-flex;background:#ffffff14;border-radius:14px;padding:4px;gap:4px;margin:10px 0 18px}
+.seg button{min-height:44px;padding:0 18px;border-radius:10px;font-weight:800}
+.seg button.on{background:var(--gold);color:#2a1b04}
+.foot{display:flex;justify-content:center;padding-top:10px;flex:none}
+
+/* Biome */
+.b-wald{--f1:#5c9852;--f2:#22462a}.b-savanne{--f1:#d58f3c;--f2:#7a4416}.b-ozean{--f1:#3190c2;--f2:#123f63}
+.b-arktis{--f1:#a9d6ef;--f2:#4a7a9f}.b-wueste{--f1:#e2b266;--f2:#8a5a26}.b-natur{--f1:#8d91ab;--f2:#3c4058}
+
+/* Karte */
+.card{--u:calc(var(--cw)/10);font-size:var(--u);width:10em;height:14em;position:relative;border-radius:.9em;padding:.4em;display:flex;flex-direction:column;background:linear-gradient(155deg,var(--f1),var(--f2));box-shadow:0 .25em .7em #000a,inset 0 0 0 .12em #ffffff38;color:var(--ink);flex:none;text-align:left}
+.card .art{position:relative;height:7.1em;border-radius:.6em;overflow:hidden;box-shadow:inset 0 0 0 .1em #0006;flex:none}
+.card .art .emo{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-size:4.4em;filter:drop-shadow(0 .05em .04em #0008)}
+.card .nm{position:relative;z-index:1;margin:-.75em .15em 0;background:linear-gradient(#fdf6e1,#e8d6a6);border-radius:.4em;padding:.3em .3em .25em;text-align:center;font:700 .98em/1.05 "Alegreya SC",Georgia,serif;box-shadow:0 .12em .25em #0007;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.card .tl{font-size:.56em;text-align:center;color:#fff;opacity:.92;margin:.42em 0 .28em;flex:none;font-weight:800;letter-spacing:.02em;text-shadow:0 1px 2px #0008}
+.card .tx{flex:1;background:linear-gradient(#f7eed6,#ead9b0);border-radius:.5em;padding:.35em .45em 1.1em;font-size:.68em;line-height:1.17;text-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .tx b{font-weight:800}
+.bdg{position:absolute;width:2.5em;height:2.5em;display:grid;place-items:center;z-index:3;box-shadow:0 .1em .3em #0009,inset 0 0 0 .1em #ffffff55}
+.bdg .num{font:800 1.35em/1 "Alegreya Sans",sans-serif;color:#fff;text-shadow:0 .07em 0 #000a,0 0 .25em #0008}
+.num.up{color:#c4ff9c}.num.down{color:#ffb8b0}
+.cost{left:-.45em;top:-.45em;border-radius:65% 0 65% 0;background:radial-gradient(circle at 35% 30%,#b4f287,#46a332 55%,#24661a)}
+.atk{left:-.4em;bottom:-.4em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc977,#e2761b 55%,#93450b)}
+.hp{right:-.4em;bottom:-.4em;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#cc392f 55%,#7a1713)}
+.gem{position:absolute;right:.85em;top:.85em;width:.85em;height:.85em;transform:rotate(45deg);z-index:2;border:.08em solid #0007;box-shadow:0 0 .3em #0008}
+.r1 .gem{background:#ece7d8}.r2 .gem{background:#4fb4ff}.r3 .gem{background:#ffa53b}.r4 .gem{background:#ffe57a;box-shadow:0 0 .6em #ffd84a}
+.card.r4{box-shadow:0 0 0 .14em #f3d36c,0 0 1.1em #f5c64a99,0 .25em .7em #000a}
+.card.can{box-shadow:0 0 0 .2em #8dff6a,0 0 1.1em #64ff3e,0 .25em .7em #000a}
+.card.locked{filter:grayscale(1) brightness(.5)}
+
+/* Tier auf dem Feld */
+.mn{--u:calc(var(--mw)/10);font-size:var(--u);width:10em;height:12.8em;position:relative;flex:none;transition:transform .18s}
+.mn .mart{position:absolute;inset:0;border-radius:5em 5em 1.8em 1.8em;padding:.42em;background:linear-gradient(155deg,var(--f1),var(--f2));box-shadow:0 .35em .7em #000b,inset 0 0 0 .12em #ffffff40}
+.mn .in{position:relative;width:100%;height:100%;border-radius:4.6em 4.6em 1.45em 1.45em;overflow:hidden}
+.mn .in .emo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:5.2em;filter:drop-shadow(0 .05em .04em #0008)}
+.mn .bdg{width:3.4em;height:3.4em}.mn .bdg .num{font-size:1.9em}
+.mn .atk{left:-.55em;bottom:-.6em}.mn .hp{right:-.55em;bottom:-.6em}
+.kws{position:absolute;top:-.6em;left:0;right:0;display:flex;justify-content:center;gap:.15em;z-index:3}
+.kw{width:2.2em;height:2.2em;border-radius:50%;background:#1b140bdd;color:#ffe9a8;display:grid;place-items:center;box-shadow:0 0 0 .1em #e6b94f88;flex:none}
+.kw svg{width:1.4em;height:1.4em;fill:currentColor}
+.mn.taunt .mart{box-shadow:0 0 0 .45em #9a7642,0 0 0 .65em #3b2a12,0 .45em .9em #000c,inset 0 0 0 .12em #ffffff40}
+.mn.shield .mart::after{content:"";position:absolute;inset:-.25em;border-radius:5.2em 5.2em 2em 2em;border:.25em solid #ffe38a;box-shadow:0 0 1em #ffd84acc,inset 0 0 1.2em #ffd84a88;pointer-events:none;animation:glow 2.2s ease-in-out infinite}
+.mn.stealth .in{filter:saturate(.35) brightness(.65)}
+.mn.stealth .in::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#0000 0 .6em,#1d3a2277 .6em 1.2em)}
+.mn.frozen .in::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,#eaf8ffdd,#9fd6f555 45%,#eaf8ffbb)}
+.mn.frozen .mart{background:linear-gradient(155deg,#dff4ff,#7fb6d9)}
+.mn::after{content:"";position:absolute;inset:-.3em;border-radius:5.3em 5.3em 2.1em 2.1em;pointer-events:none;opacity:0;transition:opacity .2s}
+.mn.ready::after{opacity:1;box-shadow:0 0 0 .22em #8dff6a,0 0 1.3em .25em #5dff3a}
+.mn.sel{transform:translateY(-.8em) scale(1.07);z-index:5}
+.mn.sel::after{opacity:1;box-shadow:0 0 0 .25em #ffe27a,0 0 1.5em .35em #ffd23a}
+.mn.tgt::after,.mn.aim::after{opacity:1;box-shadow:0 0 0 .25em #ff6a5a,0 0 1.4em .35em #ff3d2e;animation:pulse 1s ease-in-out infinite}
+.mn.born{animation:born .5s cubic-bezier(.2,1.6,.4,1)}
+.mn.dying{animation:die .5s ease-in forwards}
+.shake{animation:shake .35s}
+@keyframes born{from{transform:scale(.2) translateY(2em);opacity:0}to{transform:none;opacity:1}}
+@keyframes die{to{transform:scale(.4) rotate(-14deg);opacity:0;filter:grayscale(1)}}
+@keyframes shake{0%,100%{translate:0}20%{translate:-.45em 0}40%{translate:.45em 0}60%{translate:-.25em 0}80%{translate:.25em 0}}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes glow{50%{opacity:.55}}
+
+/* Anführer */
+.hero{--u:calc(var(--hs)/10);font-size:var(--u);width:10em;height:10em;position:relative;flex:none}
+.hero .port{position:absolute;inset:0;border-radius:50%;background:linear-gradient(155deg,var(--f1),var(--f2));padding:.5em;box-shadow:0 0 0 .3em #e6b94f,0 0 0 .5em #3a2508,0 .5em 1.1em #000c}
+.hero .pin{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.hero .pin .emo{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:5.6em;filter:drop-shadow(0 .05em .05em #0009)}
+.hero .port::after{content:"";position:absolute;inset:-.45em;border-radius:50%;opacity:0;pointer-events:none}
+.hero.tgt .port::after,.hero.aim .port::after{opacity:1;box-shadow:0 0 0 .3em #ff6a5a,0 0 1.6em .4em #ff3d2e;animation:pulse 1s ease-in-out infinite}
+.hero .bdg{width:3.4em;height:3.4em}.hero .bdg .num{font-size:1.75em}
+.hero .hp{right:-.5em;bottom:-.3em}
+.hero .arm{left:-.5em;bottom:-.3em;border-radius:.6em .6em 1.7em 1.7em;background:radial-gradient(circle at 35% 30%,#eef3f6,#8f9ea8 55%,#4d5a63)}
+
+/* Spielfeld */
+#s-game{padding:calc(var(--sat) + 4px) calc(var(--sar) + 6px) calc(var(--sab) + 2px) calc(var(--sal) + 6px);overflow:hidden}
+.field{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto var(--handH);grid-template-areas:"ehero" "eboard" "mid" "pboard" "phero" "hand";gap:4px}
+.side .field{grid-template-columns:var(--sideW) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) var(--handH);grid-template-areas:"ehero eboard" "mid divider" "phero pboard" "phero hand";column-gap:12px}
+.z-ehero{grid-area:ehero}.z-eboard{grid-area:eboard}.z-mid{grid-area:mid}.z-pboard{grid-area:pboard}.z-phero{grid-area:phero}.z-hand{grid-area:hand}
+.z-div{grid-area:divider;display:none;height:2px;align-self:center;background:linear-gradient(90deg,#0000,#bfe6ff55,#0000)}
+.side .z-div{display:block}
+.field.bigshake{animation:shake .4s}
+.herorow{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,22px);padding:4px 0}
+.herorow .hinfo{flex:1;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:3px;max-width:36%}
+.herorow .hside{flex:1;display:flex;justify-content:flex-start;align-items:center;gap:10px;max-width:36%}
+.side .herorow{display:grid;grid-template-columns:auto auto;grid-template-areas:"hero side" "info info";justify-content:center;align-content:center;gap:6px 10px}
+.side .herorow .hero{grid-area:hero}
+.side .herorow .hside{grid-area:side;flex-direction:column;max-width:none;justify-content:center}
+.side .herorow .hinfo{grid-area:info;align-items:center;text-align:center;max-width:none}
+.hname{font:700 clamp(14px,2vh,18px)/1.1 "Alegreya SC",Georgia,serif;color:#fff3d6;text-shadow:0 2px 4px #000}
+.food{display:flex;align-items:center;gap:5px;font-weight:800;font-size:clamp(14px,2vh,17px)}
+.food svg{width:18px;height:18px;fill:#86dc5e}
+.pips{display:flex;gap:2px}
+.pip{display:block;width:clamp(6px,1vh,10px);height:clamp(9px,1.5vh,14px);border-radius:65% 0 65% 0;background:#ffffff14}
+.pip.used{background:#46a33266}
+.pip.on{background:radial-gradient(circle at 35% 30%,#b4f287,#46a332 60%)}
+.meta{font-size:12.5px;opacity:.85;white-space:nowrap}
+.power{--u:calc(var(--hs)/10);font-size:var(--u);width:6.2em;height:6.2em;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#4c7d57,#1d3a25);box-shadow:0 0 0 .25em #a87a22,0 .3em .7em #000a;color:#ffe9a8;display:grid;place-items:center;flex:none}
+.power svg{width:3.1em;height:3.1em;fill:currentColor}
+.power .bdg{width:2.4em;height:2.4em;left:-.5em;top:-.5em}.power .bdg .num{font-size:1.3em}
+.power.used{filter:grayscale(1) brightness(.55)}
+.power.can{box-shadow:0 0 0 .25em #8dff6a,0 0 1.2em #64ff3e}
+.power.sel{box-shadow:0 0 0 .25em #ffe27a,0 0 1.2em #ffd23a}
+.power.small{width:5em;height:5em}
+.ehand{display:flex;align-items:center}
+.cbk{display:block;width:calc(var(--hs)*.26);height:calc(var(--hs)*.37);border-radius:4px;margin-left:calc(var(--hs)*-.15);background:repeating-linear-gradient(45deg,#3b5e3a 0 3px,#2c4a2d 3px 6px);box-shadow:0 0 0 1.5px #a87a22,0 2px 4px #0008}
+.cbk:first-child{margin-left:0}
+.board{display:flex;align-items:center;justify-content:center;gap:calc(var(--mw)*.12);position:relative;min-height:calc(var(--mw)*1.45);padding:calc(var(--mw)*.14) 0}
+.board::before{content:"";position:absolute;inset:3% 1%;border-radius:40px;background:radial-gradient(ellipse at center,#ffffff10,#0000 70%);pointer-events:none;transition:box-shadow .2s}
+.board.zone::before{box-shadow:inset 0 0 0 2px #8dff6a88;background:radial-gradient(ellipse at center,#8dff6a24,#0000 70%)}
+.mid{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;padding:2px 4px;min-height:48px}
+.mid::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,#0000,#bfe6ff55,#0000);pointer-events:none}
+.side .mid{flex-direction:column;justify-content:center;gap:8px}
+.side .mid::before{display:none}
+.season{position:relative;display:flex;align-items:center;gap:8px;background:#000a;border-radius:999px;padding:5px 14px 5px 6px;box-shadow:inset 0 0 0 1px #ffffff2a;text-align:left;min-height:44px}
+.season .si{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;color:var(--sc);flex:none}
+.season .si svg{width:22px;height:22px;fill:currentColor}
+.season b{font:700 16px/1 "Alegreya SC",Georgia,serif;display:block}
+.season small{display:block;font-size:12px;opacity:.8;white-space:nowrap}
+.selhint{display:none;position:relative;font-weight:800;font-size:15px;background:#000b;border-radius:999px;padding:8px 14px;color:#ffe9a8;text-align:center}
+.mid.selecting .season{display:none}
+.mid.selecting .selhint{display:block}
+.endbtn{position:relative;min-height:46px;padding:0 16px;border-radius:14px;font:700 16px/1 "Alegreya SC",Georgia,serif;background:linear-gradient(#6d6d6d,#3d3d3d);color:#ddd;box-shadow:0 3px 0 #1f1f1f;white-space:nowrap}
+.endbtn.go{background:linear-gradient(#f6d985,#d29d36);color:#2a1b04;box-shadow:0 3px 0 #6e4a10,0 0 16px #e6b94f66}
+.endbtn.done{background:linear-gradient(#a6ea84,#3f9a2c);color:#0f2a08;box-shadow:0 3px 0 #1d4a12,0 0 20px #8dff6aaa;animation:pulse 1.6s infinite}
+.menubtn{position:absolute;z-index:30;top:calc(var(--sat) + 6px);left:calc(var(--sal) + 6px);width:44px;height:44px;border-radius:50%;background:#000a;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff2a}
+.menubtn svg{width:22px;height:22px;fill:var(--parch)}
+.side .menubtn{left:auto;right:calc(var(--sar) + 6px)}
+.hand{position:relative;display:flex;justify-content:center;align-items:flex-start;z-index:20}
+.hc{flex:none;position:relative;transform-origin:50% 100%;transform:translateY(var(--ty)) rotate(var(--rot));transition:transform .22s cubic-bezier(.2,.9,.3,1.2)}
+.hc.sel{transform:translateY(calc(-1 * var(--lift))) scale(1.1);z-index:50}
+.hc.big{transform:translateX(var(--dx,0px)) translateY(calc(-1 * var(--lift))) scale(var(--selS));z-index:60}
+
+/* Overlays */
+.ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:calc(var(--sat) + 16px) calc(var(--sar) + 16px) calc(var(--sab) + 16px) calc(var(--sal) + 16px);background:#050b08cc;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);text-align:center}
+.ov.on{display:flex;animation:fade .25s}
+.ov.clear{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+@keyframes fade{from{opacity:0}}
+.insp{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:760px}
+.kwl{display:grid;gap:8px;max-width:340px;text-align:left}
+.kwl>div{display:flex;gap:10px;align-items:flex-start;background:#ffffff12;border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.3}
+.kwl .kw{font-size:13px}
+.kwl .reason{background:#e6b94f2e;color:#ffe9a8;font-weight:700}
+.hintsm{font-size:13px;opacity:.65;margin:0}
+.shw{animation:showin .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes showin{from{transform:scale(.4) translateY(-30%);opacity:0}}
+.sban,.tban{animation:banin .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes banin{from{transform:scale(.6);opacity:0}}
+.sban{background:#000b;border-radius:24px;padding:22px 30px;box-shadow:0 0 0 2px var(--sc),0 0 40px #0008;max-width:min(520px,90vw)}
+.sban .sbi{width:72px;height:72px;margin:0 auto 6px;color:var(--sc)}
+.sban .sbi svg{width:100%;height:100%;fill:currentColor}
+.sban h2{font-size:clamp(36px,7vw,60px);color:var(--sc)}
+.sban p{margin:.4em 0 0;font-size:18px}
+.tban h2{font-size:clamp(36px,8vw,76px);color:#fff3d6;text-shadow:0 4px 0 #3a2508,0 10px 30px #000}
+.mrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mc{position:relative;border-radius:12px}
+.mc.swap .card{filter:brightness(.45) grayscale(.6)}
+.mc.swap::after{content:"Tauschen";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-12deg);font:800 18px/1 "Alegreya SC",serif;color:#fff;background:#c8423a;padding:6px 12px;border-radius:8px;box-shadow:0 4px 10px #000a}
+.endb{background:linear-gradient(#173023f5,#0d1a13f5);border-radius:22px;padding:24px 22px;box-shadow:0 0 0 2px #a87a22,0 20px 50px #000c;width:min(480px,92vw);max-height:90vh;overflow-y:auto}
+.endb h2{font-size:clamp(34px,7vw,52px);color:#fff3d6}
+.endb p{font-size:17px;margin:.6em 0 0}
+.endemo{font-size:72px;margin-bottom:6px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btns.col{flex-direction:column}
+.slist{display:grid;gap:8px;text-align:left;margin-top:12px}
+.slist div{display:flex;gap:10px;align-items:center;background:#ffffff10;border-radius:12px;padding:8px 10px}
+.slist div.cur{box-shadow:0 0 0 2px var(--sc)}
+.slist .si{width:36px;height:36px;flex:none;color:var(--sc)}
+.slist .si svg{width:100%;height:100%;fill:currentColor}
+.pop{position:fixed;z-index:70;pointer-events:none;font:800 clamp(22px,4.4vh,40px)/1 "Alegreya Sans",sans-serif;color:#fff;text-shadow:0 3px 0 #000,0 0 10px #000;transform:translate(-50%,-50%);animation:pop 1.05s ease-out forwards;white-space:nowrap}
+.pop.dmg{color:#ff6a5a}.pop.heal{color:#9dff7a}.pop.buf{color:#ffe27a;font-size:clamp(18px,3.4vh,30px)}.pop.blk{color:#ffe38a;font-size:clamp(18px,3.4vh,30px)}.pop.ice{color:#bfe6ff;font-size:clamp(18px,3.4vh,30px)}.pop.arm{color:#dfe8ee;font-size:clamp(18px,3.4vh,30px)}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+.leafp{position:fixed;z-index:65;width:10px;height:14px;border-radius:65% 0 65% 0;pointer-events:none}
+.tut{position:fixed;z-index:45;left:50%;transform:translateX(-50%);top:calc(var(--sat) + 8px);width:min(470px,94vw);background:linear-gradient(#fdf6e1f5,#ead9b0f5);color:var(--ink);border-radius:16px;padding:12px 14px 10px 64px;box-shadow:0 10px 30px #000c,0 0 0 3px #a87a22;display:none;pointer-events:none}
+.tut.on{display:block;animation:fade .3s}
+.tut button{pointer-events:auto}
+.tut .ow{position:absolute;left:10px;top:10px;font-size:42px}
+.tut p{margin:0 0 6px;font-size:15.5px;line-height:1.35}
+.tut .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tut .skip{font-size:13px;opacity:.7;text-decoration:underline;min-height:36px;color:var(--ink)}
+.tut.flash{animation:shake .4s}
+.tut.peek{opacity:0;transition:opacity .2s}
+.side .tut{left:calc(var(--sal) + 10px);transform:none;width:min(420px,52vw)}
+.tut-hl{animation:hl 1.2s ease-in-out infinite}
+@keyframes hl{50%{filter:drop-shadow(0 0 12px #ffd23a) brightness(1.25)}}
+.toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:80;background:#000d;padding:10px 18px;border-radius:12px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s;max-width:86vw;text-align:center;box-shadow:0 0 0 1px #ffffff2a}
+.toast.on{opacity:1}
+
+/* Dialog */
+#s-dlg{padding:0}
+#dlgBg{position:absolute;inset:0}
+#s-dlg .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#0000 30%,#000b 100%),linear-gradient(#0000 45%,#000d)}
+.port2{position:absolute;bottom:calc(var(--sab) + 160px);font-size:min(30vw,27vh);transition:transform .35s,filter .35s;filter:drop-shadow(0 10px 20px #000c)}
+.port2.l{left:7%}.port2.r{right:7%}
+.port2.dim{filter:brightness(.38) drop-shadow(0 10px 20px #000c);transform:scale(.86)}
+.dbox{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + 14px);width:min(760px,94vw);min-height:126px;background:linear-gradient(#fdf6e1f5,#ead9b0f5);color:var(--ink);border-radius:18px;padding:28px 20px 22px;box-shadow:0 10px 30px #000c,0 0 0 3px #a87a22}
+.dname{position:absolute;top:-17px;left:18px;background:linear-gradient(#f6d985,#d29d36);color:#2a1b04;font:700 18px/1 "Alegreya SC",Georgia,serif;padding:8px 14px;border-radius:10px;box-shadow:0 3px 0 #6e4a10}
+.dtext{font-size:clamp(17px,2.4vw,21px);line-height:1.4;margin:0}
+.dnext{position:absolute;right:16px;bottom:6px;font-size:13px;opacity:.6}
+.dskip{position:absolute;z-index:3;top:calc(var(--sat) + 12px);right:calc(var(--sar) + 12px)}
+.dchap{position:absolute;z-index:3;top:calc(var(--sat) + 16px);left:calc(var(--sal) + 16px);right:140px}
+.dchap small{display:block;color:var(--gold);font-weight:800;font-size:15px}
+.dchap h2{font-size:clamp(26px,5vw,44px);color:#fff3d6;text-shadow:0 3px 12px #000}
+@media (orientation:landscape) and (max-height:560px){.port2{bottom:calc(var(--sab) + 132px);font-size:30vh}.dbox{min-height:100px;padding:24px 18px 18px}}
+
+/* Deckbau */
+.leadsel,.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;flex:none;scrollbar-width:none}
+.lchip{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:#ffffff14;flex:none;font-weight:700}
+.lchip .emo{font-size:24px}
+.lchip.on{box-shadow:0 0 0 2px var(--gold);background:#e6b94f33}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;background:#ffffff14;font-weight:800;flex:none}
+.tabs button.on{background:var(--gold);color:#2a1b04}
+.dk-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) min(300px,34vw);gap:12px}
+@media (orientation:portrait) and (max-width:760px){.dk-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 32%}}
+.dk-grid{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,var(--cw));gap:18px 12px;justify-content:center;align-content:start;padding:14px 4px 24px}
+.dk-cell{position:relative}
+.dk-cell .cnt{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:#000c;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;z-index:4;white-space:nowrap}
+.dk-cell .cnt.on{background:var(--gold);color:#2a1b04}
+.dk-cell .lk{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#000d;border-radius:10px;padding:6px 10px;font-weight:800;font-size:13px;display:flex;gap:6px;align-items:center;z-index:4;white-space:nowrap}
+.dk-cell .lk svg{width:14px;height:14px;fill:currentColor}
+.dk-list{display:flex;flex-direction:column;background:#0007;border-radius:14px;padding:8px;min-height:0}
+.dk-rows{overflow-y:auto;flex:1}
+.dk-row{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:4px 8px;border-radius:10px;background:linear-gradient(90deg,var(--f2),#0000 90%);margin-bottom:4px;text-align:left}
+.dk-row .c{width:26px;height:26px;border-radius:65% 0 65% 0;background:#46a332;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.dk-row .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-row .x{font-weight:800;color:var(--gold)}
+.dk-acts{display:flex;gap:8px;padding-top:8px}
+.dk-acts .btn{flex:1;min-height:42px;font-size:15px;padding:0 8px}
+.empty{opacity:.65;padding:16px 8px;text-align:center;font-size:15px}
+
+/* Regeln & Optionen */
+.rules{max-width:760px;margin:0 auto;padding-bottom:30px}
+.rules h3{font-size:24px;margin:24px 0 8px;color:var(--gold)}
+.rules p,.rules li{font-size:17px;line-height:1.5;margin:0 0 8px}
+.rules ul{padding-left:20px;margin:0 0 8px}
+.gl{display:grid;gap:8px}
+.gl>div{display:flex;gap:12px;align-items:center;background:#ffffff0e;border-radius:12px;padding:10px 12px}
+.gl .kw{font-size:17px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffff0e;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-size:17px;font-weight:700}
+.tog{width:60px;height:34px;border-radius:999px;background:#ffffff26;position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog.on{background:#46a332}.tog.on::after{transform:translateX(26px)}
+textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:var(--parch);border:1px solid #ffffff30;padding:10px;font:16px/1.4 ui-monospace,Menlo,monospace;-webkit-user-select:text;user-select:text;margin:8px 0;resize:vertical}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<symbol id="pine" viewBox="0 0 20 50"><path d="M10 0 L16 14 H12.5 L18 27 H13.5 L20 41 H11.2 V50 H8.8 V41 H0 L6.5 27 H2 L7.5 14 H4 Z"/></symbol>
+<linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0c0"/><stop offset=".75" stop-color="#f7e8b6"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd896"/><stop offset=".8" stop-color="#ef8f4e"/></linearGradient>
+<linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdcef"/><stop offset=".55" stop-color="#13598a"/><stop offset="1" stop-color="#082f50"/></linearGradient>
+<linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102a4a"/><stop offset=".55" stop-color="#3f7fb0"/><stop offset="1" stop-color="#d6ecf7"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cc"/><stop offset=".8" stop-color="#f2a860"/></linearGradient>
+<linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4566"/><stop offset=".6" stop-color="#8d8fb0"/><stop offset="1" stop-color="#f0c88e"/></linearGradient>
+<symbol id="bg-wald" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
+<rect width="100" height="70" fill="url(#gW)"/><circle cx="74" cy="20" r="10" fill="#fff8dc" opacity=".9"/>
+<path d="M0 40 Q18 30 38 37 T78 33 T100 35 V70 H0Z" fill="#9cc292"/>
+<g fill="#5f9467"><use href="#pine" x="-2" y="20" width="9" height="22"/><use href="#pine" x="6" y="24" width="8" height="19"/><use href="#pine" x="58" y="18" width="9" height="23"/><use href="#pine" x="66" y="23" width="8" height="19"/><use href="#pine" x="88" y="19" width="9" height="22"/></g>
+<path d="M0 50 Q25 43 50 49 T100 47 V70H0Z" fill="#43774b"/>
+<g fill="#2b5537"><use href="#pine" x="-4" y="26" width="13" height="32"/><use href="#pine" x="84" y="24" width="14" height="34"/><use href="#pine" x="93" y="32" width="10" height="25"/></g>
+<path d="M0 61 Q30 55 60 60 T100 58 V70H0Z" fill="#244a30"/>
+</symbol>
+<symbol id="bg-savanne" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
+<rect width="100" height="70" fill="url(#gS)"/><circle cx="50" cy="38" r="16" fill="#ffe7b0" opacity=".95"/>
+<path d="M0 44 Q50 38 100 44 V70H0Z" fill="#d99a4c"/>
+<g fill="#4a2c1a"><path d="M77 45 L78 33 L74 29 L75 28 L78.5 31 L80 24 L81 24 L80.5 31 L84 28 L85 29 L81.5 33 L82 45Z"/><ellipse cx="80" cy="25" rx="13" ry="3.2"/><ellipse cx="74" cy="27.5" rx="6" ry="2"/><path d="M14 46 L14.6 39 L12.6 37 L13.6 36.6 L15.2 38 L15.8 35 L16.6 35 L16.3 38 L18.3 36.6 L18.9 37.2 L16.7 39.2 L17 46Z"/><ellipse cx="15.5" cy="35.6" rx="7" ry="1.8"/></g>
+<path d="M0 55 Q30 49 60 54 T100 52 V70H0Z" fill="#b8742e"/><path d="M0 64 Q40 59 100 63 V70H0Z" fill="#8a4c20"/>
+</symbol>
+<symbol id="bg-ozean" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
+<rect width="100" height="70" fill="url(#gO)"/>
+<g fill="#fff" opacity=".14"><path d="M18 0h9L16 70H6Z"/><path d="M48 0h6l5 70H47Z"/><path d="M74 0h9l12 70H85Z"/></g>
+<g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".6"><circle cx="20" cy="30" r="1.6"/><circle cx="23" cy="22" r="1"/><circle cx="80" cy="36" r="1.4"/><circle cx="83" cy="28" r=".9"/><circle cx="60" cy="14" r="1.1"/></g>
+<path d="M0 59 Q30 53 55 58 T100 56 V70H0Z" fill="#dcc48c"/>
+<g fill="none" stroke="#2f9a63" stroke-width="2.2" stroke-linecap="round"><path d="M8 62 Q3 54 8 47 T6 35"/><path d="M13 62 Q17 55 13 49 T15 40"/><path d="M90 60 Q85 52 90 45 T88 34"/></g>
+<g fill="#ef7a62"><circle cx="70" cy="58" r="3"/><circle cx="74" cy="56" r="2.4"/><circle cx="66" cy="57" r="2"/></g>
+</symbol>
+<symbol id="bg-arktis" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
+<rect width="100" height="70" fill="url(#gA)"/>
+<path d="M0 16 Q25 6 50 14 T100 8 V20 Q75 27 50 22 T0 28Z" fill="#7cf0bd" opacity=".35"/>
+<path d="M0 22 Q30 14 60 20 T100 16 V22 Q70 30 40 26 T0 30Z" fill="#8ad8ff" opacity=".2"/>
+<g fill="#fff" opacity=".8"><circle cx="12" cy="8" r=".5"/><circle cx="34" cy="5" r=".4"/><circle cx="66" cy="9" r=".5"/><circle cx="88" cy="4" r=".4"/></g>
+<path d="M8 50 L20 28 L27 36 L36 24 L48 50Z" fill="#eef8ff"/><path d="M20 28 L24 50 H14Z" fill="#b9dcef"/><path d="M36 24 L40 50 H31Z" fill="#c6e3f3"/>
+<path d="M62 50 L72 34 L80 42 L90 50Z" fill="#e3f3fc"/><path d="M72 34 L75 50 H68Z" fill="#b2d6ea"/>
+<path d="M0 51 Q30 45 60 51 T100 49 V70H0Z" fill="#f5fbff"/><path d="M0 62 Q50 57 100 62 V70H0Z" fill="#d1e8f5"/>
+</symbol>
+<symbol id="bg-wueste" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
+<rect width="100" height="70" fill="url(#gD)"/><circle cx="28" cy="20" r="10" fill="#fffaf0" opacity=".9"/>
+<path d="M0 44 Q20 34 45 42 T100 38 V70H0Z" fill="#eaab60"/><path d="M0 54 Q35 44 70 54 T100 52 V70H0Z" fill="#d08544"/>
+<g fill="#4f6d35"><rect x="78" y="34" width="5" height="20" rx="2.5"/><path d="M78 44 h-3 a2 2 0 0 1 -2 -2 v-5 a1.4 1.4 0 0 1 2.8 0 v4 h2.2Z"/><path d="M83 41 h2.2 v-6 a1.4 1.4 0 0 1 2.8 0 v6 a3 3 0 0 1 -3 3 h-2Z"/></g>
+<path d="M0 63 Q40 58 100 64 V70H0Z" fill="#a9632d"/>
+</symbol>
+<symbol id="bg-natur" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
+<rect width="100" height="70" fill="url(#gN)"/>
+<g fill="#fff" opacity=".22"><ellipse cx="25" cy="16" rx="18" ry="6"/><ellipse cx="38" cy="12" rx="12" ry="6"/><ellipse cx="75" cy="22" rx="20" ry="6"/><ellipse cx="86" cy="18" rx="10" ry="5"/></g>
+<path d="M0 48 Q30 38 60 46 T100 42 V70H0Z" fill="#3c4c40"/><path d="M0 60 Q50 53 100 60 V70H0Z" fill="#253128"/>
+</symbol>
+</defs>
+</svg>
+
+<div id="bg">
+<svg id="titleScene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132238"/><stop offset=".42" stop-color="#3d5b78"/><stop offset=".68" stop-color="#e59a5c"/><stop offset=".8" stop-color="#f6cf8e"/></linearGradient>
+<radialGradient id="tSun"><stop offset="0" stop-color="#fff4d2"/><stop offset=".25" stop-color="#ffd791" stop-opacity=".8"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+<linearGradient id="tLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c88e"/><stop offset=".5" stop-color="#7d7f8c"/><stop offset="1" stop-color="#1d2c3a"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#tSky)"/>
+<circle cx="820" cy="610" r="340" fill="url(#tSun)"/>
+<circle cx="820" cy="612" r="62" fill="#fff3d0"/>
+<path d="M0 590 L150 450 L260 520 L420 380 L560 500 L700 420 L820 520 L980 400 L1120 510 L1260 390 L1420 500 L1600 430 V900 H0Z" fill="#6c7a95" opacity=".75"/>
+<path d="M0 640 L200 520 L360 600 L540 500 L740 620 L920 540 L1100 640 L1300 520 L1460 600 L1600 560 V900H0Z" fill="#40546a"/>
+<g id="trBack" fill="#2b4249"></g>
+<rect y="636" width="1600" height="30" fill="#2b4249"/>
+<rect y="664" width="1600" height="130" fill="url(#tLake)"/>
+<ellipse cx="820" cy="690" rx="120" ry="6" fill="#fff3d0" opacity=".7"><animate attributeName="rx" values="120;85;120" dur="5s" repeatCount="indefinite"/></ellipse>
+<ellipse cx="820" cy="712" rx="70" ry="4" fill="#fff3d0" opacity=".5"/>
+<ellipse cx="820" cy="735" rx="40" ry="3" fill="#fff3d0" opacity=".35"/>
+<g id="trFront" fill="#11201a"></g>
+<path d="M0 790 Q300 750 640 784 T1240 776 T1600 770 V900 H0Z" fill="#0d1a13"/>
+<g class="birds" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"><path d="M0 0q9-9 18 0q9-9 18 0"/><path d="M40 22q7-7 14 0q7-7 14 0"/><path d="M-30 30q6-6 12 0q6-6 12 0"/></g>
+</svg>
+<div id="seasonBg"><div class="sl s0 on"></div><div class="sl s1"></div><div class="sl s2"></div><div class="sl s3"></div></div>
+</div>
+<canvas id="fx"></canvas>
+
+<section id="s-title" class="scr on">
+ <div class="logo-wrap"><h1 class="logo">Revier</h1><p class="tag">Das Kartenspiel der Wildnis</p><div class="prog" id="titleProg"></div></div>
+ <div class="menu">
+  <button class="btn" data-go="story">Story</button>
+  <button class="btn alt" data-go="tut">Tutorial</button>
+  <button class="btn alt" data-go="free">Freies Spiel</button>
+  <button class="btn ghost" data-go="deck">Mein Deck</button>
+  <button class="btn ghost" data-go="rules">Anleitung</button>
+  <button class="btn ghost" data-go="opts">Optionen</button>
+ </div>
+</section>
+
+<section id="s-story" class="scr panel">
+ <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
+ <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Die Reise zur Quelle</h2><span class="pill" id="storyProg"></span></header>
+ <div class="scroll-y"><p class="lead">Die Große Dürre bedroht das Tal. Gewinne die Anführer der Wildnis für dich – im Revierkampf.</p><div class="chs" id="chList"></div></div>
+ </div>
+</section>
+
+<section id="s-setup" class="scr panel">
+ <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
+ <header class="bar"><button class="bk" id="setupBack" aria-label="Zurück">‹</button><h2 id="setupTitle">Freies Spiel</h2></header>
+ <div class="scroll-y">
+  <h3 class="sec">Dein Deck</h3><div class="tiles" id="myDecks"></div>
+  <div id="foeSec"><h3 class="sec">Gegner</h3><div class="tiles" id="foeDecks"></div>
+  <h3 class="sec">Schwierigkeit</h3><div class="seg" id="diffSeg"><button data-d="easy">Leicht</button><button data-d="normal">Normal</button><button data-d="hard">Schwer</button></div></div>
+ </div>
+ <div class="foot"><button class="btn" id="setupGo">Revierkampf starten</button></div>
+ </div>
+</section>
+
+<section id="s-deck" class="scr panel">
+ <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Mein Deck</h2><span class="pill" id="dkCount">0/20</span></header>
+ <div class="leadsel" id="dkLead"></div>
+ <div class="tabs" id="dkTabs"></div>
+ <div class="dk-body">
+  <div class="dk-grid" id="dkGrid"></div>
+  <aside class="dk-list"><div class="dk-rows" id="dkList"></div><div class="dk-acts"><button class="btn alt" id="dkAuto">Auffüllen</button><button class="btn ghost" id="dkClear">Leeren</button></div></aside>
+ </div>
+</section>
+
+<section id="s-rules" class="scr panel">
+ <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Anleitung</h2></header>
+ <div class="scroll-y"><div class="rules" id="rulesBody">
+  <h3>Ziel</h3><p>Jedes Revier startet mit <b>30 Lebenskraft</b>. Bring die Lebenskraft deines Gegners auf 0.</p>
+  <h3>Nahrung</h3><p>Karten kosten <b>Nahrung</b> (grünes Blatt). Im ersten Zug hast du 1 Nahrung, danach jeden Zug 1 mehr – bis höchstens 10. Zu Beginn deines Zuges füllt sie sich wieder auf. Wer als Zweites spielt, startet mit einer Karte mehr und bekommt <b>Wilden Honig</b> (+1 Nahrung für einen Zug).</p>
+  <h3>Karten</h3><ul><li><b>Tiere</b> kommen auf dein Revier (höchstens 6) und kämpfen.</li><li><b>Pflanzen</b> greifen nie an, wirken aber oft zu Beginn deines Zuges.</li><li><b>Ereignisse</b> sind Naturereignisse mit sofortiger Wirkung.</li></ul>
+  <h3>Angreifen</h3><p>Jedes Tier darf einmal pro Zug angreifen – aber erst ab dem Zug nach dem Ausspielen (außer mit <b>Flink</b>). Kämpfen zwei Tiere, fügen sie sich gegenseitig ihren Angriff als Schaden zu. Greifst du ein Revier direkt an, schlägt es nicht zurück.</p>
+  <h3>Instinkt</h3><p>Jeder Anführer hat eine Fähigkeit, die einmal pro Zug Nahrung kostet – zum Beispiel ruft Eiko einen Feldhasen herbei.</p>
+  <h3>Jahreszeiten</h3><p>Alle zwei Runden (vier Züge) wechselt die Jahreszeit. Sie gilt für beide Seiten.</p><div class="gl" id="rulesSeasons"></div>
+  <h3>Schlüsselwörter</h3><div class="gl" id="rulesKw"></div>
+  <h3>Bedienung</h3><ul><li><b>Karte ausspielen:</b> Karte antippen (sie wird groß), dann nochmal tippen. Braucht sie ein Ziel, leuchten die Ziele rot – Ziel antippen.</li><li><b>Angreifen:</b> Grün leuchtendes Tier antippen, dann ein rot leuchtendes Ziel.</li><li><b>Details:</b> Karte oder Tier gedrückt halten. Gegnerische Tiere einfach antippen.</li></ul>
+  <h3>Sonstiges</h3><ul><li>Maximal 10 Handkarten – weitere verfallen.</li><li>Ist dein Stapel leer, leidest du <b>Hunger</b>: 1, dann 2, dann 3 … Schaden pro Zug.</li><li>Tipp fürs iPhone/iPad: In Safari über Teilen → „Zum Home-Bildschirm“ hinzufügen – dann läuft das Spiel im Vollbild.</li></ul>
+ </div></div>
+</section>
+
+<section id="s-opts" class="scr panel">
+ <div class="wrap" style="max-width:640px;display:flex;flex-direction:column;flex:1;min-height:0">
+ <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Optionen</h2></header>
+ <div class="scroll-y">
+  <div class="opt"><span>Ton</span><button class="tog" id="optSound" aria-label="Ton"></button></div>
+  <div class="opt"><span>Schnelle Animationen</span><button class="tog" id="optFast" aria-label="Schnelle Animationen"></button></div>
+  <h3 class="sec" style="margin-top:22px">Spielstand übertragen</h3>
+  <p class="lead" style="margin:8px 0 0">Kopiere den Code auf dem einen Gerät und füge ihn auf dem anderen ein.</p>
+  <textarea id="codeOut" readonly></textarea>
+  <button class="btn alt" id="codeCopy">Code kopieren</button>
+  <textarea id="codeIn" placeholder="Code hier einfügen"></textarea>
+  <button class="btn alt" id="codeLoad">Code laden</button>
+  <h3 class="sec" style="margin-top:26px">Zurücksetzen</h3>
+  <p class="lead" style="margin:8px 0 10px">Löscht Story-Fortschritt, freigeschaltete Decks und dein eigenes Deck.</p>
+  <button class="btn ghost" id="resetBtn">Fortschritt löschen</button>
+ </div>
+ </div>
+</section>
+
+<section id="s-dlg" class="scr">
+ <div id="dlgBg"></div><div class="vig"></div>
+ <div class="dchap" id="dChap"></div>
+ <button class="btn ghost sm dskip" id="dSkip">Überspringen</button>
+ <span class="port2 l emo" id="pL"></span><span class="port2 r emo" id="pR"></span>
+ <div class="dbox"><div class="dname" id="dName"></div><p class="dtext" id="dText"></p><span class="dnext">Tippen ▸</span></div>
+</section>
+
+<section id="s-game" class="scr">
+ <div class="field" id="field">
+  <div class="z-ehero herorow" id="eHero"></div>
+  <div class="z-eboard board" id="eBoard"></div>
+  <div class="z-mid mid" id="mid"></div>
+  <div class="z-div"></div>
+  <div class="z-pboard board" id="pBoard" data-k="zone"></div>
+  <div class="z-phero herorow" id="pHero"></div>
+  <div class="z-hand hand" id="pHand"></div>
+ </div>
+ <button class="menubtn" data-k="menu" aria-label="Menü" id="menuBtn"></button>
+</section>
+
+<div class="ov" id="ov-insp"><div class="insp" id="inspBody"></div><p class="hintsm">Tippen zum Schließen</p></div>
+<div class="ov clear" id="ov-show"></div>
+<div class="ov clear" id="ov-ban"></div>
+<div class="ov" id="ov-mull"><h2 style="font-size:clamp(28px,5vw,42px)">Deine Starthand</h2><p style="margin:0;opacity:.85">Tippe Karten an, die du austauschen möchtest.</p><div class="mrow" id="mullCards"></div><button class="btn" id="mullGo">Bestätigen</button></div>
+<div class="ov" id="ov-end"><div class="endb" id="endBody"></div></div>
+<div class="ov" id="ov-msg"><div class="endb" id="msgBody"></div></div>
+<div class="ov" id="ov-menu"><div class="endb"><h2>Pause</h2><div class="btns col"><button class="btn" data-g="resume">Weiterspielen</button><button class="btn alt" data-g="sound" id="gmSound">Ton</button><button class="btn alt" data-g="fast" id="gmFast">Animationen</button><button class="btn ghost" data-g="quit">Aufgeben</button></div></div></div>
+<div class="tut" id="tut"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+'use strict';
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const maxBy=(a,f)=>a.reduce((b,x)=>b===null||f(x)>f(b)?x:b,null);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Spielstand ---------- */
+const KEY='revier_save_v1';
+const DEF={v:1,story:0,unl:{wald:1},custom:{lead:'wald',cards:{}},sound:true,fast:false,tutDone:false,wins:0};
+const freshSave=()=>JSON.parse(JSON.stringify(DEF));
+let SAVE=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)return Object.assign(freshSave(),s)}catch(e){}return freshSave()})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}}
+let SPEED=1;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPEED*(SAVE.fast?.55:1)));
+
+/* ---------- Symbole ---------- */
+const IC={
+ shield:'<path d="M12 2l8 3v6c0 5.2-3.4 9.3-8 11-4.6-1.7-8-5.8-8-11V5z"/>',
+ bolt:'<path d="M13.5 2L4 14h6.5L9 22l10-13h-6.5z"/>',
+ wing:'<path d="M2 15C6 14 10 10 12 4c1.6 4 1 7.5-1 10 3-1.5 6.5-1.8 11-.5-3.5 2.8-7.5 4-12 3.8 2 .9 4 2.2 5.5 4.2C10 22 5 20 2 15z"/>',
+ ring:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/>',
+ drop:'<path d="M12 2c3.2 5 7 8.6 7 13a7 7 0 0 1-14 0c0-4.4 3.8-8 7-13z"/>',
+ eye:'<path fill-rule="evenodd" opacity=".6" d="M12 5C6.5 5 2.5 9.5 1 12c1.5 2.5 5.5 7 11 7s9.5-4.5 11-7c-1.5-2.5-5.5-7-11-7zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/><path d="M3.5 2l18.5 18.5-1.5 1.5L2 3.5z"/>',
+ paw:'<ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.2" cy="10.5" r="2.2"/><circle cx="9.2" cy="6.2" r="2.3"/><circle cx="14.8" cy="6.2" r="2.3"/><circle cx="18.8" cy="10.5" r="2.2"/>',
+ plus:'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
+ spike:'<path d="M1 21l3-9 2.5 5L9 6l2.5 9L14 4l2.5 11L19 9l2 6 2 6z"/>',
+ flake:'<g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></g>',
+ acorn:'<path d="M4 9.5C4 6 7.6 3.5 12 3.5S20 6 20 9.5z"/><path d="M11 1h2v3h-2z"/><path d="M5.5 11h13c0 6-3 10-6.5 11.5C8.5 21 5.5 17 5.5 11z"/>',
+ sprout:'<path d="M11 22v-9h2v9z"/><path d="M12 13C12 7.5 15.5 4 21 4c0 5.5-3.5 9-9 9z"/><path d="M12 14.5C12 10 9.5 7.5 4 7.5c0 4.5 2.5 7 8 7z"/>',
+ sun:'<circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g>',
+ flower:'<circle cx="12" cy="5.6" r="3.6"/><circle cx="18.1" cy="10" r="3.6"/><circle cx="15.8" cy="17.2" r="3.6"/><circle cx="8.2" cy="17.2" r="3.6"/><circle cx="5.9" cy="10" r="3.6"/><circle cx="12" cy="12" r="2.8" fill="#ffe07a"/>',
+ leaf:'<path d="M3 21C3 9.5 9.5 3.5 21.5 2.5 21.5 14 15 21 3 21z"/><path d="M3 21L14 10" stroke="#0006" stroke-width="1.5"/>',
+ wave:'<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 10c3-4 6-4 10 0s7 4 10 0"/><path d="M2 17c3-4 6-4 10 0s7 4 10 0"/></g>',
+ lock:'<path fill-rule="evenodd" d="M7 10V7a5 5 0 0 1 10 0v3h1.5v12h-13V10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z"/>',
+ menu:'<path d="M3 5h18v2.5H3zM3 10.75h18v2.5H3zM3 16.5h18V19H3z"/>'
+};
+const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+
+/* ---------- Regeln & Daten ---------- */
+const KW={
+ waechter:{n:'Revierwächter',i:'shield',d:'Gegnerische Tiere müssen zuerst dieses Tier angreifen.'},
+ flink:{n:'Flink',i:'bolt',d:'Kann im selben Zug angreifen, in dem es ins Spiel kommt.'},
+ flug:{n:'Flug',i:'wing',d:'Kann über Revierwächter hinweg angreifen.'},
+ panzer:{n:'Panzer',i:'ring',d:'Der erste Schaden, den das Tier erleidet, prallt komplett ab.'},
+ gift:{n:'Gift',i:'drop',d:'Vernichtet jedes Tier, dem es Schaden zufügt.'},
+ tarnung:{n:'Tarnung',i:'eye',d:'Kann weder angegriffen noch anvisiert werden, bis es selbst angreift.'},
+ rudel:{n:'Rudel',i:'paw',d:'+1 Angriff für jedes andere eigene Tier mit Rudel.'},
+ aas:{n:'Aasfresser',i:'plus',d:'Erhält +1/+1, wann immer ein anderes Tier stirbt.'},
+ dornen:{n:'Dornen',i:'spike',d:'Wer dieses Tier angreift, erleidet 1 zusätzlichen Schaden.'},
+ winterfell:{n:'Winterfell',i:'flake',d:'Verliert im Winter keinen Angriff.'}
+};
+const BIO={wald:'Wald',savanne:'Savanne',ozean:'Ozean',arktis:'Arktis',wueste:'Wüste',natur:'Natur'};
+const ORDER=['wald','savanne','ozean','arktis','wueste','natur'];
+const SEASONS=[
+ {n:'Frühling',k:'Neues Leben',d:'Ausgespielte Tiere erhalten +1 Leben.',ic:'flower',c:'#a6e884'},
+ {n:'Sommer',k:'Jagdzeit',d:'Alle Tiere haben +1 Angriff.',ic:'sun',c:'#ffd257'},
+ {n:'Herbst',k:'Erntezeit',d:'Ereignisse kosten 1 Nahrung weniger.',ic:'leaf',c:'#f39448'},
+ {n:'Winter',k:'Frost',d:'Tiere haben −1 Angriff – außer mit Winterfell.',ic:'flake',c:'#bfe6ff'}];
+
+const C={};
+const add=(id,o)=>{C[id]=Object.assign({id,kw:[],rar:1,txt:''},o)};
+const kwl=s=>s.split(' ').filter(Boolean);
+function T(id,name,emo,bio,cost,atk,hp,kw='',x={},rar=1){add(id,Object.assign({name,emo,bio,type:'tier',cost,atk,hp,kw:kwl(kw),rar},x))}
+function P(id,name,emo,bio,cost,hp,kw='',x={},rar=1){add(id,Object.assign({name,emo,bio,type:'pflanze',cost,atk:0,hp,kw:kwl(kw),rar},x))}
+function E(id,name,emo,bio,cost,txt,fx,rar=1,x={}){add(id,Object.assign({name,emo,bio,type:'ereignis',cost,txt,fx,rar},x))}
+
+// Wald
+T('w_eichhorn','Eichhörnchen','🐿️','wald',1,1,2,'',{txt:'<b>Vorrat:</b> Stirbt es, ziehst du eine Karte.',death:p=>drawN(p,1)});
+T('w_igel','Igel','🦔','wald',2,1,3,'panzer dornen');
+T('w_fuchs','Rotfuchs','🦊','wald',2,3,2,'tarnung');
+T('w_dachs','Dachs','🦡','wald',2,2,4,'waechter');
+T('w_specht','Buntspecht','🐦','wald',2,2,1,'',{txt:'<b>Auftauchen:</b> 1 Schaden an ein Ziel.',bc:{t:'any',ai:'dmg',v:1,f:(p,t,s)=>dmg(t,1,s)}});
+T('w_wolf','Grauwolf','🐺','wald',3,3,3,'rudel');
+T('w_keiler','Keiler','🐗','wald',3,3,3,'flink');
+T('w_uhu','Uhu','🦉','wald',3,3,4,'flug',{},2);
+T('w_hirsch','Rothirsch','🦌','wald',4,4,5,'waechter',{},2);
+T('w_leitwolf','Leitwolf','🐺','wald',5,4,4,'rudel',{txt:'<b>Auftauchen:</b> Rufe zwei 2/2 Jungwölfe mit Rudel herbei.',bc:{f:p=>{summon(p,'t_jungwolf');summon(p,'t_jungwolf')}}},3);
+T('w_ursa','Bärin Ursa','🐻','wald',7,6,8,'waechter',{txt:'<b>Auftauchen:</b> Dein Revier erhält 5 Leben zurück.',bc:{f:p=>heal(p,5)}},4);
+P('w_eiche','Alte Eiche','🌳','wald',2,5,'waechter',{txt:'<b>Zugbeginn:</b> Erhält +1 Leben.',start:(p,m)=>buff(m,0,1)},2);
+P('w_beere','Heidelbeerstrauch','🫐','wald',2,3,'',{txt:'<b>Zugbeginn:</b> Dein Revier erhält 2 Leben zurück.',start:p=>heal(p,2)});
+P('w_pilz','Fliegenpilz','🍄','wald',1,2,'',{txt:'<b>Sporen:</b> Stirbt er, erleiden alle gegnerischen Tiere 1 Schaden.',death:p=>foe(p).board.forEach(m=>dmg(m,1))});
+// Herbeigerufene Tiere
+T('t_hase','Feldhase','🐇','wald',1,1,1,'flink',{tok:1});
+T('t_welpe','Wolfswelpe','🐺','wald',1,1,1,'rudel',{tok:1});
+T('t_jungwolf','Jungwolf','🐺','wald',2,2,2,'rudel',{tok:1});
+T('t_frischling','Frischling','🐗','wald',1,1,1,'',{tok:1});
+T('t_hering','Hering','🐟','ozean',1,1,1,'rudel',{tok:1});
+T('t_gnu','Gnu','🐃','savanne',2,2,1,'flink',{tok:1});
+// Savanne
+T('s_ameise','Treiberameisen','🐜','savanne',1,1,1,'rudel');
+T('s_skorpion','Skorpion','🦂','savanne',2,1,2,'gift');
+T('s_zebra','Zebra','🦓','savanne',2,2,2,'rudel');
+T('s_pavian','Pavian','🐒','savanne',2,2,2,'',{txt:'<b>Auftauchen:</b> Ein anderes eigenes Tier erhält +1/+1.',bc:{t:'friendlyMinion',ai:'buff',f:(p,t)=>buff(t,1,1)}});
+T('s_gepard','Gepard','🐆','savanne',4,4,3,'flink',{},2);
+T('s_mamba','Schwarze Mamba','🐍','savanne',4,1,2,'gift flink',{},3);
+T('s_geier','Geier','🦅','savanne',3,2,3,'flug aas',{},2);
+T('s_krokodil','Nilkrokodil','🐊','savanne',5,5,5,'tarnung');
+T('s_giraffe','Giraffe','🦒','savanne',4,3,5,'',{txt:'<b>Weitblick:</b> Beim Auftauchen ziehst du eine Karte.',bc:{f:p=>drawN(p,1)}});
+T('s_loewe','Löwe','🦁','savanne',5,5,5,'',{txt:'<b>Auftauchen:</b> Alle anderen eigenen Tiere erhalten +1 Angriff.',bc:{f:(p,t,s)=>p.board.forEach(m=>{if(m!==s)buff(m,1,0)})}},3);
+T('s_nashorn','Spitzmaulnashorn','🦏','savanne',6,5,6,'panzer flink',{},3);
+T('s_elefant','Elefantin Amani','🐘','savanne',8,7,8,'waechter',{txt:'<b>Auftauchen:</b> 2 Schaden an alle gegnerischen Tiere.',bc:{f:p=>foe(p).board.forEach(m=>dmg(m,2))}},4);
+P('s_palme','Oasenpalme','🌴','savanne',3,4,'',{txt:'<b>Zugbeginn:</b> Alle eigenen Charaktere erhalten 1 Leben zurück.',start:p=>{heal(p,1);p.board.forEach(m=>heal(m,1))}},2);
+// Ozean
+T('o_krabbe','Strandkrabbe','🦀','ozean',1,1,2,'panzer');
+T('o_hering','Heringsschwarm','🐟','ozean',1,1,1,'rudel');
+T('o_qualle','Feuerqualle','🪼','ozean',2,1,3,'gift');
+T('o_kugelfisch','Kugelfisch','🐡','ozean',2,1,3,'waechter dornen');
+T('o_otter','Seeotter','🦦','ozean',2,2,2,'',{txt:'<b>Auftauchen:</b> Ein Ziel erhält 3 Leben zurück.',bc:{t:'any',ai:'heal',f:(p,t)=>heal(t,3)}});
+T('o_kalmar','Kalmar','🦑','ozean',3,3,3,'tarnung');
+T('o_seehund','Seehund','🦭','ozean',3,2,4,'',{txt:'<b>Auftauchen:</b> Ein anderes eigenes Tier erhält Panzer.',bc:{t:'friendlyMinion',ai:'shield',f:(p,t)=>{t.shield=true;fx(t,'Panzer','blk')}}});
+T('o_delfin','Delfin','🐬','ozean',3,2,3,'rudel',{txt:'<b>Auftauchen:</b> Ziehe eine Karte.',bc:{f:p=>drawN(p,1)}},2);
+T('o_schildkroete','Meeresschildkröte','🐢','ozean',4,2,6,'waechter panzer',{},2);
+T('o_krake','Riesenkrake','🐙','ozean',5,4,5,'',{txt:'<b>Umklammern:</b> Beim Auftauchen erstarrt ein gegnerisches Tier einen Zug lang.',bc:{t:'enemyMinion',ai:'freeze',f:(p,t)=>freeze(t)}},3);
+T('o_hai','Weißer Hai','🦈','ozean',6,6,5,'flink',{},3);
+T('o_wal','Blauwal Okeanos','🐋','ozean',9,8,10,'waechter',{txt:'<b>Auftauchen:</b> Alle anderen eigenen Tiere erhalten +2/+2.',bc:{f:(p,t,s)=>p.board.forEach(m=>{if(m!==s)buff(m,2,2)})}},4);
+P('o_koralle','Korallenriff','🪸','ozean',3,4,'',{txt:'<b>Zugbeginn:</b> Rufe einen 1/1 Hering mit Rudel herbei.',start:p=>summon(p,'t_hering')},2);
+// Arktis
+T('a_pinguin','Kaiserpinguin','🐧','arktis',1,1,3,'winterfell rudel');
+T('a_hase','Schneehase','🐇','arktis',1,2,1,'winterfell tarnung');
+T('a_polarfuchs','Polarfuchs','🦊','arktis',2,3,1,'winterfell flink');
+T('a_vielfrass','Vielfraß','🦡','arktis',2,2,2,'winterfell aas');
+T('a_polarwolf','Polarwolf','🐺','arktis',3,3,3,'winterfell rudel');
+T('a_schneeeule','Schneeeule','🦉','arktis',3,3,3,'winterfell flug');
+T('a_rentier','Rentier','🦌','arktis',3,3,4,'winterfell',{txt:'<b>Auftauchen:</b> Ist Winter, ziehst du eine Karte.',bc:{f:p=>{if(G.season===3)drawN(p,1)}}});
+T('a_walross','Walross','🦭','arktis',4,3,6,'winterfell waechter',{},2);
+T('a_moschus','Moschusochse','🐂','arktis',5,4,6,'winterfell waechter panzer',{},2);
+T('a_orca','Schwertwal','🐳','arktis',6,5,5,'winterfell rudel',{txt:'<b>Auftauchen:</b> 2 Schaden an ein gegnerisches Tier.',bc:{t:'enemyMinion',ai:'dmg',v:2,f:(p,t,s)=>dmg(t,2,s)}},3);
+T('a_nanuq','Eisbärin Nanuq','🐻‍❄️','arktis',7,7,7,'winterfell',{txt:'<b>Auftauchen:</b> Alle gegnerischen Tiere erstarren einen Zug lang.',bc:{f:p=>foe(p).board.forEach(freeze)}},4);
+P('a_flechte','Rentierflechte','🌿','arktis',1,3,'winterfell',{txt:'<b>Zugbeginn:</b> Dein Revier erhält 1 Schutz.',start:p=>armor(p,1)});
+// Wüste
+T('d_maus','Wüstenspringmaus','🐁','wueste',1,1,1,'tarnung',{txt:'<b>Vorrat:</b> Stirbt sie, ziehst du eine Karte.',death:p=>drawN(p,1)});
+T('d_fennek','Fennek','🦊','wueste',2,2,2,'tarnung');
+T('d_kaefer','Skarabäus','🪲','wueste',2,2,3,'panzer');
+T('d_kamel','Dromedar','🐫','wueste',4,3,7,'waechter',{},2);
+T('d_waran','Komodowaran','🦎','wueste',6,5,6,'gift',{},4);
+P('d_kaktus','Saguaro-Kaktus','🌵','wueste',2,5,'waechter dornen');
+// Ereignisse
+E('e_honig','Wilder Honig','🍯','natur',0,'+1 Nahrung in diesem Zug.',{ai:'mana',f:p=>{p.food+=1}},1,{tok:1});
+E('e_vorrat','Wintervorrat','🌰','natur',3,'Ziehe 2 Karten.',{ai:'draw',f:p=>drawN(p,2)});
+E('e_regen','Sommerregen','🌧️','natur',2,'Alle eigenen Charaktere erhalten 3 Leben zurück.',{ai:'heal',f:p=>{heal(p,3);p.board.forEach(m=>heal(m,3))}});
+E('e_stein','Steinschlag','🪨','natur',1,'2 Schaden an ein Tier.',{t:'minion',ai:'dmg',v:2,f:(p,t)=>dmg(t,2)});
+E('e_blitz','Blitzschlag','⚡','natur',4,'4 Schaden an ein Ziel.',{t:'any',ai:'dmg',v:4,f:(p,t)=>dmg(t,4)},2);
+E('e_feuer','Waldbrand','🔥','natur',5,'3 Schaden an ALLE Tiere.',{ai:'aoe',aoe:{n:3,who:'all'},f:()=>allMins().forEach(m=>dmg(m,3))},2);
+E('e_bienen','Bienenschwarm','🐝','natur',2,'Drei Stiche: je 1 Schaden an zufällige Gegner.',{ai:'random',f:p=>{for(let i=0;i<3;i++){const c=[...foe(p).board.filter(alive),foe(p)];dmg(rnd(c),1)}}});
+E('e_beute','Reiche Beute','🍓','natur',2,'Ein eigenes Tier erhält +2/+2.',{t:'friendlyMinion',ai:'buff',f:(p,t)=>buff(t,2,2)});
+E('e_tarn','Laubtarnung','🍂','natur',1,'Ein eigenes Tier erhält Tarnung und +1 Angriff.',{t:'friendlyMinion',ai:'stealth',f:(p,t)=>{t.stealth=true;buff(t,1,0)}});
+E('e_herde','Herdenwanderung','🐃','savanne',5,'Rufe drei 2/1 Gnus mit Flink herbei.',{ai:'summon',f:p=>{for(let i=0;i<3;i++)summon(p,'t_gnu')}},2);
+E('e_flut','Springflut','🌊','ozean',2,'Ein Tier kehrt auf die Hand seines Besitzers zurück.',{t:'minion',ai:'bounce',f:(p,t)=>bounce(t)});
+E('e_boe','Eisige Böe','🌬️','arktis',1,'1 Schaden an ein Tier. Es erstarrt einen Zug lang.',{t:'minion',ai:'freeze1',f:(p,t)=>{dmg(t,1);freeze(t)}});
+E('e_schneesturm','Schneesturm','🌨️','arktis',5,'2 Schaden an alle Tiere ohne Winterfell.',{ai:'aoe',aoe:{n:2,who:'nowinter'},f:()=>allMins().forEach(m=>{if(!m.kw.has('winterfell'))dmg(m,2)})},2);
+E('e_lawine','Lawine','🏔️','arktis',6,'4 Schaden an alle gegnerischen Tiere.',{ai:'aoe',aoe:{n:4,who:'enemy'},f:p=>foe(p).board.forEach(m=>dmg(m,4))},3);
+E('e_sand','Sandsturm','🌪️','wueste',3,'2 Schaden an ALLE Tiere.',{ai:'aoe',aoe:{n:2,who:'all'},f:()=>allMins().forEach(m=>dmg(m,2))});
+E('e_hitze','Hitzewelle','☀️','wueste',4,'2 Schaden an alle gegnerischen Tiere und ihr Revier.',{ai:'aoe',aoe:{n:2,who:'enemy',face:2},f:p=>{foe(p).board.forEach(m=>dmg(m,2));dmg(foe(p),2)}},2);
+
+const DECKS={
+ wald:{n:'Waldbund',lead:'wald',c:{w_eichhorn:2,e_vorrat:1,w_fuchs:2,w_dachs:2,w_specht:2,w_wolf:2,w_keiler:2,w_uhu:2,w_hirsch:1,w_leitwolf:1,w_ursa:1,w_eiche:1,e_stein:1}},
+ savanne:{n:'Savannenherde',lead:'savanne',c:{s_ameise:2,s_skorpion:2,s_zebra:1,s_pavian:2,s_gepard:2,s_mamba:1,s_geier:2,s_krokodil:2,s_giraffe:1,s_loewe:1,s_nashorn:1,s_elefant:1,e_bienen:1,e_herde:1}},
+ ozean:{n:'Gezeitenschwarm',lead:'ozean',c:{o_krabbe:2,o_hering:1,o_koralle:1,o_qualle:2,o_kugelfisch:1,o_otter:2,o_kalmar:2,o_seehund:2,o_delfin:2,o_schildkroete:1,o_krake:1,o_hai:1,o_wal:1,e_flut:1}},
+ arktis:{n:'Nordwind',lead:'arktis',c:{a_pinguin:2,a_hase:2,a_polarfuchs:2,a_vielfrass:1,a_polarwolf:2,a_schneeeule:2,a_rentier:2,a_walross:1,a_flechte:1,a_moschus:1,a_orca:1,a_nanuq:1,e_boe:1,e_schneesturm:1}},
+ wueste:{n:'Staubsturm',lead:'wueste',c:{d_maus:2,s_skorpion:2,d_fennek:2,d_kaefer:2,d_kaktus:2,d_kamel:2,s_geier:2,d_waran:1,s_mamba:1,e_sand:2,e_hitze:1,e_stein:1}}
+};
+const WOLF={w_wolf:2,w_leitwolf:1,w_fuchs:2,w_dachs:2,w_eichhorn:2,w_keiler:2,w_uhu:1,w_specht:2,w_igel:2,w_hirsch:1,w_pilz:1,e_vorrat:1,e_stein:1};
+const MILA={o_krabbe:2,o_hering:2,o_qualle:1,o_otter:2,o_kalmar:1,o_seehund:2,o_delfin:1,o_kugelfisch:2,o_schildkroete:1,o_koralle:1,e_regen:1,e_flut:1,o_hai:1,e_beute:2};
+const TUT_ME=['w_eichhorn','w_dachs','w_specht','w_wolf','w_keiler','w_uhu','w_igel','w_fuchs','w_wolf','w_hirsch','w_eichhorn','w_keiler','w_uhu','w_dachs','w_fuchs','w_specht','w_leitwolf','w_igel','w_ursa','w_eiche'];
+const TUT_OP=['t_frischling','w_igel','w_keiler','t_frischling','w_eichhorn','t_frischling','w_dachs','w_keiler','w_pilz','t_frischling','w_fuchs','w_wolf','w_eichhorn','w_dachs','w_uhu','w_keiler','w_wolf','t_frischling','w_igel','w_hirsch'];
+
+const POW={
+ lockruf:{n:'Lockruf',cost:2,t:null,txt:'Rufe einen 1/1 Feldhasen mit Flink herbei.',i:'paw',f:p=>summon(p,'t_hase')},
+ heulen:{n:'Heulen',cost:2,t:null,txt:'Rufe einen 1/1 Wolfswelpen mit Rudel herbei.',i:'paw',f:p=>summon(p,'t_welpe')},
+ glut:{n:'Sonnenglut',cost:2,t:'any',ai:'dmg',v:1,txt:'Füge einem Ziel 1 Schaden zu.',i:'sun',f:(p,t)=>dmg(t,1)},
+ stroemung:{n:'Strömung',cost:2,t:'friendlyMinion',ai:'buff',txt:'Ein eigenes Tier erhält +1/+1.',i:'wave',f:(p,t)=>buff(t,1,1)},
+ eisdecke:{n:'Eisdecke',cost:2,t:null,txt:'Dein Revier erhält 2 Schutz.',i:'flake',f:p=>armor(p,2)},
+ flimmern:{n:'Hitzeflimmern',cost:3,t:null,txt:'1 Schaden an alle gegnerischen Tiere.',i:'sun',f:p=>foe(p).board.forEach(m=>dmg(m,1))}
+};
+for(const k in POW)POW[k].key=k;
+const LEAD={
+ wald:{name:'Eiko',title:'Rothirsch',emo:'🦌',bio:'wald',pow:'lockruf'},
+ savanne:{name:'Asha',title:'Löwin',emo:'🦁',bio:'savanne',pow:'glut'},
+ ozean:{name:'Tava',title:'Buckelwal',emo:'🐋',bio:'ozean',pow:'stroemung'},
+ arktis:{name:'Nanuq',title:'Eisbärin',emo:'🐻‍❄️',bio:'arktis',pow:'eisdecke'},
+ wueste:{name:'Die Große Dürre',title:'Naturgewalt',emo:'🏜️',bio:'wueste',pow:'flimmern'}
+};
+const unl=b=>b==='wald'||b==='natur'||!!SAVE.unl[b];
+const LOCKCH={savanne:3,ozean:5,arktis:6,wueste:7};
+
+const SPK={otti:{n:'Ottilie',t:'Uhu',e:'🦉'},eiko:{n:'Eiko',t:'Rothirsch',e:'🦌'},rotte:{n:'Frischling',e:'🐗'},grau:{n:'Graumähne',t:'Leitwolf',e:'🐺'},asha:{n:'Asha',t:'Löwin',e:'🦁'},mila:{n:'Mila',t:'Seehund',e:'🦭'},krake:{n:'Der Alte Krake',e:'🐙'},nanuq:{n:'Nanuq',t:'Eisbärin',e:'🐻‍❄️'},duerre:{n:'Die Große Dürre',e:'🏜️'}};
+const LEFTSPK=['eiko','otti'];
+const CH=[
+{n:1,title:'Erste Spuren',sub:'Die Frischlings-Rotte',bio:'wald',tutch:true,foe:{name:'Frischlings-Rotte',emo:'🐗'},
+ intro:[['otti','Eiko, wach auf. Spürst du es? Die Quelle am Grund unseres Tals wird mit jedem Tag schwächer.'],['eiko','Das Wasser ist warm geworden. Und die Kraniche ziehen viel früher als sonst.'],['otti','Von Süden kriecht die Große Dürre heran. Kein Revier kann ihr allein standhalten.'],['otti','Nur wenn die großen Anführer der Wildnis zusammenstehen, haben wir eine Chance. Aber Respekt verdient man sich hier nur auf eine Art: im Revierkampf.'],['otti','Fang klein an. Eine Rotte Frischlinge wühlt gerade dein Unterholz um. Zeig ihnen, wer hier wacht!']],
+ outro:[['rotte','Schon gut, schon gut! Wir graben woanders!'],['otti','Nicht schlecht für den Anfang. Aber im Norden des Waldes herrscht Graumähne – und sein Rudel hört auf niemanden.']]},
+{n:2,title:'Graumähnes Rudel',sub:'Der alte Leitwolf',bio:'wald',foe:{name:'Graumähne',emo:'🐺',bio:'wald',power:'heulen',hp:28,diff:'easy',deck:WOLF},
+ intro:[['grau','Ein Hirsch, der freiwillig zu Wölfen kommt? Mutig. Oder dumm.'],['eiko','Wenn die Quelle versiegt, gibt es bald weder Hirsche noch Wölfe in diesem Wald.'],['grau','… Kluge Worte. Aber das Rudel folgt keinen Worten. Es folgt Stärke.']],
+ outro:[['grau','Du hast Mut, Hirsch. Wenn die Dürre kommt, wird mein Rudel an deiner Seite heulen.'],['grau','Geh nach Süden, in die Savanne. Asha wird dich weniger freundlich empfangen als ich.'],['otti','Weniger freundlich als ein Wolfsrudel … na wunderbar.']]},
+{n:3,title:'Die Löwin der Savanne',sub:'Asha und ihre Herden',bio:'savanne',reward:'savanne',foe:{name:'Asha',emo:'🦁',bio:'savanne',power:'glut',hp:30,diff:'normal',deck:'savanne'},
+ intro:[['otti','Die Savanne. Sieh nur – die Wasserlöcher sind schon zu Schlamm geworden.'],['asha','Waldtiere. Ihr kommt spät. Meine Herden wandern seit Monden nach Norden, dem Wasser hinterher.'],['eiko','Dann lass uns gemeinsam gegen die Dürre stehen, Asha.'],['asha','Die Savanne folgt nur der Stärksten. Beweise, dass du es wert bist.']],
+ outro:[['asha','Du kämpfst mit dem Herzen einer Löwin, Hirsch. Meine Herden werden dir folgen.'],['asha','Aber Stärke allein bringt keinen Regen. Den bringt nur das Meer.'],['otti','Sie hat recht. Wir müssen zur Küste.']]},
+{n:4,title:'Die Gezeitenküste',sub:'Mila und die Kolonie',bio:'ozean',foe:{name:'Mila',emo:'🦭',bio:'ozean',power:'stroemung',hp:24,diff:'easy',deck:MILA},
+ intro:[['otti','Riechst du das Salz? Über dem Meer ballen sich Wolken – genug Regen für das ganze Tal.'],['mila','Halt, halt, halt! Die Küste gehört der Kolonie. Hier wird nicht gedrängelt!'],['eiko','Wir wollen nur zum Alten Kraken.'],['mila','Zum Kraken? Ha! Erst kommst du an uns vorbei.']],
+ outro:[['mila','Na gut, na gut. Du darfst durch.'],['mila','Der Krake lebt da unten, wo kein Licht mehr hinkommt. Er lenkt die Strömungen. Viel Glück – du wirst es brauchen.']]},
+{n:5,title:'Der Krake der Tiefe',sub:'Herr der Strömungen',bio:'ozean',reward:'ozean',foe:{name:'Der Alte Krake',emo:'🐙',bio:'ozean',power:'stroemung',hp:30,diff:'normal',deck:'ozean'},
+ intro:[['krake','Acht Arme, drei Herzen – und ein Landtier, das meine Ruhe stört.'],['eiko','Die Strömungen tragen die Wolken. Ohne dich erreicht kein Regen unser Tal.'],['krake','Was kümmert mich euer Tal? … Ringe mit mir. Dann sehen wir weiter.']],
+ outro:[['krake','Du hast mich losgelassen, bevor ich fiel. Das ehrt dich.'],['krake','Ich drehe die Strömung. Die Wolken ziehen landeinwärts – aber die Hitze wird sie auflösen, bevor sie regnen.'],['otti','Dann brauchen wir Kälte. Und die gibt es nur ganz im Norden.']]},
+{n:6,title:'Herrin des Eises',sub:'Nanuq, die Eisbärin',bio:'arktis',reward:'arktis',foe:{name:'Nanuq',emo:'🐻‍❄️',bio:'arktis',power:'eisdecke',hp:30,diff:'normal',deck:'arktis'},
+ intro:[['otti','Das ewige Eis. Hier oben ist sogar mein Gefieder zu dünn.'],['nanuq','Mein Eis schmilzt jedes Jahr ein Stück mehr. Und jetzt kommt ein Hirsch und will etwas von mir?'],['eiko','Wir haben denselben Feind, Nanuq. Die Hitze nimmt dir dein Eis und uns unser Wasser.'],['nanuq','Im Eis überlebt nur, wer standhält. Zeig mir, dass du standhältst.']],
+ outro:[['nanuq','Standhaft wie ein Gletscher. Gut.'],['nanuq','Wenn die Dürre kommt, bringe ich den Nordwind. Dann werden die Wolken schwer.'],['otti','Eiko … ich glaube, es ist so weit. Die Dürre hat das Tal erreicht.']]},
+{n:7,title:'Die Große Dürre',sub:'Der letzte Revierkampf',bio:'wueste',reward:'wueste',foe:{name:'Die Große Dürre',emo:'🏜️',bio:'wueste',power:'flimmern',hp:40,diff:'hard',deck:'wueste'},
+ intro:[['otti','Sieh nur. Der Himmel ist weiß vor Hitze, die Quelle nur noch ein Rinnsal.'],['duerre','Ich bin kein Tier, kleiner Hirsch. Ich bin Staub. Ich bin Durst. Ich nehme mir, was übrig bleibt.'],['eiko','Dann wirst du heute nichts bekommen. Wir sind nicht mehr allein.'],['otti','Halte stand, Eiko! Die Wolken sind schon unterwegs!']],
+ outro:[['otti','Hörst du das?'],['eiko','… Regen.'],['asha','Die Wasserlöcher füllen sich. Meine Herden kehren heim.'],['grau','Das Rudel hat gut gekämpft. Für einen Hirsch warst du gar nicht übel.'],['otti','Die Wildnis kennt keine Herrscher, Eiko. Nur Gleichgewicht. Und heute hast du es zurückgebracht.']]}
+];
+const REWARD={savanne:'Neues Deck: <b>Savannenherde</b> mit Asha als Anführerin. Alle Savannenkarten stehen jetzt auch für dein eigenes Deck bereit.',ozean:'Neues Deck: <b>Gezeitenschwarm</b> mit Buckelwal Tava. Alle Meereskarten sind freigeschaltet.',arktis:'Neues Deck: <b>Nordwind</b> mit Eisbärin Nanuq. Alle Arktiskarten sind freigeschaltet.',wueste:'Die Wüstenkarten und das Deck <b>Staubsturm</b> sind freigeschaltet.'};
+
+const TUT=[
+ {txt:'Willkommen zum <b>Revierkampf</b>! Oben die Frischlings-Rotte, unten du: Eiko. Wer die <b>Lebenskraft</b> (rote Zahl) des Gegners auf 0 bringt, gewinnt.',next:1,hl:'#eHero .hero'},
+ {txt:'Unten liegen deine Handkarten. Die Zahl im <b>grünen Blatt</b> ist der Preis in Nahrung. Jeden Zug bekommst du 1 Nahrung mehr – bis maximal 10.',next:1,hl:'#pHero .food'},
+ {txt:'Tippe das <b>Eichhörnchen</b> an – und dann noch einmal, um es auf dein Revier zu holen.',wait:'play:w_eichhorn',only:['play:w_eichhorn']},
+ {txt:'Neue Tiere müssen sich erst <b>eingewöhnen</b>: Sie greifen ab deinem nächsten Zug an. Orange ist der <b>Angriff</b>, rot das <b>Leben</b>.',next:1},
+ {txt:'Mehr Nahrung hast du nicht. Tippe auf <b>„Zug beenden“</b>.',wait:'end',only:['end'],hl:'#endBtn'},
+ {txt:'Dein Eichhörnchen leuchtet grün – es ist <b>bereit</b>! Tippe es an und dann den <b>Frischling</b>, um ihn anzugreifen.',wait:'attack',only:['attack'],waitTurn:1},
+ {txt:'Beide Tiere verletzen sich gegenseitig. Das Eichhörnchen hat <b>Vorrat</b>: Wenn es stirbt, ziehst du eine Karte nach.',next:1},
+ {txt:'Spiele jetzt den <b>Dachs</b>. Er ist ein <b>Revierwächter</b>: Gegnerische Tiere müssen ihn zuerst angreifen.',wait:'play:w_dachs',only:['play:w_dachs']},
+ {txt:'Gut. Beende deinen Zug.',wait:'end',only:['end'],hl:'#endBtn'},
+ {txt:'Gesehen? Der <b>Keiler</b> ist <b>Flink</b> und durfte sofort angreifen – aber zuerst musste er an deinem Dachs vorbei. Spiele jetzt den <b>Buntspecht</b> und wähle ein rot leuchtendes Ziel, zum Beispiel den <b>Igel</b>.',wait:'play:w_specht',only:['play:w_specht'],waitTurn:1},
+ {txt:'Gut gezielt! Merke dir: Tiere mit <b>Panzer</b> (goldener Ring) wehren den ersten Schaden komplett ab – erst danach sind sie verwundbar.',next:1},
+ {txt:'Rechts neben Eiko ist dein <b>Instinkt</b>: Für 2 Nahrung rufst du einen Feldhasen – einmal pro Zug.',next:1,hl:'#pHero .power'},
+ {txt:'Achte auf die <b>Jahreszeit</b>! Sie wechselt alle zwei Runden und verändert das Spiel. Tippe sie an, um alle Regeln zu sehen.',next:1,hl:'.season'},
+ {txt:'Tipp: Halte Karten gedrückt oder tippe gegnerische Tiere an, um Details zu sehen. Und jetzt: Vertreibe die Rotte!',next:1,last:1}
+];
+
+/* ---------- Ton ---------- */
+let AC=null;
+function ac(){if(!SAVE.sound)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='sine',v=.12,slide=1,delay=0){const a=ac();if(!a)return;const t=a.currentTime+delay;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide!==1)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,v=.1,fc=1200){const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*d);const b=a.createBuffer(1,n,a.sampleRate);const ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=fc;const g=a.createGain();g.gain.value=v;s.connect(f).connect(g).connect(a.destination);s.start()}
+const SFX={card:()=>{noise(.16,.12,1800);tone(520,.12,'triangle',.04,1.4)},hit:()=>{tone(150,.2,'sine',.25,.5);noise(.1,.12,500)},die:()=>tone(320,.38,'triangle',.1,.4),buff:()=>tone(660,.16,'sine',.07,1.5),season:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.55,'sine',.06,1,i*.09)),win:()=>[523,659,784,1046,1318].forEach((f,i)=>tone(f,.6,'triangle',.08,1,i*.12)),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.6,'sine',.08,1,i*.16)),click:()=>tone(880,.05,'sine',.035),shield:()=>tone(1200,.22,'sine',.07,.7),turn:()=>{tone(392,.25,'triangle',.07);tone(587,.35,'triangle',.06,1,.12)},power:()=>tone(300,.3,'sawtooth',.04,2)};
+function sfx(n){try{SFX[n]&&SFX[n]()}catch(e){}}
+
+/* ---------- Spiel-Engine ---------- */
+let G=null,UID=0;
+const FXQ=[];
+const foe=p=>G.p[1-p.idx];
+const allMins=()=>[...G.p[0].board,...G.p[1].board];
+const alive=m=>!m.dead&&m.hp>0;
+const keyOf=t=>t.isHero?'h'+t.idx:'m'+t.uid;
+const elOf=t=>document.querySelector(`[data-key="${keyOf(t)}"]`);
+function expand(c){const a=[];for(const[k,n]of Object.entries(c))for(let i=0;i<n;i++)a.push(k);return a}
+const mkCard=id=>({uid:++UID,id});
+function mkPlayer(idx,o){const hp=o.hp||30;return{idx,isHero:true,name:o.name,emo:o.emo,bio:o.bio,power:o.pow?POW[o.pow]:null,hp,maxHp:hp,armor:0,food:0,maxFood:0,deck:(o.fixed?o.deck.slice():shuffle(o.deck.slice())).map(mkCard),hand:[],board:[],powerUsed:false,fatigue:0,ai:!!o.ai,diff:o.diff||'normal'}}
+
+function fx(t,txt,k){FXQ.push({key:keyOf(t),txt,k})}
+function dmg(t,n,src){
+ if(!t||n<=0)return 0;
+ if(t.isHero){const a=Math.min(t.armor,n);t.armor-=a;t.hp-=n-a;fx(t,'−'+n,'dmg');if(n>=5)G.shake=true;return n}
+ if(!alive(t))return 0;
+ if(t.shield){t.shield=false;fx(t,'Panzer!','blk');sfx('shield');return 0}
+ t.hp-=n;fx(t,'−'+n,'dmg');
+ if(src&&!src.isHero&&src.kw&&src.kw.has('gift'))t.dead=true;
+ return n}
+function heal(t,n){if(!t)return;const a=Math.min(n,t.maxHp-t.hp);if(a>0){t.hp+=a;fx(t,'+'+a,'heal')}}
+function buff(m,a,h){if(!m||m.isHero)return;m.atk+=a;m.hp+=h;m.maxHp+=h;fx(m,`+${a}/+${h}`,'buf')}
+function armor(p,n){p.armor+=n;fx(p,'+'+n+' Schutz','arm')}
+function freeze(m){if(!m||m.isHero||!alive(m))return;m.frozen=1;fx(m,'Erstarrt','ice')}
+function bounce(m){const p=G.p[m.owner];p.board=p.board.filter(x=>x!==m);if(p.hand.length<10)p.hand.push(mkCard(m.id));toast(`${C[m.id].name} kehrt auf die Hand zurück`)}
+function drawN(p,n){for(let i=0;i<n;i++){if(!p.deck.length){p.fatigue++;dmg(p,p.fatigue);toast(`${p.idx?p.name:'Du'}: Stapel leer – Hunger (${p.fatigue})`);continue}const c=p.deck.shift();if(p.hand.length>=10)toast(`${C[c.id].name} verfällt – Hand voll`);else p.hand.push(c)}}
+function summon(p,id){if(p.board.length>=6)return null;const d=C[id];
+ const m={uid:++UID,id,owner:p.idx,atk:d.atk,hp:d.hp,maxHp:d.hp,kw:new Set(d.kw),shield:d.kw.includes('panzer'),stealth:d.kw.includes('tarnung'),fresh:true,attacks:0,frozen:0,born:true};
+ if(G.season===0&&d.type==='tier'){m.hp++;m.maxHp++}
+ p.board.push(m);return m}
+function atkOf(m){const d=C[m.id];if(d.type==='pflanze')return 0;let a=m.atk;
+ if(m.kw.has('rudel'))a+=G.p[m.owner].board.filter(o=>o!==m&&o.kw.has('rudel')&&alive(o)).length;
+ if(G.season===1)a+=1;else if(G.season===3&&!m.kw.has('winterfell'))a-=1;
+ return Math.max(0,a)}
+function costOf(p,c){const d=C[c.id];let k=d.cost;if(G&&d.type==='ereignis'&&G.season===2)k-=1;return Math.max(0,k)}
+function canAttack(m){return m.owner===G.cur&&C[m.id].type==='tier'&&(!m.fresh||m.kw.has('flink'))&&m.attacks<1&&!m.frozen&&atkOf(m)>0&&alive(m)}
+function attackTargets(m){const op=G.p[1-m.owner];const mins=op.board.filter(x=>alive(x)&&!x.stealth);const ta=mins.filter(x=>x.kw.has('waechter'));if(ta.length&&!m.kw.has('flug'))return ta;return[...mins,op]}
+function validTargets(p,spec){if(!spec)return[];const op=foe(p);const mins=allMins().filter(m=>alive(m)&&(m.owner===p.idx||!m.stealth));
+ if(spec==='any')return[...mins,p,op];if(spec==='minion')return mins;if(spec==='enemyMinion')return mins.filter(m=>m.owner!==p.idx);if(spec==='friendlyMinion')return mins.filter(m=>m.owner===p.idx&&C[m.id].type==='tier');return[]}
+function needTarget(d){return d.type==='ereignis'?(d.fx.t||null):((d.bc&&d.bc.t)||null)}
+function canPlay(p,c){const d=C[c.id];if(costOf(p,c)>p.food)return false;if(d.type!=='ereignis'&&p.board.length>=6)return false;if(d.type==='ereignis'&&d.fx.t&&!validTargets(p,d.fx.t).length)return false;return true}
+function powerUsable(p){const pw=p.power;if(!pw)return false;if(pw.t)return validTargets(p,pw.t).length>0;if(pw.key==='lockruf'||pw.key==='heulen')return p.board.length<6;return true}
+function findMin(uid){for(const p of G.p){const m=p.board.find(x=>x.uid===uid);if(m)return m}return null}
+
+async function playCard(p,c,t){
+ const d=C[c.id];p.food-=costOf(p,c);p.hand=p.hand.filter(x=>x!==c);
+ if(p.ai)await showcase(c,t);
+ if(d.type==='ereignis'){sfx('card');d.fx.f(p,t);render();}
+ else{const m=summon(p,c.id);sfx('card');render();await sleep(360);if(m&&d.bc&&(!d.bc.t||t))d.bc.f(p,t,m)}
+ await settle();
+ if(!p.ai)tutEvent('play:'+c.id)}
+async function usePower(p,t){const pw=p.power;p.food-=pw.cost;p.powerUsed=true;sfx('power');if(p.ai){toast(`${p.name}: ${pw.n}`);if(t){const el=elOf(t);if(el)el.classList.add('aim')}await sleep(500)}pw.f(p,t);render();await settle();if(!p.ai)tutEvent('power')}
+async function attack(a,t){
+ a.attacks++;a.stealth=false;render();
+ const ae=elOf(a),te=elOf(t);
+ if(ae&&te&&!RM&&ae.animate)await lunge(ae,te);
+ sfx('hit');
+ const aa=atkOf(a),ta=t.isHero?0:atkOf(t);
+ dmg(t,aa,a);
+ if(!t.isHero){const back=ta+(t.kw.has('dornen')?1:0);if(back>0)dmg(a,back,t)}
+ await settle();
+ if(G&&a.owner===0)tutEvent('attack')}
+async function lunge(ae,te){const a=ae.getBoundingClientRect(),b=te.getBoundingClientRect();const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);ae.style.zIndex=40;
+ const dur=480*SPEED*(SAVE.fast?.6:1);if(dur<5)return;
+ const an=ae.animate([{transform:'none'},{transform:`translate(${dx*.12}px,${dy*.12-8}px) scale(1.1)`,offset:.3},{transform:`translate(${dx*.8}px,${dy*.8}px) scale(1.04)`,offset:.6},{transform:'none'}],{duration:dur,easing:'ease-in-out'});
+ setTimeout(()=>{te.classList.remove('shake');void te.offsetWidth;te.classList.add('shake')},dur*.6);
+ try{await an.finished}catch(e){}ae.style.zIndex=''}
+async function settle(){
+ if(!G)return;render();await showFx();
+ for(let guard=0;guard<12;guard++){
+  const dead=[];for(const p of G.p)for(const m of p.board)if(m.hp<=0||m.dead)dead.push(m);
+  if(!dead.length)break;
+  await animDeaths(dead);
+  for(const m of dead){const p=G.p[m.owner];p.board=p.board.filter(x=>x!==m)}
+  for(const m of dead){const d=C[m.id];if(d.death)d.death(G.p[m.owner],m);
+   for(const p of G.p)for(const o of p.board)if(o.kw.has('aas')&&alive(o)){o.atk++;o.hp++;o.maxHp++;fx(o,'+1/+1','buf')}}
+  render();await showFx()}
+ checkEnd()}
+function checkEnd(){if(!G||G.over)return;const d0=G.p[0].hp<=0,d1=G.p[1].hp<=0;if(d0||d1){G.over=true;const win=!d0&&d1;setTimeout(()=>endGame(win),700*SPEED)}}
+async function startTurn(){
+ if(!G||G.over)return;
+ const p=G.p[G.cur];G.gturn++;
+ const ns=Math.floor((G.gturn-1)/4)%4;
+ if(ns!==G.season){G.season=ns;setSeasonBg();render();await seasonBanner();tutEvent('season')}
+ p.maxFood=Math.min(10,p.maxFood+1);p.food=p.maxFood;p.powerUsed=false;
+ for(const m of p.board){m.fresh=false;m.attacks=0}
+ for(const m of [...p.board]){const d=C[m.id];if(d.start&&alive(m))d.start(p,m)}
+ drawN(p,1);
+ render();await settle();if(!G||G.over)return;
+ if(p.ai)await aiTurn()}
+async function endTurn(){if(!G||G.over)return;const p=G.p[G.cur];for(const m of p.board)if(m.frozen>0)m.frozen--;
+ G.cur=1-G.cur;render();await turnBanner();await startTurn()}
+
+/* ---------- KI ---------- */
+const val=m=>atkOf(m)+m.hp+(m.kw.has('waechter')?1:0)+(m.kw.has('gift')?2:0)+(m.shield?2:0)+(C[m.id].start?2:0);
+function aiPick(me,op,vt,hint,v){
+ const en=vt.filter(t=>!t.isHero&&t.owner!==me.idx);
+ switch(hint){
+ case'dmg':{if(vt.includes(op)&&op.hp+op.armor<=v)return op;const kill=en.filter(t=>!t.shield&&t.hp<=v);if(kill.length)return maxBy(kill,val);const sh=en.filter(t=>t.shield);if(sh.length)return maxBy(sh,val);if(vt.includes(op))return op;return en.length?maxBy(en,val):null}
+ case'heal':{if(me.hp<=me.maxHp-3&&vt.includes(me))return me;const own=vt.filter(t=>!t.isHero&&t.owner===me.idx&&t.hp<t.maxHp);return own.length?maxBy(own,t=>t.maxHp-t.hp):(vt.includes(me)?me:null)}
+ case'buff':case'shield':case'stealth':{const own=vt.filter(t=>!t.isHero&&t.owner===me.idx);if(!own.length)return null;return maxBy(own,t=>atkOf(t)*2+t.hp-(hint==='shield'&&t.shield?50:0)-(hint==='stealth'&&t.stealth?50:0))}
+ case'freeze':case'freeze1':case'bounce':{if(!en.length)return null;if(hint==='freeze1'){const k=en.filter(t=>!t.shield&&t.hp<=1);if(k.length)return maxBy(k,val)}return maxBy(en,t=>hint==='bounce'?C[t.id].cost:atkOf(t)-(t.frozen?20:0))}
+ }return vt[0]||null}
+function aoeEval(me,a){let s=0;for(const m of allMins()){if(!alive(m))continue;const hit=a.who==='all'||(a.who==='enemy'&&m.owner!==me.idx)||(a.who==='nowinter'&&!m.kw.has('winterfell'));if(!hit)continue;const kill=!m.shield&&m.hp<=a.n;const sign=m.owner===me.idx?-1:1;s+=sign*(kill?val(m):(m.shield?1.5:Math.min(a.n,m.hp)*.5))}if(a.face)s+=a.face*.5;return s}
+function aiEventScore(me,op,d,t){const f=d.fx;switch(f.ai){
+ case'dmg':if(t===op)return op.hp+op.armor<=f.v?100:(f.v>=3&&me.hand.length>5?3:0);if(!t||t.isHero)return 0;return(!t.shield&&t.hp<=f.v)?12+val(t):(t.shield?5:2);
+ case'aoe':{const s=aoeEval(me,f.aoe);return s>=5?8+s:0}
+ case'draw':return me.hand.length<=5?7:(me.hand.length<=7?3:0);
+ case'heal':{let miss=me.maxHp-me.hp;me.board.forEach(m=>miss+=m.maxHp-m.hp);return miss>=6?5+miss/2:0}
+ case'buff':return t?9+d.cost:0;
+ case'stealth':return t?4:0;
+ case'bounce':return t&&t.owner!==me.idx&&C[t.id].cost>=4?8+C[t.id].cost:0;
+ case'freeze1':return t&&t.owner!==me.idx?((!t.shield&&t.hp<=1)?10+val(t):(atkOf(t)>=3?7:0)):0;
+ case'random':return op.board.some(m=>m.hp===1&&!m.shield)?8:5;
+ case'summon':return me.board.length<=3?14:(me.board.length<=4?6:0);
+ case'mana':return 0}return 1}
+function aiBestPlay(me,op,diff){let best=null;
+ for(const c of me.hand){if(!canPlay(me,c))continue;const d=C[c.id];let score=0,tgt=null;
+  if(d.type!=='ereignis'){score=10+d.cost*2;if(d.bc&&d.bc.t){const vt=validTargets(me,d.bc.t);tgt=aiPick(me,op,vt,d.bc.ai,d.bc.v);if(tgt)score+=3}}
+  else if(c.id==='e_honig'){score=me.hand.some(o=>o!==c&&costOf(me,o)===me.food+1&&(C[o.id].type==='ereignis'||me.board.length<6))?50:0}
+  else{if(d.fx.t){const vt=validTargets(me,d.fx.t);tgt=aiPick(me,op,vt,d.fx.ai,d.fx.v);if(!tgt)continue}score=aiEventScore(me,op,d,tgt)}
+  if(diff==='easy')score+=Math.random()*6;
+  if(score>0&&(!best||score>best.score))best={card:c,tgt,score}}
+ return best}
+function aiPowerTarget(me,op){const pw=me.power;if(pw.t){const vt=validTargets(me,pw.t);if(!vt.length)return false;const t=aiPick(me,op,vt,pw.ai,pw.v);return t||false}
+ if((pw.key==='lockruf'||pw.key==='heulen')&&me.board.length>=6)return false;if(pw.key==='flimmern'&&!op.board.length)return false;return null}
+function aiAttackTarget(a,me,op,diff){
+ const ts=attackTargets(a);if(!ts.length)return null;const faceOK=ts.includes(op);const A=atkOf(a);
+ if(diff==='tut')return faceOK?op:ts[0];
+ if(diff==='easy'&&Math.random()<.45)return faceOK?op:rnd(ts);
+ if(faceOK){const tot=me.board.filter(m=>canAttack(m)&&attackTargets(m).includes(op)).reduce((s,m)=>s+atkOf(m),0);if(tot>=op.hp+op.armor)return op}
+ let best=null,bs=-1e9;
+ for(const t of ts){if(t.isHero)continue;
+  const kills=!t.shield&&(A>=t.hp||(a.kw.has('gift')&&A>0));
+  const back=atkOf(t)+(t.kw.has('dornen')?1:0);
+  const dies=!a.shield&&(back>=a.hp||(t.kw.has('gift')&&atkOf(t)>0));
+  let s;if(kills&&!dies)s=10+val(t);else if(kills&&dies)s=val(t)-val(a)+(atkOf(t)>=4?3:0)+1;else if(!kills&&!dies)s=t.shield?3:(t.kw.has('waechter')?1:-2);else s=-8;
+  if(s>bs){bs=s;best=t}}
+ const faceScore=diff==='hard'?4:3;
+ if(faceOK&&(best===null||bs<faceScore))return op;
+ if(!faceOK&&bs<-5)return null;
+ return best||ts[0]}
+async function aiTurn(){
+ const me=G.p[G.cur],op=G.p[1-G.cur],diff=me.diff;
+ await sleep(450);
+ for(let g=0;g<14&&G&&!G.over;g++){const act=aiBestPlay(me,op,diff);if(!act)break;await playCard(me,act.card,act.tgt);await sleep(280)}
+ if(!G||G.over)return;
+ if(me.power&&!me.powerUsed&&me.food>=me.power.cost){const t=aiPowerTarget(me,op);if(t!==false){await usePower(me,t);await sleep(250)}}
+ for(let g=0;g<14&&G&&!G.over;g++){const att=me.board.filter(m=>canAttack(m)&&attackTargets(m).length).sort((x,y)=>atkOf(y)-atkOf(x));if(!att.length)break;const a=att[0];const t=aiAttackTarget(a,me,op,diff);if(!t){a.attacks=9;continue}await attack(a,t);await sleep(220)}
+ if(!G||G.over)return;
+ await sleep(300);await endTurn()}
+
+/* ---------- Darstellung ---------- */
+const UI={sel:null};
+let targetSet=new Set();
+const LAY={cw:100,S:2};
+function cardHTML(d,o={}){const cost=o.cost!==undefined?o.cost:d.cost;
+ const kws=d.kw.filter(k=>KW[k]).map(k=>`<b>${KW[k].n}</b>`).join(', ');
+ const tx=[kws,d.txt].filter(Boolean).join('<br>');
+ const tl=(d.type==='ereignis'?'Ereignis':d.type==='pflanze'?'Pflanze':'Tier')+' · '+BIO[d.bio];
+ return `<div class="card b-${d.bio} r${d.rar} ${o.cls||''}"><div class="art"><svg class="bgs"><use href="#bg-${d.bio}"/></svg><span class="emo">${d.emo}</span></div><div class="gem"></div><div class="nm">${d.name}</div><div class="tl">${tl}</div><div class="tx"><span>${tx||'&nbsp;'}</span></div><div class="bdg cost"><span class="num ${cost<d.cost?'up':''}">${cost}</span></div>${d.type==='tier'?`<div class="bdg atk"><span class="num">${d.atk}</span></div>`:''}${d.type!=='ereignis'?`<div class="bdg hp"><span class="num">${d.hp}</span></div>`:''}</div>`}
+function mnHTML(m){const d=C[m.id];const a=atkOf(m);const k='m'+m.uid;const cls=['mn','b-'+d.bio];
+ if(m.kw.has('waechter'))cls.push('taunt');if(m.shield)cls.push('shield');if(m.stealth)cls.push('stealth');if(m.frozen)cls.push('frozen');
+ if(m.born){cls.push('born');m.born=false}
+ const isSel=UI.sel&&UI.sel.kind==='atk'&&UI.sel.uid===m.uid;
+ if(isSel)cls.push('sel');else if(m.owner===0&&G.cur===0&&!G.busy&&canAttack(m)&&attackTargets(m).length)cls.push('ready');
+ if(targetSet.has(k))cls.push('tgt');
+ const icons=[...m.kw].filter(x=>KW[x]&&x!=='panzer'&&x!=='tarnung').map(x=>`<span class="kw">${ico(KW[x].i)}</span>`);
+ if(d.death)icons.push(`<span class="kw">${ico('acorn')}</span>`);if(d.start)icons.push(`<span class="kw">${ico('sprout')}</span>`);
+ return `<div class="${cls.join(' ')}" data-k="m:${m.uid}" data-key="${k}"><div class="mart"><div class="in"><svg class="bgs"><use href="#bg-${d.bio}"/></svg><span class="emo">${d.emo}</span></div></div><div class="kws">${icons.slice(0,4).join('')}</div>${d.type!=='pflanze'?`<div class="bdg atk"><span class="num ${a>d.atk?'up':a<d.atk?'down':''}">${a}</span></div>`:''}<div class="bdg hp"><span class="num ${m.hp<m.maxHp?'down':m.maxHp>d.hp?'up':''}">${m.hp}</span></div></div>`}
+function heroHTML(p){const t=targetSet.has('h'+p.idx);return `<div class="hero b-${p.bio} ${t?'tgt':''}" data-k="H:${p.idx}" data-key="h${p.idx}"><div class="port"><div class="pin"><svg class="bgs"><use href="#bg-${p.bio}"/></svg><span class="emo">${p.emo}</span></div></div><div class="bdg hp"><span class="num ${p.hp<p.maxHp?'down':''}">${p.hp}</span></div>${p.armor>0?`<div class="bdg arm"><span class="num">${p.armor}</span></div>`:''}</div>`}
+function powerHTML(p){if(!p.power)return'';const pw=p.power;const s=!p.ai&&UI.sel&&UI.sel.kind==='pow';const can=!p.ai&&G.cur===0&&!G.busy&&!p.powerUsed&&p.food>=pw.cost&&powerUsable(p);
+ return `<button class="power ${p.ai?'small':''} ${p.powerUsed?'used':''} ${can&&!s?'can':''} ${s?'sel':''}" data-k="${p.ai?'epow':'pow'}" aria-label="Instinkt: ${pw.n}">${ico(pw.i)}<span class="bdg cost"><span class="num">${pw.cost}</span></span></button>`}
+function heroBlock(p){const enemy=p.idx===1;
+ const info=enemy?`<div class="hname">${esc(p.name)}</div><div class="meta">Nahrung ${p.maxFood} · Stapel ${p.deck.length}</div>`
+  :`<div class="hname">${esc(p.name)}</div><div class="food">${ico('leaf')}<span>${p.food}/${p.maxFood}</span></div><div class="pips">${Array.from({length:10},(_,i)=>`<i class="pip ${i<p.food?'on':i<p.maxFood?'used':''}"></i>`).join('')}</div><div class="meta">Stapel ${p.deck.length}</div>`;
+ const side=powerHTML(p)+(enemy?`<div class="ehand" aria-label="${p.hand.length} Handkarten">${p.hand.map(()=>'<i class="cbk"></i>').join('')}</div>`:'');
+ return `<div class="hinfo">${info}</div>${heroHTML(p)}<div class="hside">${side}</div>`}
+function computeTargets(){targetSet=new Set();if(!G||!UI.sel)return;const me=G.p[0];
+ if(UI.sel.kind==='atk'){const m=findMin(UI.sel.uid);if(m)attackTargets(m).forEach(t=>targetSet.add(keyOf(t)))}
+ else if(UI.sel.kind==='hand'){const c=me.hand.find(x=>x.uid===UI.sel.uid);if(!c){UI.sel=null;return}const s=needTarget(C[c.id]);if(s)validTargets(me,s).forEach(t=>targetSet.add(keyOf(t)))}
+ else if(UI.sel.kind==='pow'&&me.power)validTargets(me,me.power.t).forEach(t=>targetSet.add(keyOf(t)))}
+function hasMoves(me){return me.hand.some(c=>canPlay(me,c))||me.board.some(m=>canAttack(m)&&attackTargets(m).length)||(me.power&&!me.powerUsed&&me.food>=me.power.cost&&powerUsable(me))}
+function zoneActive(){if(!UI.sel||UI.sel.kind!=='hand')return false;const me=G.p[0];const c=me.hand.find(x=>x.uid===UI.sel.uid);if(!c)return false;const d=C[c.id];if(d.type==='ereignis')return!d.fx.t;return me.board.length<6&&!targetSet.size}
+function render(){
+ if(!G)return;computeTargets();const[me,op]=G.p;
+ $('#eHero').innerHTML=heroBlock(op);$('#pHero').innerHTML=heroBlock(me);
+ $('#eBoard').innerHTML=op.board.map(mnHTML).join('');$('#pBoard').innerHTML=me.board.map(mnHTML).join('');
+ $('#pBoard').classList.toggle('zone',zoneActive());
+ renderMid();renderHand();tutHL();$('#tut').classList.toggle('peek',!!UI.sel)}
+function renderMid(){const s=SEASONS[G.season];const left=4-((Math.max(1,G.gturn)-1)%4);const me=G.p[0];const myTurn=G.cur===0&&!G.busy&&!G.over;const moves=myTurn&&hasMoves(me);
+ let hint='';if(UI.sel){if(UI.sel.kind==='atk')hint='Wähle ein Angriffsziel';else if(UI.sel.kind==='pow')hint='Ziel für '+me.power.n+' wählen';else{const c=me.hand.find(x=>x.uid===UI.sel.uid);const d=c&&C[c.id];hint=targetSet.size?'Wähle ein Ziel':(d&&d.type==='ereignis'?'Nochmal tippen zum Auslösen':'Nochmal tippen zum Ausspielen')}}
+ const mid=$('#mid');mid.classList.toggle('selecting',!!hint);
+ mid.innerHTML=`<button class="season" data-k="season" style="--sc:${s.c}"><span class="si">${ico(s.ic)}</span><span><b>${s.n}</b><small>${left===1?'wechselt nach diesem Zug':'noch '+left+' Züge'}</small></span></button><div class="selhint">${hint}</div><button id="endBtn" class="endbtn ${myTurn?(moves?'go':'done'):''}" data-k="end" ${myTurn?'':'disabled'}>${myTurn?'Zug beenden':(G.over?'Ende':'Gegner …')}</button>`}
+function renderHand(){const me=G.p[0];const el=$('#pHand');const n=me.hand.length;const cw=LAY.cw;const W=el.clientWidth||innerWidth;
+ const ov=n>1?Math.min(cw*.06,(W-8-cw*n)/(n-1)):0;const mid=(n-1)/2;const totalW=n*cw+Math.max(0,n-1)*ov;const startX=(W-totalW)/2;const elLeft=el.getBoundingClientRect().left;
+ el.innerHTML=me.hand.map((c,i)=>{const d=C[c.id];const sel=UI.sel&&UI.sel.kind==='hand'&&UI.sel.uid===c.uid;const can=G.cur===0&&!G.busy&&!G.over&&canPlay(me,c)&&allowed('play:'+c.id);
+  const off=i-mid;const rot=n>1?off*Math.min(4,22/n):0;const ty=off*off*(n>5?1.4:2);const big=sel&&!targetSet.size;
+  let dx=0;if(big){const vx=elLeft+startX+i*(cw+ov)+cw/2;const half=cw*LAY.S/2+6;dx=clamp(vx,half,innerWidth-half)-vx}
+  return `<div class="hc ${sel?'sel':''} ${big?'big':''}" data-k="h:${c.uid}" style="margin-left:${i?ov:0}px;--rot:${rot}deg;--ty:${ty}px;--dx:${dx}px">${cardHTML(d,{cost:costOf(me,c),cls:can?'can':''})}</div>`}).join('')}
+
+/* ---------- Effekte & Animationen ---------- */
+async function showFx(){
+ if(!FXQ.length)return;const per={};let any=false;
+ for(const f of FXQ.splice(0)){const el=$(`[data-key="${f.key}"]`);if(!el)continue;any=true;
+  const r=el.getBoundingClientRect();const k=per[f.key]=(per[f.key]||0)+1;
+  const d=document.createElement('div');d.className='pop '+f.k;d.textContent=f.txt;d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height*.45-(k-1)*28+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1150);
+  if(f.k==='dmg'){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}}
+ if(G&&G.shake){G.shake=false;const f=$('#field');f.classList.remove('bigshake');void f.offsetWidth;f.classList.add('bigshake')}
+ if(any)await sleep(560)}
+async function animDeaths(dead){let any=false;for(const m of dead){const el=elOf(m);if(!el)continue;any=true;el.classList.add('dying');burst(el,C[m.id].bio,10)}if(any){sfx('die');await sleep(480)}}
+const BURSTC={wald:['#7fc85a','#3f8a3a','#c9a24a'],savanne:['#f2b24a','#c46a22','#e8d27a'],ozean:['#7fd3ea','#ffffff','#2f86b6'],arktis:['#ffffff','#bfe6ff','#8fc3e3'],wueste:['#e8b45c','#c97a3a','#fff0c8'],natur:['#dddddd','#9a9a9a','#ffffff']};
+function burst(el,bio,n){if(RM)return;const r=el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const cols=BURSTC[bio]||BURSTC.wald;
+ for(let i=0;i<n;i++){const s=document.createElement('div');s.className='leafp';s.style.background=rnd(cols);s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.appendChild(s);
+  const ang=Math.random()*Math.PI*2,dist=40+Math.random()*(n>20?220:70);
+  if(!s.animate){s.remove();continue}
+  s.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(${Math.cos(ang)*dist-5}px,${Math.sin(ang)*dist+40}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>s.remove()}}
+async function showcase(c,t){const ov=$('#ov-show');const cw=Math.min(innerWidth*.42,innerHeight*.42/1.4,230);ov.innerHTML=`<div class="shw" style="--cw:${cw}px">${cardHTML(C[c.id])}</div>`;ov.classList.add('on');sfx('card');await sleep(1050);ov.classList.remove('on');
+ if(t){const el=elOf(t);if(el){el.classList.add('aim');await sleep(380)}}}
+async function seasonBanner(){const s=SEASONS[G.season];FX.setMode('s'+G.season);sfx('season');const ov=$('#ov-ban');ov.innerHTML=`<div class="sban" style="--sc:${s.c}"><div class="sbi">${ico(s.ic)}</div><h2>${s.n}</h2><p><b>${s.k}:</b> ${s.d}</p></div>`;ov.classList.add('on');await sleep(1700);ov.classList.remove('on')}
+async function turnBanner(){const p=G.p[G.cur];const ov=$('#ov-ban');ov.innerHTML=`<div class="tban"><h2>${p.ai?esc(p.name)+' ist am Zug':'Dein Zug'}</h2></div>`;ov.classList.add('on');sfx('turn');await sleep(800);ov.classList.remove('on')}
+function setSeasonBg(){$$('.sl').forEach((e,i)=>e.classList.toggle('on',!!G&&i===G.season))}
+let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),1700)}
+function msg(html,btns){return new Promise(res=>{$('#msgBody').innerHTML=html+`<div class="btns">${btns.map((b,i)=>`<button class="btn ${b.cls||''}" data-i="${i}">${b.t}</button>`).join('')}</div>`;const ov=$('#ov-msg');ov.classList.add('on');ov.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;sfx('click');ov.classList.remove('on');res(+b.dataset.i)}})}
+function confetti(){const el=$('#field');for(let i=0;i<4;i++)setTimeout(()=>burst({getBoundingClientRect:()=>({left:innerWidth*(.2+.2*i),top:innerHeight*.35,width:0,height:0})},rnd(['wald','savanne','ozean','arktis']),30),i*180)}
+
+/* ---------- Inspektion ---------- */
+function inspectCard(d,extra=''){const cw=Math.min(innerWidth*.6,innerHeight*.55/1.4,270);
+ const kws=d.kw.filter(k=>KW[k]);
+ $('#inspBody').innerHTML=`<div style="--cw:${cw}px">${cardHTML(d)}</div><div class="kwl">${extra}${kws.map(k=>`<div><span class="kw">${ico(KW[k].i)}</span><span><b>${KW[k].n}:</b> ${KW[k].d}</span></div>`).join('')}${d.death?`<div><span class="kw">${ico('acorn')}</span><span>Hat einen Effekt, wenn es stirbt.</span></div>`:''}${d.start?`<div><span class="kw">${ico('sprout')}</span><span>Wirkt zu Beginn jedes eigenen Zuges.</span></div>`:''}${d.type==='pflanze'?`<div><span class="kw">${ico('sprout')}</span><span><b>Pflanze:</b> greift nie an, Jahreszeiten ändern ihren Angriff nicht.</span></div>`:''}</div>`;
+ $('#ov-insp').classList.add('on')}
+function inspectMinion(m,reason){const d=C[m.id];let st=`<div>Aktuell: <b>${atkOf(m)}</b> Angriff · <b>${m.hp}/${m.maxHp}</b> Leben${m.shield?' · Panzer aktiv':''}${m.stealth?' · getarnt':''}${m.frozen?' · erstarrt':''}</div>`;if(reason)st=`<div class="reason">${reason}</div>`+st;inspectCard(d,st)}
+function reasonNot(m){const d=C[m.id];if(G.cur!==0)return'';if(d.type==='pflanze')return'Pflanzen greifen nicht an.';if(m.frozen)return'Erstarrt – kann diesen Zug nicht angreifen.';if(m.attacks>0)return'Hat in diesem Zug schon angegriffen.';if(m.fresh&&!m.kw.has('flink'))return'Muss sich erst eingewöhnen – greift ab deinem nächsten Zug an.';if(atkOf(m)<=0)return'Hat gerade keinen Angriff.';return''}
+function seasonInfo(){const cur=G?G.season:0;msg(`<h2>Jahreszeiten</h2><p>Sie wechseln alle vier Züge (zwei Runden) und gelten für beide Seiten.</p><div class="slist">${SEASONS.map((s,i)=>`<div class="${i===cur?'cur':''}" style="--sc:${s.c}"><span class="si">${ico(s.ic)}</span><span><b>${s.n} – ${s.k}</b><br>${s.d}</span></div>`).join('')}</div>`,[{t:'Verstanden'}])}
+function inspectPower(p){const pw=p.power;if(!pw)return;msg(`<h2>${pw.n}</h2><p>Instinkt von ${esc(p.name)} · ${pw.cost} Nahrung<br>${pw.txt}</p>`,[{t:'OK'}])}
+
+/* ---------- Eingabe im Spiel ---------- */
+function clearSel(){UI.sel=null}
+async function act(fn){if(!G||G.busy||G.over||G.cur!==0)return;G.busy=true;clearSel();render();
+ try{await fn()}catch(e){console.error(e)}
+ finally{if(G&&!G.over){G.busy=G.cur!==0;render();if(G.cur===0)tutShow()}}}
+let suppress=false,lpT=null,lpX=0,lpY=0;
+function onTap(e){
+ if(suppress){suppress=false;return}
+ if(!G)return;
+ const el=e.target.closest('[data-k]');const k=el?el.dataset.k:null;
+ if(k==='menu'){openGameMenu();return}
+ if(k==='season'){seasonInfo();return}
+ if(k==='epow'){inspectPower(G.p[1]);return}
+ const me=G.p[0];
+ const myTurn=G.cur===0&&!G.busy&&!G.over;
+ if(!myTurn){if(k&&k.startsWith('m:')){const m=findMin(+k.slice(2));if(m)inspectMinion(m)}else if(k&&k.startsWith('h:')){const c=me.hand.find(x=>x.uid===+k.slice(2));if(c)inspectCard(C[c.id])}return}
+ const tkey=k?(k.startsWith('m:')?'m'+k.slice(2):k.startsWith('H:')?'h'+k.slice(2):null):null;
+ if(UI.sel&&tkey&&targetSet.has(tkey)){
+  const t=tkey[0]==='h'?G.p[+tkey.slice(1)]:findMin(+tkey.slice(1));const s=UI.sel;clearSel();
+  if(s.kind==='atk'){const a=findMin(s.uid);if(a)act(()=>attack(a,t))}
+  else if(s.kind==='hand'){const c=me.hand.find(x=>x.uid===s.uid);if(c)act(()=>playCard(me,c,t))}
+  else if(s.kind==='pow')act(()=>usePower(me,t));
+  return}
+ if(k==='end'){if(!allowed('end'))return tutFlash();act(async()=>{tutEvent('end');await endTurn()});return}
+ if(k==='pow'){if(UI.sel&&UI.sel.kind==='pow'){clearSel();render();return}const pw=me.power;
+  if(me.powerUsed)return toast('Instinkt in diesem Zug schon genutzt');if(me.food<pw.cost)return toast('Zu wenig Nahrung');if(!powerUsable(me))return toast('Gerade nicht möglich');if(!allowed('power'))return tutFlash();
+  if(pw.t){UI.sel={kind:'pow'};sfx('click');render();return}act(()=>usePower(me,null));return}
+ if(k&&k.startsWith('h:')){const uid=+k.slice(2);const c=me.hand.find(x=>x.uid===uid);if(!c)return;const d=C[c.id];
+  if(UI.sel&&UI.sel.kind==='hand'&&UI.sel.uid===uid){
+   if(!targetSet.size&&(d.type!=='ereignis'||!d.fx.t)){clearSel();act(()=>playCard(me,c,null));return}
+   clearSel();render();return}
+  if(!allowed('play:'+c.id))return tutFlash();
+  if(costOf(me,c)>me.food){toast('Zu wenig Nahrung');return}
+  if(!canPlay(me,c)){toast(me.board.length>=6?'Dein Revier ist voll (höchstens 6 Tiere)':'Kein gültiges Ziel');return}
+  UI.sel={kind:'hand',uid};sfx('click');render();return}
+ const ownMin=k&&k.startsWith('m:')?findMin(+k.slice(2)):null;
+ if(UI.sel&&UI.sel.kind==='hand'&&(k==='zone'||(ownMin&&ownMin.owner===0))){
+  const c=me.hand.find(x=>x.uid===UI.sel.uid);const d=C[c.id];
+  if(!targetSet.size&&(d.type!=='ereignis'||!d.fx.t)){clearSel();act(()=>playCard(me,c,null));return}
+  toast('Wähle ein rot leuchtendes Ziel');return}
+ if(ownMin){const m=ownMin;
+  if(m.owner===0){if(UI.sel&&UI.sel.kind==='atk'&&UI.sel.uid===m.uid){clearSel();render();return}
+   if(canAttack(m)&&attackTargets(m).length){if(!allowed('attack'))return tutFlash();UI.sel={kind:'atk',uid:m.uid};sfx('click');render();return}
+   inspectMinion(m,reasonNot(m));return}
+  inspectMinion(m);return}
+ if(UI.sel){clearSel();render()}}
+function onDown(e){suppress=false;const el=e.target.closest('[data-k]');if(!el||!G)return;const k=el.dataset.k;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);
+ lpT=setTimeout(()=>{if(!G)return;if(k.startsWith('h:')){const c=G.p[0].hand.find(x=>x.uid===+k.slice(2));if(c){suppress=true;inspectCard(C[c.id])}}else if(k.startsWith('m:')){const m=findMin(+k.slice(2));if(m){suppress=true;inspectMinion(m)}}},460)}
+function onMove(e){if(Math.abs(e.clientX-lpX)+Math.abs(e.clientY-lpY)>12)clearTimeout(lpT)}
+
+/* ---------- Tutorial ---------- */
+function tutStep(){return G&&G.tut?TUT[G.tut.i]:null}
+function allowed(a){const s=tutStep();if(!s||!s.only)return true;return s.only.includes(a)}
+function tutFlash(){const b=$('#tut');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}
+function tutShow(){const box=$('#tut');const s=tutStep();
+ if(!s||G.over||(s.waitTurn&&(G.cur!==0||G.busy))){box.classList.remove('on');tutHL();return}
+ box.innerHTML=`<span class="ow emo">🦉</span><p>${s.txt}</p><div class="row"><button class="skip" data-t="skip">Tutorial beenden</button>${s.next?`<button class="btn sm" data-t="next">${s.last?'Los geht’s!':'Weiter'}</button>`:''}</div>`;
+ box.classList.add('on');tutHL()}
+function tutEvent(ev){const s=tutStep();if(!s)return;if(s.wait===ev){G.tut.i++;tutAdvance()}}
+function tutAdvance(){if(G.tut.i>=TUT.length){G.tut=null;SAVE.tutDone=true;save()}tutShow();render()}
+function tutHL(){$$('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));const s=tutStep();if(!s||!s.hl||!$('#tut').classList.contains('on'))return;$$(s.hl).forEach(e=>e.classList.add('tut-hl'))}
+
+/* ---------- Partie starten / beenden ---------- */
+let lastCfg=null;
+function mulligan(p){return new Promise(res=>{const ov=$('#ov-mull');const sel=new Set();const cw=Math.min((innerWidth-60)/4.4,innerHeight*.42/1.4,170);
+ const draw=()=>{$('#mullCards').innerHTML=p.hand.map(c=>`<button class="mc ${sel.has(c.uid)?'swap':''}" data-u="${c.uid}" style="--cw:${cw}px">${cardHTML(C[c.id])}</button>`).join('')};
+ draw();ov.classList.add('on');
+ $('#mullCards').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=+b.dataset.u;sel.has(u)?sel.delete(u):sel.add(u);sfx('click');draw()};
+ $('#mullGo').onclick=()=>{const back=p.hand.filter(c=>sel.has(c.uid));p.hand=p.hand.filter(c=>!sel.has(c.uid));drawN(p,back.length);p.deck.push(...back);shuffle(p.deck);ov.classList.remove('on');render();res()}})}
+function aiMulligan(p){const back=p.hand.filter(c=>C[c.id].cost>=5);p.hand=p.hand.filter(c=>C[c.id].cost<5);drawN(p,back.length);p.deck.push(...back);shuffle(p.deck)}
+async function startBattle(cfg){
+ lastCfg=cfg;UID=0;FXQ.length=0;clearSel();
+ const me=mkPlayer(0,cfg.me),op=mkPlayer(1,Object.assign({},cfg.op,{ai:true}));
+ G={p:[me,op],cur:0,gturn:0,season:0,over:false,busy:true,cfg,tut:cfg.tut?{i:0}:null,shake:false};
+ document.body.classList.add('ingame');setSeasonBg();FX.setMode('s0');
+ show('s-game');layout();
+ const first=cfg.me.fixed?0:(Math.random()<.5?0:1);G.cur=first;
+ drawN(G.p[first],3);drawN(G.p[1-first],4);
+ render();await sleep(250);
+ if(!cfg.me.fixed){
+  if(!cfg.auto){await msg(`<div class="endemo emo">${first===0?me.emo:op.emo}</div><h2>${first===0?'Du beginnst':esc(op.name)+' beginnt'}</h2><p>${first===0?'Du startest mit 3 Karten.':'Du startest mit 4 Karten und erhältst <b>Wilden Honig</b> (+1 Nahrung für einen Zug).'}</p>`,[{t:'Weiter'}]);await mulligan(me)}
+  aiMulligan(op);G.p[1-first].hand.push(mkCard('e_honig'))}
+ render();
+ await seasonBanner();
+ await startTurn();
+ if(G&&!G.over&&G.cur===0){G.busy=false;render();tutShow()}}
+function tutCfg(mode,ch,hints){const L=LEAD.wald;return{mode,ch,tut:hints,me:{name:L.name,emo:L.emo,bio:'wald',pow:'lockruf',deck:TUT_ME,fixed:true},op:{name:'Frischlings-Rotte',emo:'🐗',bio:'wald',pow:null,hp:20,diff:'tut',deck:TUT_OP,fixed:true}}}
+function leaveGame(){document.body.classList.remove('ingame');$('#tut').classList.remove('on');FX.setMode('title');clearSel()}
+function endGame(win){
+ if(!G)return;G.busy=true;const cfg=G.cfg;sfx(win?'win':'lose');$('#tut').classList.remove('on');render();
+ if(win)SAVE.wins++;
+ let txt='',btns='';
+ if(cfg.mode==='story'){const ch=cfg.ch;
+  if(win){SAVE.story=Math.max(SAVE.story,ch.n);if(ch.reward)SAVE.unl[ch.reward]=1;if(ch.n===1)SAVE.tutDone=true;txt=`${esc(cfg.op.name)} erkennt deine Stärke an.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
+  else{txt='Die Wildnis ist hart. Versuch es noch einmal – vielleicht mit einem anderen Deck?';btns=`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="map">Zur Karte</button>`}}
+ else if(cfg.mode==='tut'){if(win)SAVE.tutDone=true;txt=win?'Du kennst jetzt alle Grundlagen. Bereit für die Story?':'Kein Problem – probier es gleich nochmal.';btns=win?`<button class="btn" data-e="story">Zur Story</button><button class="btn ghost" data-e="menu">Menü</button>`:`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="menu">Menü</button>`}
+ else{txt=win?'Dein Revier hält stand.':'Dein Revier ist gefallen.';btns=`<button class="btn" data-e="retry">Revanche</button><button class="btn ghost" data-e="menu">Menü</button>`}
+ save();
+ $('#endBody').innerHTML=`<div class="endemo emo">${win?G.p[0].emo:G.p[1].emo}</div><h2>${win?'Sieg!':'Niederlage'}</h2><p>${txt}</p><div class="btns">${btns}</div>`;
+ $('#ov-end').classList.add('on');if(win)confetti()}
+$('#ov-end').addEventListener('click',async e=>{const b=e.target.closest('[data-e]');if(!b)return;sfx('click');const a=b.dataset.e;$('#ov-end').classList.remove('on');const cfg=lastCfg;leaveGame();
+ if(a==='retry')return startBattle(cfg);
+ if(a==='map')return openStory();
+ if(a==='story')return openStory();
+ if(a==='menu')return goTitle();
+ if(a==='outro'){const ch=cfg.ch;playDialog(ch.outro,ch.bio,async()=>{
+   if(ch.reward){await msg(`<div class="endemo emo">${LEAD[ch.reward].emo}</div><h2>Belohnung</h2><p>${REWARD[ch.reward]}</p>`,[{t:'Super'}])}
+   if(ch.n===7){await msg(`<div class="endemo emo">🌧️</div><h2>Die Quelle sprudelt wieder</h2><p>Du hast die Story abgeschlossen. Im freien Spiel und in deinem eigenen Deck warten jetzt alle Karten auf dich.</p>`,[{t:'Zum Menü'}]);return goTitle()}
+   openStory()})}});
+function openGameMenu(){$('#gmSound').textContent='Ton: '+(SAVE.sound?'an':'aus');$('#gmFast').textContent='Animationen: '+(SAVE.fast?'schnell':'normal');$('#ov-menu').classList.add('on')}
+$('#ov-menu').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
+ if(g==='resume')$('#ov-menu').classList.remove('on');
+ if(g==='sound'){SAVE.sound=!SAVE.sound;save();openGameMenu()}
+ if(g==='fast'){SAVE.fast=!SAVE.fast;save();openGameMenu()}
+ if(g==='quit'){if(!G||G.over)return;if(G.cur!==0||G.busy){toast('Warte, bis du am Zug bist');return}$('#ov-menu').classList.remove('on');G.over=true;endGame(false)}});
+
+/* ---------- Dialoge ---------- */
+let DLG=null;
+function playDialog(lines,bio,done,chap){
+ DLG={lines,i:0,done,timer:null,full:'',L:null,R:null};
+ for(const[s]of lines){if(LEFTSPK.includes(s)){if(!DLG.L)DLG.L=s}else if(!DLG.R)DLG.R=s}
+ $('#dlgBg').innerHTML=`<svg class="bgs"><use href="#bg-${bio}"/></svg>`;
+ $('#dChap').innerHTML=chap?`<small>Kapitel ${chap.n}</small><h2>${chap.title}</h2>`:'';
+ show('s-dlg');dlgRender()}
+function dlgRender(){const[sp,txt]=DLG.lines[DLG.i];const S=SPK[sp];const isL=LEFTSPK.includes(sp);if(isL)DLG.L=sp;else DLG.R=sp;
+ $('#pL').textContent=DLG.L?SPK[DLG.L].e:'';$('#pR').textContent=DLG.R?SPK[DLG.R].e:'';
+ $('#pL').classList.toggle('dim',!isL);$('#pR').classList.toggle('dim',isL);
+ $('#dName').textContent=S.n+(S.t?' · '+S.t:'');
+ DLG.full=txt;const el=$('#dText');el.textContent='';let i=0;clearInterval(DLG.timer);
+ if(RM){el.textContent=txt;return}
+ DLG.timer=setInterval(()=>{i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(DLG.timer);DLG.timer=null}},22)}
+function dlgFinish(){if(!DLG)return;clearInterval(DLG.timer);const d=DLG.done;DLG=null;d&&d()}
+$('#s-dlg').addEventListener('click',e=>{if(!DLG)return;if(e.target.closest('#dSkip')){sfx('click');return dlgFinish()}
+ if(DLG.timer){clearInterval(DLG.timer);DLG.timer=null;$('#dText').textContent=DLG.full;return}
+ DLG.i++;sfx('click');if(DLG.i>=DLG.lines.length)return dlgFinish();dlgRender()});
+
+/* ---------- Bildschirme ---------- */
+function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='s-game'){document.body.classList.remove('ingame');FX.setMode('title')}}
+function goTitle(){renderTitle();show('s-title')}
+function renderTitle(){$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,7)} von 7${SAVE.story>=7?' – abgeschlossen':''}`:''}
+function openStory(){renderStory();show('s-story')}
+function renderStory(){$('#storyProg').textContent=`${SAVE.story}/7`;
+ $('#chList').innerHTML=CH.map(ch=>{const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
+  return `<button class="ch b-${ch.bio} ${done?'done':''} ${open?'':'locked'} ${next?'next':''}" data-ch="${ch.n}"><svg class="bgs"><use href="#bg-${ch.bio}"/></svg><div class="shade"></div><span class="fe emo">${ch.foe.emo}</span><div class="ct"><div class="k">Kapitel ${ch.n}</div><h3>${ch.title}</h3><div class="s">${ch.sub}</div></div><div class="st">${done?'Geschafft':open?'Bereit':'Gesperrt'}</div></button>`}).join('')}
+$('#chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const ch=CH[+b.dataset.ch-1];if(SAVE.story<ch.n-1){toast('Schließe zuerst das vorige Kapitel ab');return}sfx('click');
+ if(ch.tutch)playDialog(ch.intro,ch.bio,()=>startBattle(tutCfg('story',ch,!SAVE.tutDone)),ch);
+ else playDialog(ch.intro,ch.bio,()=>openSetup('story',ch),ch)});
+
+const SETUP={mode:'free',deck:'wald',foe:'savanne',diff:'normal',ch:null};
+function customCount(){return Object.values(SAVE.custom.cards).reduce((a,b)=>a+b,0)}
+function deckList(){const a=Object.keys(DECKS).filter(unl).map(b=>({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b,ok:true}));const cc=customCount();const L=LEAD[SAVE.custom.lead]||LEAD.wald;a.push({id:'custom',name:'Mein Deck',lead:L,bio:L.bio,ok:cc===20,note:cc===20?'':`${cc}/20 Karten – im Deckbau ergänzen`});return a}
+function tileHTML(d,sel,kind){return `<button class="tile b-${d.bio} ${sel?'sel':''} ${d.ok===false?'off':''}" data-${kind}="${d.id}"><svg class="bgs"><use href="#bg-${d.bio}"/></svg><div class="shade"></div><span class="fe emo">${d.lead.emo}</span><div class="tt"><b>${d.name}</b><small>${esc(d.lead.name)} · ${POW[d.lead.pow].n}</small>${d.note?`<small>${d.note}</small>`:''}</div></button>`}
+function openSetup(mode,ch){SETUP.mode=mode;SETUP.ch=ch||null;if(!deckList().some(d=>d.id===SETUP.deck&&d.ok))SETUP.deck='wald';renderSetup();show('s-setup')}
+function renderSetup(){
+ $('#setupTitle').textContent=SETUP.mode==='story'?`Kapitel ${SETUP.ch.n}: ${SETUP.ch.title}`:'Freies Spiel';
+ $('#myDecks').innerHTML=deckList().map(d=>tileHTML(d,SETUP.deck===d.id,'deck')).join('');
+ $('#foeSec').style.display=SETUP.mode==='story'?'none':'';
+ const foes=Object.keys(DECKS).filter(b=>b!=='wueste'||SAVE.unl.wueste);if(!foes.includes(SETUP.foe))SETUP.foe='savanne';
+ $('#foeDecks').innerHTML=foes.map(b=>tileHTML({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b},SETUP.foe===b,'foe')).join('');
+ $$('#diffSeg button').forEach(b=>b.classList.toggle('on',b.dataset.d===SETUP.diff))}
+$('#s-setup').addEventListener('click',e=>{const d=e.target.closest('[data-deck]'),f=e.target.closest('[data-foe]'),df=e.target.closest('[data-d]');
+ if(d){const x=deckList().find(q=>q.id===d.dataset.deck);if(x&&!x.ok){toast('Dein Deck braucht genau 20 Karten');return}SETUP.deck=d.dataset.deck;sfx('click');renderSetup()}
+ if(f){SETUP.foe=f.dataset.foe;sfx('click');renderSetup()}
+ if(df){SETUP.diff=df.dataset.d;sfx('click');renderSetup()}});
+$('#setupBack').onclick=()=>{SETUP.mode==='story'?openStory():goTitle()};
+function buildMine(id){if(id==='custom'){if(customCount()!==20)return null;const L=LEAD[SAVE.custom.lead]||LEAD.wald;return{name:L.name,emo:L.emo,bio:L.bio,pow:L.pow,deck:expand(SAVE.custom.cards)}}const D=DECKS[id];const L=LEAD[D.lead];return{name:L.name,emo:L.emo,bio:L.bio,pow:L.pow,deck:expand(D.c)}}
+$('#setupGo').onclick=()=>{sfx('click');const mine=buildMine(SETUP.deck);if(!mine)return toast('Dein Deck braucht genau 20 Karten');let op;
+ if(SETUP.mode==='story'){const f=SETUP.ch.foe;op={name:f.name,emo:f.emo,bio:f.bio,pow:f.power,hp:f.hp,diff:f.diff,deck:expand(typeof f.deck==='string'?DECKS[f.deck].c:f.deck)}}
+ else{const L=LEAD[DECKS[SETUP.foe].lead];op={name:L.name,emo:L.emo,bio:L.bio,pow:L.pow,hp:30,diff:SETUP.diff,deck:expand(DECKS[SETUP.foe].c)}}
+ startBattle({mode:SETUP.mode,ch:SETUP.ch,me:mine,op})};
+
+/* ---------- Deckbau ---------- */
+const DK={tab:'alle'};
+const maxCopies=d=>d.rar===4?1:2;
+function deckCW(){const W=innerWidth;return W<560?Math.floor((W-60)/3):W<900?120:132}
+function renderDeck(){
+ const L=Object.keys(LEAD).filter(unl);if(!L.includes(SAVE.custom.lead))SAVE.custom.lead='wald';
+ $('#dkLead').innerHTML=`<span class="pill" style="background:none;padding-left:0">Anführer</span>`+L.map(b=>`<button class="lchip ${SAVE.custom.lead===b?'on':''}" data-lead="${b}"><span class="emo">${LEAD[b].emo}</span>${esc(LEAD[b].name)} · ${POW[LEAD[b].pow].n}</button>`).join('');
+ const tabs=['alle',...ORDER];$('#dkTabs').innerHTML=tabs.map(t=>`<button class="${DK.tab===t?'on':''}" data-tab="${t}">${t==='alle'?'Alle':BIO[t]}</button>`).join('');
+ const list=Object.values(C).filter(d=>!d.tok&&(DK.tab==='alle'||d.bio===DK.tab)).sort((a,b)=>ORDER.indexOf(a.bio)-ORDER.indexOf(b.bio)||a.cost-b.cost||a.name.localeCompare(b.name));
+ const g=$('#dkGrid');g.style.setProperty('--cw',deckCW()+'px');
+ g.innerHTML=list.map(d=>{const lock=!unl(d.bio);const n=SAVE.custom.cards[d.id]||0;return `<button class="dk-cell" data-add="${d.id}">${cardHTML(d,{cls:lock?'locked':''})}${lock?`<span class="lk">${ico('lock')} Kapitel ${LOCKCH[d.bio]}</span>`:`<span class="cnt ${n?'on':''}">${n}/${maxCopies(d)}</span>`}</button>`}).join('');
+ const ent=Object.entries(SAVE.custom.cards).filter(([,n])=>n>0).map(([id,n])=>[C[id],n]).filter(x=>x[0]).sort((a,b)=>a[0].cost-b[0].cost||a[0].name.localeCompare(b[0].name));
+ $('#dkList').innerHTML=ent.length?ent.map(([d,n])=>`<button class="dk-row b-${d.bio}" data-rem="${d.id}"><span class="c">${d.cost}</span><span class="emo">${d.emo}</span><span class="n">${d.name}</span><span class="x">×${n}</span></button>`).join(''):`<div class="empty">Tippe Karten an, um sie hinzuzufügen. Ein Deck hat genau 20 Karten, höchstens 2 gleiche (legendäre nur 1).</div>`;
+ const cc=customCount();$('#dkCount').textContent=`${cc}/20`;$('#dkCount').style.background=cc===20?'#2f6338':''}
+$('#s-deck').addEventListener('click',e=>{if(suppress){suppress=false;return}
+ const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rem]'),t=e.target.closest('[data-tab]'),l=e.target.closest('[data-lead]');
+ if(a){const d=C[a.dataset.add];if(!unl(d.bio))return toast(`Wird in Kapitel ${LOCKCH[d.bio]} freigeschaltet`);const n=SAVE.custom.cards[d.id]||0;if(n>=maxCopies(d))return toast(`Höchstens ${maxCopies(d)}× pro Deck`);if(customCount()>=20)return toast('Dein Deck ist voll (20 Karten)');SAVE.custom.cards[d.id]=n+1;sfx('click');save();renderDeck()}
+ if(r){const id=r.dataset.rem;SAVE.custom.cards[id]=(SAVE.custom.cards[id]||1)-1;if(SAVE.custom.cards[id]<=0)delete SAVE.custom.cards[id];sfx('click');save();renderDeck()}
+ if(t){DK.tab=t.dataset.tab;renderDeck()}
+ if(l){SAVE.custom.lead=l.dataset.lead;save();renderDeck()}});
+$('#dkGrid').addEventListener('pointerdown',e=>{suppress=false;const el=e.target.closest('[data-add]');if(!el)return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>{suppress=true;inspectCard(C[el.dataset.add])},460)});
+$('#dkGrid').addEventListener('pointermove',onMove);
+['pointerup','pointercancel'].forEach(t=>$('#dkGrid').addEventListener(t,()=>clearTimeout(lpT)));
+$('#dkClear').onclick=()=>{SAVE.custom.cards={};save();renderDeck()};
+$('#dkAuto').onclick=()=>{const lead=LEAD[SAVE.custom.lead].bio;const pool=Object.values(C).filter(d=>!d.tok&&unl(d.bio));
+ const pref=shuffle(pool.filter(d=>d.bio===lead||d.bio==='natur')),rest=shuffle(pool.filter(d=>d.bio!==lead&&d.bio!=='natur'));
+ for(const d of [...pref,...pref,...rest]){if(customCount()>=20)break;const n=SAVE.custom.cards[d.id]||0;if(n<maxCopies(d))SAVE.custom.cards[d.id]=n+1}
+ sfx('buff');save();renderDeck()};
+
+/* ---------- Optionen ---------- */
+function encode(){return'REVIER1-'+btoa(unescape(encodeURIComponent(JSON.stringify(SAVE))))}
+function renderOpts(){$('#optSound').classList.toggle('on',SAVE.sound);$('#optFast').classList.toggle('on',SAVE.fast);$('#codeOut').value=encode();$('#resetBtn').textContent='Fortschritt löschen';delete $('#resetBtn').dataset.c}
+$('#optSound').onclick=()=>{SAVE.sound=!SAVE.sound;save();renderOpts();sfx('click')};
+$('#optFast').onclick=()=>{SAVE.fast=!SAVE.fast;save();renderOpts()};
+$('#codeCopy').onclick=async()=>{const t=$('#codeOut');try{await navigator.clipboard.writeText(t.value);toast('Code kopiert')}catch(e){t.focus();t.select();try{document.execCommand('copy');toast('Code kopiert')}catch(x){toast('Bitte den Code markieren und kopieren')}}};
+$('#codeLoad').onclick=()=>{const v=$('#codeIn').value.trim();try{const raw=v.replace(/^REVIER1-/,'');const s=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s||s.v!==1)throw 0;SAVE=Object.assign(freshSave(),s);save();$('#codeIn').value='';renderOpts();toast('Spielstand geladen')}catch(e){toast('Dieser Code ist ungültig')}};
+$('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(!b.dataset.c){b.dataset.c='1';b.textContent='Wirklich löschen? Nochmal tippen';return}SAVE=freshSave();save();renderOpts();toast('Fortschritt gelöscht')};
+
+/* ---------- Partikel ---------- */
+const FX={mode:'title',P:[],cv:$('#fx'),ctx:null,w:0,h:0,glow:null,
+ setMode(m){if(this.mode===m)return;this.mode=m;for(const p of this.P)p.fade=true}};
+function fxResize(){const d=Math.min(2,window.devicePixelRatio||1);FX.w=innerWidth;FX.h=innerHeight;FX.cv.width=FX.w*d;FX.cv.height=FX.h*d;try{FX.ctx=FX.cv.getContext('2d')}catch(e){FX.ctx=null}if(FX.ctx)FX.ctx.setTransform(d,0,0,d,0,0);
+ if(!FX.glow){try{const g=document.createElement('canvas');g.width=g.height=32;const c=g.getContext('2d');if(c){const r=c.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,240,170,1)');r.addColorStop(.35,'rgba(255,214,110,.55)');r.addColorStop(1,'rgba(255,200,90,0)');c.fillStyle=r;c.fillRect(0,0,32,32);FX.glow=g}}catch(e){}}}
+function spawnP(init){const m=FX.mode,w=FX.w,h=FX.h;const p={x:Math.random()*w,y:init?Math.random()*h:-20,r:Math.random()*6.28,vr:(Math.random()-.5)*.04,s:.6+Math.random()*.8,ph:Math.random()*6.28,a:0};
+ if(m==='title'||m==='s1'){p.y=init?Math.random()*h:h+10;p.vy=-(.15+Math.random()*.35);p.vx=(Math.random()-.5)*.2;p.k='glow'}
+ else if(m==='s0'){p.vy=.35+Math.random()*.4;p.vx=.25+Math.random()*.4;p.k='petal';p.c=rnd(['#f7b8cf','#fbd3e0','#ffffff','#f4a6c0'])}
+ else if(m==='s2'){p.vy=.5+Math.random()*.5;p.vx=(Math.random()-.3)*.6;p.k='leaf';p.c=rnd(['#e2782c','#c9452a','#e8b03a','#9c5a26'])}
+ else{p.vy=.4+Math.random()*.7;p.vx=(Math.random()-.5)*.3;p.k='snow'}
+ return p}
+let fxInit=true;
+function fxLoop(){requestAnimationFrame(fxLoop);const c=FX.ctx;if(!c||document.hidden)return;c.clearRect(0,0,FX.w,FX.h);if(RM)return;
+ const want=FX.mode==='title'?40:FX.mode==='s3'?70:FX.mode==='s1'?34:44;const live=FX.P.filter(p=>!p.fade).length;
+ if(live<want&&(fxInit||Math.random()<.35)){FX.P.push(spawnP(fxInit));if(live>want*.6)fxInit=false}
+ for(const p of FX.P){p.ph+=.02;p.x+=p.vx+Math.sin(p.ph)*.3;p.y+=p.vy;p.r+=p.vr;p.a=p.fade?p.a-.02:Math.min(1,p.a+.02);
+  c.save();c.globalAlpha=Math.max(0,p.a)*(p.k==='glow'?(.55+.45*Math.sin(p.ph*3)):1);c.translate(p.x,p.y);c.rotate(p.r);
+  if(p.k==='glow'){if(FX.glow){const s=14*p.s;c.drawImage(FX.glow,-s/2,-s/2,s,s)}}
+  else if(p.k==='petal'){c.fillStyle=p.c;c.beginPath();c.ellipse(0,0,5*p.s,2.8*p.s,0,0,6.28);c.fill()}
+  else if(p.k==='leaf'){c.fillStyle=p.c;const s=7*p.s;c.beginPath();c.moveTo(-s,0);c.quadraticCurveTo(0,-s*.8,s,0);c.quadraticCurveTo(0,s*.8,-s,0);c.fill()}
+  else{c.fillStyle='#fff';c.beginPath();c.arc(0,0,1.4+p.s*1.6,0,6.28);c.fill()}
+  c.restore()}
+ FX.P=FX.P.filter(p=>p.a>-.01&&p.y>-40&&p.y<FX.h+40&&p.x>-60&&p.x<FX.w+60)}
+
+/* ---------- Layout ---------- */
+function layout(){const W=innerWidth,H=innerHeight;const side=W>H*1.12;document.body.classList.toggle('side',side);
+ const r=document.documentElement.style;let hs,mw,cw,handH,sideW=0,S;
+ if(side){hs=clamp(H*.16,50,110);sideW=clamp(hs*2.2,140,260);const mainW=W-sideW-60;mw=Math.min(mainW/6.8,H*(H>600?.16:.15),124);cw=Math.min(mainW/7,H*.21,132);handH=cw*1.4*(H>600?.8:.6);S=clamp(Math.min(W*.4,H*.62/1.4)/cw,1.3,2.6)}
+ else{hs=clamp(Math.min(W*.21,H*.1),52,104);mw=Math.min((W-20)/6.5,H*.115,118);cw=Math.min((W-12)/4.4,H*.16,140);handH=cw*1.4*.74;S=clamp(Math.min(W*.5,H*.42/1.4)/cw,1.25,2.6)}
+ Object.assign(LAY,{side,hs,mw,cw,handH,S});
+ r.setProperty('--hs',hs+'px');r.setProperty('--mw',mw+'px');r.setProperty('--cw',cw+'px');r.setProperty('--handH',handH+'px');r.setProperty('--sideW',sideW+'px');r.setProperty('--selS',S);r.setProperty('--lift',(cw*1.4-handH+10)+'px');
+ $('#tut').classList.toggle('sidepos',side);
+ if(G)render();if($('#s-deck').classList.contains('on'))renderDeck()}
+
+/* ---------- Titelbild ---------- */
+function buildTitle(){let seed=11;const R=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ let s='',x=-30;while(x<1640){const h=70+R()*70;s+=`<use href="#pine" x="${x.toFixed(1)}" y="${(640-h).toFixed(1)}" width="${(h*.42).toFixed(1)}" height="${h.toFixed(1)}"/>`;x+=h*.2+R()*14}$('#trBack').innerHTML=s;
+ s='';x=-40;while(x<1660){const h=150+R()*140;if(x>560&&x<1080){x+=40+R()*40;continue}s+=`<use href="#pine" x="${x.toFixed(1)}" y="${(805-h).toFixed(1)}" width="${(h*.42).toFixed(1)}" height="${h.toFixed(1)}"/>`;x+=h*.24+R()*30}$('#trFront').innerHTML=s}
+function buildRules(){$('#rulesKw').innerHTML=Object.values(KW).map(k=>`<div><span class="kw">${ico(k.i)}</span><span><b>${k.n}:</b> ${k.d}</span></div>`).join('')+`<div><span class="kw">${ico('acorn')}</span><span><b>Eichel-Symbol:</b> Das Tier hat einen Effekt, wenn es stirbt.</span></div><div><span class="kw">${ico('sprout')}</span><span><b>Spross-Symbol:</b> Wirkt zu Beginn jedes eigenen Zuges.</span></div>`;
+ $('#rulesSeasons').innerHTML=SEASONS.map(s=>`<div><span class="kw" style="color:${s.c}">${ico(s.ic)}</span><span><b>${s.n} – ${s.k}:</b> ${s.d}</span></div>`).join('')}
+
+/* ---------- Start ---------- */
+$('#menuBtn').innerHTML=ico('menu');
+$$('.bk[data-back]').forEach(b=>b.addEventListener('click',()=>{sfx('click');goTitle()}));
+$('#s-title').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;sfx('click');const g=b.dataset.go;
+ if(g==='story')openStory();
+ if(g==='tut')startBattle(tutCfg('tut',null,true));
+ if(g==='free')openSetup('free');
+ if(g==='deck'){renderDeck();show('s-deck')}
+ if(g==='rules')show('s-rules');
+ if(g==='opts'){renderOpts();show('s-opts')}});
+const game=$('#s-game');
+game.addEventListener('click',onTap);game.addEventListener('pointerdown',onDown);game.addEventListener('pointermove',onMove);
+['pointerup','pointercancel'].forEach(t=>game.addEventListener(t,()=>clearTimeout(lpT)));
+$('#ov-insp').addEventListener('click',()=>$('#ov-insp').classList.remove('on'));
+$('#tut').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!G||!G.tut)return;sfx('click');if(b.dataset.t==='next'){G.tut.i++;tutAdvance()}else{G.tut=null;SAVE.tutDone=true;save();tutShow();render()}});
+addEventListener('resize',()=>{layout();fxResize()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov.on').forEach(o=>{if(o.id==='ov-insp'||o.id==='ov-menu')o.classList.remove('on')});if(G&&UI.sel){clearSel();render()}}});
+buildTitle();buildRules();renderTitle();layout();fxResize();
+if(window.requestAnimationFrame)requestAnimationFrame(fxLoop);
+window.REVIER={startBattle,setSpeed:v=>{SPEED=v},get G(){return G},C,DECKS,CH,LEAD,expand,tutCfg};
+}
+</script>
+<script>
+(()=>{if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B='../';
+let reload=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reload)return;reload=true;location.reload()});
+function banner(w){if(document.getElementById('swUpd'))return;const b=document.createElement('button');b.id='swUpd';b.textContent='Neue Version verfügbar – tippen zum Laden';
+b.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;padding:12px 18px;border:0;border-radius:14px;background:#e8a04a;color:#1b1408;font:700 15px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4)';
+b.onclick=()=>{b.textContent='Lade …';w.postMessage('skip')};document.body.appendChild(b)}
+window.addEventListener('load',async()=>{try{
+ for(const r of await navigator.serviceWorker.getRegistrations())if(/\/wildnis[12]\/$/.test(r.scope))await r.unregister();
+ const r=await navigator.serviceWorker.register(B+'sw.js',{scope:B});
+ if(r.waiting&&navigator.serviceWorker.controller)banner(r.waiting);
+ r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)banner(w)})});
+ setInterval(()=>r.update().catch(()=>{}),30*60*1000)}catch(e){}})})();
+</script>
+</body>
+</html>
