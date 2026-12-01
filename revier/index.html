@@ -76,12 +76,12 @@ body.ingame #seasonBg{opacity:1}
 
 /* Story */
 .chs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));padding-bottom:20px}
-.ch{position:relative;height:150px;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 6px 18px #0009,inset 0 0 0 2px #ffffff22}
+.ch{position:relative;height:166px;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 6px 18px #0009,inset 0 0 0 2px #ffffff22}
 .ch .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0d1a13f0 0%,#0d1a1399 55%,#0d1a1320)}
 .ch .fe{position:absolute;right:14px;bottom:10px;font-size:82px;filter:drop-shadow(0 6px 8px #0009)}
 .ch .ct{position:absolute;left:18px;top:14px;right:112px}
 .ch .k{font-size:14px;color:var(--gold);font-weight:800}
-.ch h3{font-size:25px;margin:.12em 0 .1em}
+.ch h3{font-size:23px;margin:.12em 0 .1em}
 .ch .s{opacity:.85;font-size:15px}
 .ch .st{position:absolute;left:18px;bottom:12px;font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px;background:#000a}
 .ch.done .st{background:#2f6338}
@@ -534,8 +534,8 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
   <h3>Instinkt</h3><p>Jeder Anführer hat eine Fähigkeit, die einmal pro Zug Nahrung kostet – zum Beispiel ruft Eiko einen Feldhasen herbei.</p>
   <h3>Jahreszeiten</h3><p>Alle zwei Runden (vier Züge) wechselt die Jahreszeit. Sie gilt für beide Seiten.</p><div class="gl" id="rulesSeasons"></div>
   <h3>Schlüsselwörter</h3><div class="gl" id="rulesKw"></div>
-  <h3>Bedienung</h3><ul><li><b>Karte ausspielen:</b> Karte antippen (sie wird groß), dann nochmal tippen. Braucht sie ein Ziel, leuchten die Ziele rot – Ziel antippen.</li><li><b>Angreifen:</b> Grün leuchtendes Tier antippen, dann ein rot leuchtendes Ziel. Die <b>Kampfvorschau</b> zeigt einen Totenkopf bei jedem Tier, das sterben würde, sonst das restliche Leben. Nochmal tippen greift an.</li><li><b>Handkarten lesen:</b> Karte antippen, sie wird groß. Nach links oder rechts wischen blättert durch die Hand.</li><li><b>Details:</b> Karte oder Tier gedrückt halten. Gegnerische Tiere einfach antippen.</li></ul>
-  <h3>Story-Welt</h3><p>In der Story läufst du als Eiko durch fünf Gebiete. Tippe auf den Boden, um dorthin zu laufen, oder tippe Tiere an, um sie anzusprechen. <b>Herausforderer</b> (Sprechblase „…“) stellen dich, sobald du in ihre Blickrichtung läufst. Die <b>Anführer</b> bewachen die Wege in neue Gebiete. Oben bei „Deck“ wählst du, mit welchem Deck du kämpfst.</p>
+  <h3>Bedienung</h3><ul><li><b>Karte ausspielen:</b> Karte antippen (sie wird groß), dann nochmal tippen. Braucht sie ein Ziel, leuchten die Ziele rot – Ziel antippen.</li><li><b>Angreifen:</b> Grün leuchtendes Tier antippen, dann ein rot leuchtendes Ziel. Die <b>Kampfvorschau</b> zeigt einen Totenkopf bei jedem Tier, das sterben würde, sonst das restliche Leben. Nochmal tippen greift an.</li><li><b>Handkarten lesen:</b> Karte antippen, sie wird groß und du kannst den Effekt lesen. Nach links oder rechts wischen blättert durch die Hand. Nochmal tippen spielt sie aus; braucht sie ein Ziel, wird sie kleiner und die Ziele leuchten rot.</li><li><b>Details:</b> Karte oder Tier gedrückt halten. Gegnerische Tiere einfach antippen.</li></ul>
+  <h3>Story</h3><p>Sieben Kapitel führen dich durch Wald, Savanne, Küste, Eis und Wüste. Jeder Sieg über einen Anführer bringt 40 Bernstein und 2 Kartenpakete, manche schalten zusätzlich ein neues Deck frei.</p>
   <h3>Sammlung, Pakete und Bernstein</h3><p>Jeder Sieg bringt <b>Kartenpakete</b> mit 3 Karten (die dritte ist mindestens selten). Neue Karten landen in deiner Sammlung, und nur gesammelte Karten kannst du in „Mein Deck“ einbauen. Doppelte Karten über dem Maximum werden zu <b>Bernstein</b>. Damit stellst du gezielt Karten her: Karte im Deckbau gedrückt halten → „Herstellen“ (gewöhnlich 30, selten 80, episch 200, legendär 500).</p>
   <h3>Sonderregeln der Anführer</h3><p>Jeder Story-Anführer hat eine eigene Regel, zum Beispiel ruft Graumähne jede Runde einen Welpen. Tippe im Kampf auf das rote Schild unter seinem Namen, um sie nachzulesen.</p>
   <h3>Sonstiges</h3><ul><li>Maximal 10 Handkarten – weitere verfallen.</li><li>Ist dein Stapel leer, leidest du <b>Hunger</b>: 1, dann 2, dann 3 … Schaden pro Zug.</li><li>Verlässt du eine Partie, wird sie gespeichert. Im Hauptmenü erscheint dann „Partie fortsetzen“.</li><li>Tipp fürs iPhone/iPad: In Safari über Teilen → „Zum Home-Bildschirm“ hinzufügen – dann läuft das Spiel im Vollbild.</li></ul>
@@ -847,7 +847,7 @@ const TUT=[
  {txt:'Beide Tiere verletzen sich gegenseitig. Das Eichhörnchen hat <b>Vorrat</b>: Wenn es stirbt, ziehst du eine Karte nach.',next:1},
  {txt:'Spiele jetzt den <b>Dachs</b>. Er ist ein <b>Revierwächter</b>: Gegnerische Tiere müssen ihn zuerst angreifen.',wait:'play:w_dachs',only:['play:w_dachs']},
  {txt:'Gut. Beende deinen Zug.',wait:'end',only:['end'],hl:'#endBtn'},
- {txt:'Gesehen? Der <b>Keiler</b> ist <b>Flink</b> und durfte sofort angreifen – aber zuerst musste er an deinem Dachs vorbei. Spiele jetzt den <b>Buntspecht</b> und wähle ein rot leuchtendes Ziel, zum Beispiel den <b>Igel</b>.',wait:'play:w_specht',only:['play:w_specht'],waitTurn:1},
+ {txt:'Gesehen? Der <b>Keiler</b> ist <b>Flink</b> und durfte sofort angreifen – aber zuerst musste er an deinem Dachs vorbei. Tippe jetzt den <b>Buntspecht</b> an und lies seinen Effekt. Tippe ihn nochmal und wähle dann ein rot leuchtendes Ziel, zum Beispiel den <b>Igel</b>.',wait:'play:w_specht',only:['play:w_specht'],waitTurn:1},
  {txt:'Gut gezielt! Merke dir: Tiere mit <b>Panzer</b> (goldener Ring) wehren den ersten Schaden komplett ab – erst danach sind sie verwundbar.',next:1},
  {txt:'Rechts neben Eiko ist dein <b>Instinkt</b>: Für 2 Nahrung rufst du einen Feldhasen – einmal pro Zug.',next:1,hl:'#pHero .power'},
  {txt:'Achte auf die <b>Jahreszeit</b>! Sie wechselt alle zwei Runden und verändert das Spiel. Tippe sie an, um alle Regeln zu sehen.',next:1,hl:'.season'},
@@ -1066,13 +1066,13 @@ function render(){
  $('#pBoard').classList.toggle('zone',zoneActive());
  renderMid();renderHand();tutHL();$('#tut').classList.toggle('peek',!!UI.sel)}
 function renderMid(){const s=SEASONS[G.season];const left=4-((Math.max(1,G.gturn)-1)%4);const me=G.p[0];const myTurn=G.cur===0&&!G.busy&&!G.over;const moves=myTurn&&hasMoves(me);
- let hint='';if(UI.sel){if(UI.sel.kind==='atk')hint=UI.pv?'Nochmal tippen zum Angreifen':'Wähle ein Angriffsziel';else if(UI.sel.kind==='pow')hint='Ziel für '+me.power.n+' wählen';else{const c=me.hand.find(x=>x.uid===UI.sel.uid);const d=c&&C[c.id];hint=UI.sel.view?'Wischen zum Blättern':targetSet.size?'Wähle ein Ziel':(d&&d.type==='ereignis'?'Nochmal tippen zum Auslösen':'Nochmal tippen zum Ausspielen')}}
+ let hint='';if(UI.sel){if(UI.sel.kind==='atk')hint=UI.pv?'Nochmal tippen zum Angreifen':'Wähle ein Angriffsziel';else if(UI.sel.kind==='pow')hint='Ziel für '+me.power.n+' wählen';else{const c=me.hand.find(x=>x.uid===UI.sel.uid);const d=c&&C[c.id];hint=UI.sel.view?'Wischen zum Blättern':targetSet.size?(UI.sel.stage==='aim'?'Wähle ein Ziel':'Nochmal tippen, dann Ziel wählen'):(d&&d.type==='ereignis'?'Nochmal tippen zum Auslösen':'Nochmal tippen zum Ausspielen')}}
  const mid=$('#mid');mid.classList.toggle('selecting',!!hint);
  mid.innerHTML=`<button class="season" data-k="season" style="--sc:${s.c}"><span class="si">${ico(s.ic)}</span><span><b>${s.n}</b><small>${left===1?'wechselt nach diesem Zug':'noch '+left+' Züge'}</small></span></button><div class="selhint">${hint}</div><button id="endBtn" class="endbtn ${myTurn?(moves?'go':'done'):''}" data-k="end" ${myTurn?'':'disabled'}>${myTurn?'Zug beenden':(G.over?'Ende':'Gegner …')}</button>`}
 function renderHand(){const me=G.p[0];const el=$('#pHand');const n=me.hand.length;const cw=LAY.cw;const W=el.clientWidth||innerWidth;
  const ov=n>1?Math.min(cw*.06,(W-8-cw*n)/(n-1)):0;const mid=(n-1)/2;const totalW=n*cw+Math.max(0,n-1)*ov;const startX=(W-totalW)/2;const elLeft=el.getBoundingClientRect().left;
  el.innerHTML=me.hand.map((c,i)=>{const d=C[c.id];const sel=UI.sel&&UI.sel.kind==='hand'&&UI.sel.uid===c.uid;const can=G.cur===0&&!G.busy&&!G.over&&canPlay(me,c)&&allowed('play:'+c.id);
-  const off=i-mid;const rot=n>1?off*Math.min(4,22/n):0;const ty=off*off*(n>5?1.4:2);const big=sel&&!targetSet.size;
+  const off=i-mid;const rot=n>1?off*Math.min(4,22/n):0;const ty=off*off*(n>5?1.4:2);const big=sel&&(UI.sel.view||UI.sel.stage!=='aim'||!targetSet.size);
   let dx=0;if(big){const vx=elLeft+startX+i*(cw+ov)+cw/2;const half=cw*LAY.S/2+6;dx=clamp(vx,half,innerWidth-half)-vx}
   return `<div class="hc ${sel?'sel':''} ${big?'big':''}" data-k="h:${c.uid}" style="margin-left:${i?ov:0}px;--rot:${rot}deg;--ty:${ty}px;--dx:${dx}px">${cardHTML(d,{cost:costOf(me,c),cls:can?'can':''})}</div>`}).join('')}
 
@@ -1144,6 +1144,7 @@ function onTap(e){
   if(UI.sel&&UI.sel.kind==='hand'&&UI.sel.uid===uid){
    if(UI.sel.view){toast(costOf(me,c)>me.food?'Zu wenig Nahrung':me.board.length>=6&&d.type!=='ereignis'?'Dein Revier ist voll (höchstens 6 Tiere)':'Kein gültiges Ziel');return}
    if(!targetSet.size&&(d.type!=='ereignis'||!d.fx.t)){clearSel();act(()=>playCard(me,c,null));return}
+   if(UI.sel.stage!=='aim'&&targetSet.size){UI.sel.stage='aim';sfx('click');render();return}
    clearSel();render();return}
   if(!allowed('play:'+c.id))return tutFlash();
   selectHand(c);return}
@@ -1209,7 +1210,7 @@ function endGame(win){
  if(win)SAVE.wins++;
  let txt='',btns='';
  if(cfg.mode==='story'){const ch=cfg.ch;
-  if(win){SAVE.story=Math.max(SAVE.story,ch.n);if(ch.reward)SAVE.unl[ch.reward]=1;if(ch.n===1)SAVE.tutDone=true;txt=`${esc(cfg.op.name)} erkennt deine Stärke an.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
+  if(win){SAVE.story=Math.max(SAVE.story,ch.n);if(ch.reward&&!SAVE.unl[ch.reward]){SAVE.unl[ch.reward]=1;addDeckToColl(ch.reward)}if(ch.n===1)SAVE.tutDone=true;SAVE.amber+=40;txt=`${esc(cfg.op.name)} erkennt deine Stärke an. +40 Bernstein und 2 Kartenpakete.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
   else{txt='Die Wildnis ist hart. Versuch es noch einmal – vielleicht mit einem anderen Deck?';btns=`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="map">Zur Karte</button>`}}
  else if(cfg.mode==='world'){const n=NPCS.find(x=>x.id===cfg.npc);
   if(win){SAVE.ow.beaten[n.id]=1;SAVE.amber+=n.ch?40:15;if(n.ch){SAVE.story=Math.max(SAVE.story,n.ch);if(n.ch===1)SAVE.tutDone=true;const ch=CH[n.ch-1];if(ch.reward&&!SAVE.unl[ch.reward]){SAVE.unl[ch.reward]=1;addDeckToColl(ch.reward)}}
@@ -1223,7 +1224,7 @@ function endGame(win){
 $('#ov-end').addEventListener('click',async e=>{const b=e.target.closest('[data-e]');if(!b)return;sfx('click');const a=b.dataset.e;$('#ov-end').classList.remove('on');const cfg=lastCfg;leaveGame();
  if(a==='retry')return startBattle(cfg);
  if(a==='map'||a==='world')return openWorld();
- if(a==='fpack'){await openPacks(1,'Belohnung');const i=await msg(`<h2>Wie geht es weiter?</h2>`,[{t:cfg.mode==='tut'?'Zur Story':'Revanche'},{t:'Menü',cls:'ghost'}]);if(i===1)return goTitle();return cfg.mode==='tut'?openWorld():startBattle(cfg)}
+ if(a==='fpack'){await openPacks(1,'Belohnung');const i=await msg(`<h2>Wie geht es weiter?</h2>`,[{t:cfg.mode==='tut'?'Zur Story':'Revanche'},{t:'Menü',cls:'ghost'}]);if(i===1)return goTitle();return cfg.mode==='tut'?openStory():startBattle(cfg)}
  if(a==='wout'){const n=NPCS.find(x=>x.id===cfg.npc);const ch=n.ch?CH[n.ch-1]:null;
   if(ch)await wDlg(ch.outro,ch.bio);else if(n.post)await wDlg([[n.id,n.post]],WBIO[n.map]);
   await openPacks(ch?2:1,'Belohnung');
@@ -1234,6 +1235,7 @@ $('#ov-end').addEventListener('click',async e=>{const b=e.target.closest('[data-
  if(a==='story')return openStory();
  if(a==='menu')return goTitle();
  if(a==='outro'){const ch=cfg.ch;playDialog(ch.outro,ch.bio,async()=>{
+   await openPacks(2,'Belohnung');
    if(ch.reward){await msg(`${pic(LEAD[ch.reward].img,LEAD[ch.reward].emo,'endemo')}<h2>Belohnung</h2><p>${REWARD[ch.reward]}</p>`,[{t:'Super'}])}
    if(ch.n===7){await msg(`<div class="endemo emo">🌧️</div><h2>Die Quelle sprudelt wieder</h2><p>Du hast die Story abgeschlossen. Im freien Spiel und in deinem eigenen Deck warten jetzt alle Karten auf dich.</p>`,[{t:'Zum Menü'}]);return goTitle()}
    openStory()})}});
@@ -1268,7 +1270,7 @@ $('#s-dlg').addEventListener('click',e=>{if(!DLG)return;if(e.target.closest('#dS
 function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='s-game'){document.body.classList.remove('ingame');FX.setMode('title')}}
 function goTitle(){renderTitle();show('s-title')}
 function renderTitle(){$('#resumeBtn').style.display=matchHas()?'':'none';$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,7)} von 7${SAVE.story>=7?' – abgeschlossen':''}`:''}
-function openStory(){openWorld()}
+function openStory(){renderStory();show('s-story')}
 function renderStory(){$('#storyProg').textContent=`${SAVE.story}/7`;
  $('#chList').innerHTML=CH.map(ch=>{const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
   return `<button class="ch b-${ch.bio} ${done?'done':''} ${open?'':'locked'} ${next?'next':''}" data-ch="${ch.n}"><svg class="bgs"><use href="#bg-${ch.bio}"/></svg><div class="shade"></div>${pic(ch.foe.img,ch.foe.emo,"fe")}<div class="ct"><div class="k">Kapitel ${ch.n}</div><h3>${ch.title}</h3><div class="s">${ch.sub}</div></div><div class="st">${done?'Geschafft':open?'Bereit':'Gesperrt'}</div></button>`}).join('')}
@@ -1295,7 +1297,7 @@ $('#s-setup').addEventListener('click',e=>{const d=e.target.closest('[data-deck]
 $('#setupBack').onclick=()=>{SETUP.mode==='story'?openStory():goTitle()};
 function buildMine(id){if(id==='custom'){if(!customOk())return null;const L=LEAD[SAVE.custom.lead]||LEAD.wald;return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(SAVE.custom.cards)}}const D=DECKS[id];const L=LEAD[D.lead];return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(D.c)}}
 $('#setupGo').onclick=()=>{sfx('click');const mine=buildMine(SETUP.deck);if(!mine)return toast('Dein Deck braucht genau 20 gesammelte Karten');let op;
- if(SETUP.mode==='story'){const f=SETUP.ch.foe;op={name:f.name,emo:f.emo,img:f.img,bio:f.bio,pow:f.power,hp:f.hp,diff:f.diff,deck:expand(typeof f.deck==='string'?DECKS[f.deck].c:f.deck)}}
+ if(SETUP.mode==='story'){const f=SETUP.ch.foe;op={name:f.name,emo:f.emo,img:f.img,bio:f.bio,pow:f.power,hp:f.hp,diff:f.diff,rule:f.rule,deck:expand(typeof f.deck==='string'?DECKS[f.deck].c:f.deck)}}
  else{const L=LEAD[DECKS[SETUP.foe].lead];op={name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,hp:30,diff:SETUP.diff,deck:expand(DECKS[SETUP.foe].c)}}
  startBattle({mode:SETUP.mode,ch:SETUP.ch,me:mine,op})};
 
@@ -1613,7 +1615,7 @@ let swX=null;$('#pHand').addEventListener('pointerdown',e=>{swX=e.clientX});$('#
 $('#menuBtn').innerHTML=ico('menu');
 $$('.bk[data-back]').forEach(b=>b.addEventListener('click',()=>{sfx('click');if($('#s-deck').classList.contains('on')&&DK.from==='world'){DK.from=null;return openWorld()}goTitle()}));
 $('#s-title').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;sfx('click');const g=b.dataset.go;
- if(g==='story')openWorld();
+ if(g==='story')openStory();
  if(g==='resume')matchResume();
  if(g==='tut')startBattle(tutCfg('tut',null,true));
  if(g==='free')openSetup('free');
