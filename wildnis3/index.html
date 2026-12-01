@@ -241,7 +241,7 @@ input[type=range]{width:100%;accent-color:#f08a3c;height:32px;touch-action:auto}
   <p class="note" id="saveWhere"></p>
 </div></div>
 <div class="ov" id="ovPause"><div class="card"><h2>Pause</h2><p class="sub" id="pauseInfo"></p>
-  <div class="btns"><button class="btn" id="bResume">Weiter</button><button class="btn ghost" id="bSave">Speichern</button><button class="btn ghost" id="bCode">Spielstand-Code kopieren</button><button class="btn ghost" id="bToMenu">Speichern und Hauptmenü</button></div>
+  <div class="btns"><button class="btn" id="bResume">Weiter</button><button class="btn ghost" id="bSave">Speichern</button><button class="btn ghost" id="bGfx">Grafik</button><button class="btn ghost" id="bCode">Spielstand-Code kopieren</button><button class="btn ghost" id="bToMenu">Speichern und Hauptmenü</button></div>
   <div class="aud"><label>Musik <input type="range" id="volM" min="0" max="100" step="5"></label><label>Effekte <input type="range" id="volS" min="0" max="100" step="5"></label></div><p class="note" id="saveMsg"></p><textarea id="codeOut" rows="3" readonly hidden></textarea></div></div>
 <div class="ov" id="ovMenu"><div class="card wide"><div class="mhead"><div class="tabs" role="tablist"><button data-tab="w">Herstellen</button><button data-tab="k">Kochen</button><button data-tab="b">Bauen</button><button data-tab="i">Rucksack</button><button data-tab="c" id="tabC" hidden>Truhe</button><button data-tab="j">Tagebuch</button><button data-tab="e">Erfolge</button></div><button class="ib" id="bCloseMenu" aria-label="Schließen">×</button></div><div id="menuBody"></div></div></div>
 <div class="ov" id="ovStory"><div class="card"><div id="stK"></div><h2 id="stT"></h2><div id="stX"></div><div class="btns"><button class="btn" id="bStory">Weiter</button></div></div></div>
@@ -266,8 +266,10 @@ const angLerp=(a,b,t)=>{const d=((b-a+Math.PI*3)%TAU)-Math.PI;return a+d*Math.mi
 const rot=(x,y,a)=>{const c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c]};
 /* Pixel-Darstellung: 1 Kunst-Pixel = 2 Welteinheiten = n Geräte-Pixel (ganzzahlig, damit alles scharf bleibt) */
 const ovc=document.createElement('canvas');ovc.id='c2';cv.after(ovc);const ox=ovc.getContext('2d');let RDPR=1,NPX=2;
-function resize(){const d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;let z=clamp(Math.sqrt(W*H)/800,.62,1.25);NPX=Math.max(1,Math.floor(2*z*d+.25));ZOOM=NPX/(2*d);DPR=d/NPX;if(ZOOM<z*.8){ZOOM=z;DPR=.5/z}
-  cv.width=Math.ceil(W*DPR);cv.height=Math.ceil(H*DPR);cv.style.width=(cv.width/DPR)+'px';cv.style.height=(cv.height/DPR)+'px';
+let GFX=1;try{const g=localStorage.getItem('wildnis-gfx');if(g!==null)GFX=+g}catch(e){}let AS=GFX===2?.5:1;
+function resize(){const d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;let z=clamp(Math.sqrt(W*H)/800,.62,1.25);AS=GFX===2?.5:1;
+  if(GFX===0){ZOOM=z;DPR=Math.min(d,2);NPX=0}else{NPX=Math.max(1,Math.floor(z*d/AS+.25));ZOOM=NPX*AS/d;DPR=d/NPX;if(ZOOM<z*.8){ZOOM=z;DPR=AS/z}}
+  cv.width=Math.ceil(W*DPR);cv.height=Math.ceil(H*DPR);cv.style.width=(cv.width/DPR)+'px';cv.style.height=(cv.height/DPR)+'px';cv.style.imageRendering=GFX?'pixelated':'auto';
   RDPR=Math.min(d,2);ovc.width=Math.round(W*RDPR);ovc.height=Math.round(H*RDPR);lc.width=Math.ceil(W/2);lc.height=Math.ceil(H/2)}
 addEventListener('resize',resize);
 
@@ -524,8 +526,8 @@ function renderChunk(cx,cy){
     else if(b===1&&q<.06){g.strokeStyle='rgba(40,80,40,.75)';g.lineWidth=1.3;g.beginPath();g.moveTo(x,y);g.lineTo(x-1,y-7);g.moveTo(x+2,y);g.lineTo(x+3,y-6);g.stroke()}
   }
   /* auf Kunst-Auflösung bringen (1 Pixel = 2 Welteinheiten), Farben stufen mit Raster */
-  const P2=CH/2,pc=document.createElement('canvas');pc.width=pc.height=P2;const pg=pc.getContext('2d');pg.imageSmoothingEnabled=true;pg.imageSmoothingQuality='high';pg.drawImage(out,0,0,P2,P2);
-  const id=pg.getImageData(0,0,P2,P2),dd=id.data;for(let y=0;y<P2;y++)for(let x=0;x<P2;x++)posterize(dd,(y*P2+x)*4,x,y,14);pg.putImageData(id,0,0);
+  if(!GFX)return out;const P2=CH*AS,pc=document.createElement('canvas');pc.width=pc.height=P2;const pg=pc.getContext('2d');pg.imageSmoothingEnabled=true;pg.imageSmoothingQuality='high';pg.drawImage(out,0,0,P2,P2);
+  const id=pg.getImageData(0,0,P2,P2),dd=id.data;for(let y=0;y<P2;y++)for(let x=0;x<P2;x++)posterize(dd,(y*P2+x)*4,x,y,GFX===2?14:7);pg.putImageData(id,0,0);
   return pc}
 function getChunk(cx,cy){const k=cx+','+cy;let c=chunkCache.get(k);if(c){chunkCache.delete(k);chunkCache.set(k,c);return c}
   c=renderChunk(cx,cy);chunkCache.set(k,c);if(chunkCache.size>30)chunkCache.delete(chunkCache.keys().next().value);return c}
@@ -612,7 +614,7 @@ function makeSprites(){
     g.strokeStyle=v?'#3d8a38':'#5a9a44';g.lineWidth=1.1;for(let k=1;k<6;k++){const t=k/6,px=lerp(x,ex,t),py=lerp(y,ey,t)-Math.sin(t*Math.PI)*3;g.beginPath();g.moveTo(px,py);g.lineTo(px-3,py-3);g.moveTo(px,py);g.lineTo(px+3,py-2);g.stroke()}}}));
   SPR.laub=[0,1,2].map(v=>mk(34,14,g=>{for(let i=0;i<16;i++){g.fillStyle=pickR(sr,['#c86a24','#e8a03a','#a8461a','#d8b040']);gell(g,17+(sr()-.5)*24,9+(sr()-.5)*5,2.6,1.4,sr()*3)}}));
   SPR.heidekraut=[0,1,2].map(v=>plantSprite(26,20,(g,x,y)=>{for(let i=0;i<16;i++){g.fillStyle=pickR(sr,['#a05a98','#b874b0','#7a4074','#6a7a40']);gcirc(g,x+(sr()-.5)*18,y-2-sr()*10,1.6)}}));
-  pixelPlants();glowFire=glow('rgba(255,150,60,.55)');glowFly=glow('rgba(210,255,120,.95)');glowEye=glow('rgba(255,215,90,1)');lightSpr=glow('rgba(0,0,0,1)');
+  SPR0={gras:SPR.gras,blumen:SPR.blumen,farn:SPR.farn,faser:SPR.faser,herb:SPR.herb,schilf:SPR.schilf,heide:SPR.heide,heidekraut:SPR.heidekraut};pixelPlants();SPRP={};for(const k in SPR0){SPRP[k]=SPR[k]}applyGfx();glowFire=glow('rgba(255,150,60,.55)');glowFly=glow('rgba(210,255,120,.95)');glowEye=glow('rgba(255,215,90,1)');lightSpr=glow('rgba(0,0,0,1)');
 }
 
 /* ---------- Pixel-Pflanzen (von Hand gesetzte Pixel statt weicher Striche) ---------- */
@@ -636,6 +638,10 @@ function pixelPlants(){
   SPR.heide=pxArt(17,12,P=>{pxBlades(P,8,11,6,3,7,['#4a5a30','#5a6a3a'],12);for(let i=0;i<14;i++)P.p(2+P.r()*13,2+P.r()*8,pkr(P.r,['#b06aa8','#c884c0','#8a4a84']))});
   SPR.heidekraut=[0,1,2].map(v=>pxArt(13,10,P=>{for(let i=0;i<12;i++){const x=1+P.r()*11,y=2+P.r()*7;P.p(x,y,pkr(P.r,['#a05a98','#b874b0','#7a4074']));P.p(x,y+1,'#5a6a38')}}));
 }
+
+let SPR0=null,SPRP=null;
+function applyGfx(){if(SPR0)for(const k in SPR0)SPR[k]=GFX===2?SPRP[k]:SPR0[k]}
+function setGfx(g){GFX=g;try{localStorage.setItem('wildnis-gfx',g)}catch(e){}resize();PXC.clear();chunkCache.clear();applyGfx();if(typeof P!=='undefined'&&P)warmChunks()}
 
 /* ---------- Icons ---------- */
 function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
@@ -1696,20 +1702,21 @@ const BAYR=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16-.5);
 function posterize(d,i,x,y,st){const b=BAYR[(y&3)*4+(x&3)]*st;for(let k=0;k<3;k++){const v=Math.round((d[i+k]+b)/st)*st;d[i+k]=v<0?0:v>255?255:v}}
 function pixelize(img,q,outl=true){const w=Math.max(1,Math.round(img.width*q)),h=Math.max(1,Math.round(img.height*q)),M=outl?1:0,c=document.createElement('canvas');c.width=w+M*2;c.height=h+M*2;
   const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(img,M,M,w,h);const cw=c.width,ch=c.height,id=g.getImageData(0,0,cw,ch),d=id.data;
-  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=(y*cw+x)*4;if(d[i+3]<110){d[i]=d[i+1]=d[i+2]=d[i+3]=0}else{d[i+3]=255;posterize(d,i,x,y,18)}}
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=(y*cw+x)*4;if(d[i+3]<110){d[i]=d[i+1]=d[i+2]=d[i+3]=0}else{d[i+3]=255;posterize(d,i,x,y,GFX===2?18:9)}}
   if(outl&&w*h>40){const o=new Uint8ClampedArray(d);for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=(y*cw+x)*4;if(d[i+3])continue;let best=-1,bl=1e9;
       for(const[dx,dy] of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=cw||Y>=ch)continue;const j=(Y*cw+X)*4;if(!d[j+3])continue;const l=d[j]+d[j+1]+d[j+2];if(l<bl){bl=l;best=j}}
-      if(best>=0){o[i]=d[best]*.32;o[i+1]=d[best+1]*.3;o[i+2]=d[best+2]*.28;o[i+3]=235}}id.data.set(o)}
+      if(best>=0){const m=GFX===2?.3:.45;o[i]=d[best]*m;o[i+1]=d[best+1]*m;o[i+2]=d[best+2]*m;o[i+3]=GFX===2?235:150}}id.data.set(o)}
   g.putImageData(id,0,0);c.M=M;return c}
 const PXC=new Map();
-function pxImg(img,s){let m=PXC.get(img);if(!m){m=new Map();PXC.set(img,m)}const q=Math.max(.04,Math.round(s*20)/40);let c=m.get(q);if(!c){c=pixelize(img,q,!img.noOut);m.set(q,c)}return c}
+function pxImg(img,s){let m=PXC.get(img);if(!m){m=new Map();PXC.set(img,m)}const q=Math.max(.04,Math.round(s*AS*20)/20);let c=m.get(q);if(!c){c=pixelize(img,q,!img.noOut);m.set(q,c)}return c}
 /* ---- Sprites mit Wind (pixelgenau) ---- */
-function sprite(img,x,y,s,sway=0,al=1,flip=1){const p=pxImg(img,s),k=BASE[0],f=k*2,ex=Math.round(BASE[4]+k*x),ey=Math.round(BASE[5]+k*y);
-  ctx.save();ctx.globalAlpha=al;ctx.setTransform(flip*f,0,sway*f,f,ex,ey);ctx.drawImage(p,-((p.width-2*p.M)>>1)-p.M,-p.height+p.M+Math.round(s));ctx.restore()}
+function sprite(img,x,y,s,sway=0,al=1,flip=1){if(!GFX){const w=img.width*s,h=img.height*s;ctx.save();ctx.globalAlpha=al;ctx.setTransform(...BASE);ctx.transform(flip,0,sway,1,x,y);ctx.drawImage(img,-w/2,-h+2*s,w,h);ctx.restore();return}
+  const p=pxImg(img,s),k=BASE[0],f=k/AS,ex=Math.round(BASE[4]+k*x),ey=Math.round(BASE[5]+k*y);
+  ctx.save();ctx.globalAlpha=al;ctx.setTransform(flip*f,0,sway*f,f,ex,ey);ctx.drawImage(p,-((p.width-2*p.M)>>1)-p.M,-p.height+p.M+Math.round(2*s*AS));ctx.restore()}
 let BASE=[1,0,0,1,0,0],RBASE=BASE;
 /* Figuren erst in einen kleinen Puffer zeichnen, dann harte Kanten + Umriss wie bei den Sprites */
 const EB=document.createElement('canvas'),EBX=EB.getContext('2d',{willReadFrequently:true});
-function pixEnt(x,y,R,fn){const k=BASE[0];if(Math.abs(k-.5)>.01){fn();return}const S=Math.ceil(R*k)*2+4;if(EB.width<S){EB.width=EB.height=S}
+function pixEnt(x,y,R,fn){const k=BASE[0];if(!GFX||Math.abs(k-AS)>.01){fn();return}const S=Math.ceil(R*k)*2+4;if(EB.width<S){EB.width=EB.height=S}
   const cx=S>>1,cy=Math.round(S*.72),ex=Math.round(BASE[4]+k*x),ey=Math.round(BASE[5]+k*y),fx=k*x-Math.round(k*x),fy=k*y-Math.round(k*y);
   EBX.setTransform(1,0,0,1,0,0);EBX.clearRect(0,0,S,S);const c0=ctx,b0=BASE;ctx=EBX;BASE=[k,0,0,k,cx+fx-k*x,cy+fy-k*y];ctx.setTransform(...BASE);ctx.imageSmoothingEnabled=false;
   try{fn()}finally{ctx=c0;BASE=b0}
@@ -2104,9 +2111,9 @@ function render(dt){
   shakeA=Math.max(0,shakeA-dt*25);const shx=(rnd()-.5)*shakeA,shy=(rnd()-.5)*shakeA;
   const z=ZOOM*(lookout?.62:1),vw=W/z,vh=H/z,vx0=cam.x-vw/2,vy0=cam.y-vh/2,vx1=vx0+vw,vy1=vy0+vh,L=daylight(),play=state!=='menu'&&state!=='loading';
   darkNow=clamp((1-L)*.86+WX.rain*.14*L+WX.cloud*.07,0,.9)*(1-WX.flash*.8);
-  BASE=[DPR*z,0,0,DPR*z,Math.round((-vx0*z+shx)*DPR),Math.round((-vy0*z+shy)*DPR)];ctx.setTransform(...BASE);RBASE=BASE;ctx.imageSmoothingEnabled=false;
+  BASE=[DPR*z,0,0,DPR*z,Math.round((-vx0*z+shx)*DPR),Math.round((-vy0*z+shy)*DPR)];ctx.setTransform(...BASE);RBASE=BASE;ctx.imageSmoothingEnabled=!GFX;
   ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,ovc.width,ovc.height);
-  for(let cy=Math.floor(vy0/CH);cy<=Math.floor(vy1/CH);cy++)for(let cx=Math.floor(vx0/CH);cx<=Math.floor(vx1/CH);cx++)ctx.drawImage(getChunk(cx,cy),cx*CH,cy*CH,CH,CH);
+  for(let cy=Math.floor(vy0/CH);cy<=Math.floor(vy1/CH);cy++)for(let cx=Math.floor(vx0/CH);cx<=Math.floor(vx1/CH);cx++)ctx.drawImage(getChunk(cx,cy),cx*CH,cy*CH,CH+(GFX?0:1),CH+(GFX?0:1));
   prewarm(vx0,vy0,vx1,vy1);
   drawWater(vx0,vy0,vx1+80,vy1+120);drawDecals(vdt);
   const vis=[],m=170;queryObjs(cam.x,cam.y+60,Math.max(vw,vh)/2+m+120,o=>{if(o.x>vx0-m&&o.x<vx1+m&&o.y>vy0-60&&o.y<vy1+260)vis.push(o)});
@@ -2480,6 +2487,7 @@ $('#mmb').addEventListener('click',openMap);
 $('#bStory').addEventListener('click',()=>{show('#ovStory',false);state='play';hudT=0});
 $('#bPause').addEventListener('click',togglePause);
 $('#bResume').addEventListener('click',togglePause);
+const GFXN=['Klassisch','Fein','Pixel'];function gfxLbl(){$('#bGfx').textContent='Grafik: '+GFXN[GFX]}gfxLbl();$('#bGfx').addEventListener('click',()=>{setGfx((GFX+1)%3);gfxLbl();render(0)});
 $('#bSave').addEventListener('click',()=>{if(!canSaveNow()){$('#saveMsg').textContent='Speichern geht gerade nicht – ein Tier greift dich an.';return}doSave(true);const t=new Date();$('#saveMsg').textContent=`Gespeichert um ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} Uhr${cloudDocs[curSlot]?' – auf diesem Gerät und in deinem Claude-Konto':' – auf diesem Gerät'} (Spielstand ${curSlot}).`});
 $('#bCode').addEventListener('click',()=>{const code=encodeSave(),out=$('#codeOut');out.value=code;const fail=()=>{out.hidden=false;out.focus();out.select();$('#saveMsg').textContent='Kopieren nicht möglich – markiere den Code unten und kopiere ihn selbst.'};
   try{navigator.clipboard.writeText(code).then(()=>{$('#saveMsg').textContent=`Code kopiert (${Math.round(code.length/1024)} KB). Auf einem anderen Gerät unter „Spielstand-Code laden“ einfügen.`},fail)}catch(_){fail()}});
