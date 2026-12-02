@@ -584,7 +584,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
   <h3>Sammlung, Pakete und Bernstein</h3><p>Jeder Sieg bringt <b>Kartenpakete</b> mit 3 Karten (die dritte ist mindestens selten). Neue Karten landen in deiner Sammlung, und nur gesammelte Karten kannst du in „Mein Deck“ einbauen. Doppelte Karten über dem Maximum werden zu <b>Bernstein</b>. Damit stellst du gezielt Karten her: Der Preis steht im Deckbau oben rechts an jeder Karte, die dir noch fehlt (orange = genug Bernstein). Fehlende Karte antippen oder Karte gedrückt halten → „Herstellen“ (gewöhnlich 30, selten 80, episch 200, legendär 500).</p>
   <h3>Stufen</h3><p>Jede Karte gibt es in mehreren <b>Stufen</b>: Gewöhnlich (weiß), <b style="color:#7cc6ff">Selten</b> (blau), <b style="color:#cfa1ff">Episch</b> (lila) und <b style="color:#ffe57a">Legendär</b> (gold). Eine Karte startet in ihrer Grundstufe und kann nur höher vorkommen. Jede Stufe darüber macht sie stärker:</p><ul><li><b>Tiere:</b> +0/+1, dann +1/+1, dann +2/+2</li><li><b>Pflanzen:</b> +1, +2 oder +3 Leben</li><li><b>Ereignisse:</b> zusätzlich 2 Leben für dein Revier, dann 1 Nahrung billiger, dann 1 billiger und du ziehst eine Karte</li></ul><p>Pro Deck höchstens 2 gleiche Karten, egal welche Stufe – legendäre nur 1. Im Deckbau wird automatisch deine stärkste Stufe genommen – bekommst du eine bessere Stufe aus einem Paket oder durch Herstellen, wird sie sofort in dein Deck getauscht.</p><p><b>Aufwerten:</b> Karte im Deckbau gedrückt halten (oder eine fehlende antippen). Dort kannst du jede Stufe herstellen oder eine vorhandene Karte gegen Bernstein eine Stufe höher bringen (Gewöhnlich→Selten 50, Selten→Episch 120, Episch→Legendär 300).</p>
   <h3>Sonderregeln der Anführer</h3><p>Jeder Story-Anführer hat eine eigene Regel, zum Beispiel ruft Graumähne jede Runde einen Welpen. Tippe im Kampf auf das rote Schild unter seinem Namen, um sie nachzulesen.</p>
-  <h3>2 Spieler über zwei Handys</h3><p>Im Hauptmenü auf <b>2 Spieler</b> tippen und ein Deck wählen. Ein Gerät tippt <b>Spiel erstellen</b> und zeigt einen 4-stelligen Code, das andere gibt den Code ein und tippt <b>Beitreten</b>. Beide Geräte brauchen Internet; am zuverlässigsten klappt es im selben WLAN. Eine 2-Spieler-Partie wird nicht zwischengespeichert. Der Gewinner bekommt 10 Bernstein und ein Kartenpaket.</p>
+  <h3>2 Spieler über zwei Handys</h3><p>Im Hauptmenü auf <b>2 Spieler</b> tippen und eines der fünf Biom-Decks wählen. Beide Spieler haben immer dieselben Decks zur Auswahl, alle mit Grundkarten ohne höhere Stufen – auch Biome, die du in der Story noch nicht freigeschaltet hast. Ein Gerät tippt <b>Spiel erstellen</b> und zeigt einen 4-stelligen Code, das andere gibt den Code ein und tippt <b>Beitreten</b>. Beide Geräte brauchen Internet; am zuverlässigsten klappt es im selben WLAN. Eine 2-Spieler-Partie wird nicht zwischengespeichert. Der Gewinner bekommt 10 Bernstein und ein Kartenpaket.</p>
   <h3>Sonstiges</h3><ul><li>Maximal 10 Handkarten – weitere verfallen.</li><li>Ist dein Stapel leer, leidest du <b>Hunger</b>: 1, dann 2, dann 3 … Schaden pro Zug.</li><li>Verlässt du eine Partie, wird sie gespeichert. Im Hauptmenü erscheint dann „Partie fortsetzen“.</li><li>Tipp fürs iPhone/iPad: In Safari über Teilen → „Zum Home-Bildschirm“ hinzufügen – dann läuft das Spiel im Vollbild.</li></ul>
  </div></div>
 </section>
@@ -593,7 +593,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
  <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
  <header class="bar"><button class="bk" id="netBack" aria-label="Zurück">‹</button><h2>2 Spieler</h2></header>
  <div class="scroll-y">
-  <p class="lead">Spielt gegeneinander auf zwei Handys oder Tablets. Beide brauchen Internet – am besten im selben WLAN.</p>
+  <p class="lead">Spielt gegeneinander auf zwei Handys oder Tablets. Damit es fair ist, wählen beide aus denselben fünf Decks mit Grundkarten – eure Sammlung und Kartenstufen zählen hier nicht. Beide brauchen Internet, am besten im selben WLAN.</p>
   <h3 class="sec">Dein Deck</h3><div class="tiles" id="netDecks"></div>
   <div class="netbox">
    <div class="netrow"><button class="btn" id="netHost">Spiel erstellen</button></div>
@@ -1235,7 +1235,7 @@ function bcConn(code,me){const bc=new BroadcastChannel('revier-mp-'+code);const 
  bc.onmessage=e=>{if(e.data.from===me)return;if(e.data.bye)return h.close.forEach(f=>f());h.data.forEach(f=>f(e.data.x))};setTimeout(()=>h.open.forEach(f=>f()),50);return c}
 function netWire(c){NET.conn=c;c.on('data',raw=>{let m;try{m=typeof raw==='string'?JSON.parse(raw,(k,v)=>v&&v.__set?new Set(v.__set):v):raw}catch(e){return}if(m&&typeof m==='object')netRecv(m)});
  c.on('close',()=>{if(!NET.role)return;const wasGame=G&&G.cfg&&G.cfg.mode==='net'&&!G.over;netClose();if(wasGame){G.over=true;msg(`<h2>Verbindung getrennt</h2><p>Die Verbindung zum anderen Handy ist abgebrochen.</p>`,[{t:'Zum Menü'}]).then(()=>{leaveGame();goTitle()})}else netStatus('Verbindung getrennt.')})}
-function myDeckCfg(){return buildMine(NET.deck)||buildMine('wald')}
+function myDeckCfg(){return buildMine(DECKS[NET.deck]?NET.deck:'wald')}
 async function netHost(){netClose();NET.role='host';const code=String(1000+Math.floor(Math.random()*9000));NET.code=code;
  netStatus(`<div class="netcode">${code}</div><p>Gib diesen Code auf dem anderen Handy unter „Beitreten“ ein.</p><p class="hintsm">Warte auf Mitspieler …</p>`);
  if(MPTEST){const c=bcConn(code,'host');netWire(c);return}
@@ -1245,7 +1245,7 @@ async function netHost(){netClose();NET.role='host';const code=String(1000+Math.
  peer.on('error',e=>{if(e.type==='unavailable-id')return netHost();if(!NET.started)netStatus('Fehler bei der Verbindung ('+esc(e.type||'?')+'). Versuch es nochmal.')})}
 async function netJoin(){const code=($('#netCode').value||'').replace(/\D/g,'');if(code.length!==4)return toast('Bitte den 4-stelligen Code eingeben');
  netClose();NET.role='guest';NET.code=code;netStatus('<p>Verbinde …</p>');
- const hello=()=>{netSend({t:'hello',v:1,deck:myDeckCfg()});netStatus('<p>Verbunden! Das Spiel startet gleich …</p>')};
+ const hello=()=>{netSend({t:'hello',v:2,deckId:DECKS[NET.deck]?NET.deck:'wald'});netStatus('<p>Verbunden! Das Spiel startet gleich …</p>')};
  if(MPTEST){const c=bcConn(code,'guest');netWire(c);c.on('open',hello);return}
  try{await loadPeer()}catch(e){netStatus('Keine Internetverbindung – der 2-Spieler-Modus braucht Internet.');NET.role=null;return}
  const peer=new Peer(undefined,{debug:0});NET.peer=peer;
@@ -1253,8 +1253,8 @@ async function netJoin(){const code=($('#netCode').value||'').replace(/\D/g,'');
  peer.on('error',e=>{netStatus(e.type==='peer-unavailable'?'Kein Spiel mit diesem Code gefunden. Stimmt der Code?':'Fehler bei der Verbindung ('+esc(e.type||'?')+'). Versuch es nochmal.')})}
 function netRecv(m){
  if(NET.role==='host'){
-  if(m.t==='hello'&&!NET.started){NET.started=true;const o=m.deck||{};const ids=(o.deck||[]).filter(id=>C[id]).slice(0,20);const bio=BURSTC[o.bio]?o.bio:'wald';
-   startBattle({mode:'net',net:true,auto:true,me:myDeckCfg(),op:{name:String(o.name||'Mitspieler').slice(0,24),emo:String(o.emo||'🐾').slice(0,4),img:o.img&&ART.has(o.img)?o.img:null,bio,pow:POW[o.pow]?o.pow:null,hp:30,deck:ids.length===20?ids:expand(DECKS.wald.c)}})}
+  if(m.t==='hello'&&!NET.started){NET.started=true;const o=m.deck||{};const id=DECKS[m.deckId]?m.deckId:(DECKS[o.bio]?o.bio:'wald');
+   startBattle({mode:'net',net:true,auto:true,me:myDeckCfg(),op:Object.assign(buildMine(id),{hp:30})})}
   else if(m.t==='act')remoteAct(m.a);
   else if(m.t==='resign'&&G&&!G.over){G.over=true;endGame(true)}
   return}
@@ -1293,8 +1293,8 @@ async function doAct(a){
   if(a.type==='play'){const c=G.p[0].hand.find(x=>x.uid===a.uid);const r=handRect(a.uid);clearSel();if(c&&C[c.id].type!=='ereignis'){G.p[0].hand=G.p[0].hand.filter(x=>x!==c);render();await flyCard(C[c.id],r,$('#pBoard'))}}
   clearSel();render();netSend({t:'act',a});return}
  return act(()=>execLocal(a))}
-function openNet(){netClose();NET.deck=deckList().some(d=>d.id===NET.deck&&d.ok)?NET.deck:'wald';renderNet();netStatus('');show('s-net')}
-function renderNet(){$('#netDecks').innerHTML=deckList().map(d=>tileHTML(d,NET.deck===d.id,'nd')).join('')}
+function openNet(){netClose();NET.deck=DECKS[NET.deck]?NET.deck:'wald';renderNet();netStatus('');show('s-net')}
+function renderNet(){$('#netDecks').innerHTML=Object.keys(DECKS).map(b=>tileHTML({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b,ok:true},NET.deck===b,'nd')).join('')}
 function netPush(){if(NET.role!=='host'||!G||!G.cfg||G.cfg.mode!=='net'||!NET.conn)return;const j=JSON.stringify({t:'state',s:netSnap()},(k,v)=>v instanceof Set?{__set:[...v]}:v);if(j===NET.last)return;NET.last=j;try{NET.conn.send(j)}catch(e){}}
 
 function confetti(){const el=$('#field');for(let i=0;i<4;i++)setTimeout(()=>burst({getBoundingClientRect:()=>({left:innerWidth*(.2+.2*i),top:innerHeight*.35,width:0,height:0})},rnd(['wald','savanne','ozean','arktis']),30),i*180)}
