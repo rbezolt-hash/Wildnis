@@ -35,6 +35,7 @@ svg.bgs{position:absolute;inset:0;width:100%;height:100%;display:block}
 #titleScene{position:absolute;inset:0;width:100%;height:100%}
 #seasonBg{position:absolute;inset:0;opacity:0;transition:opacity .8s}
 body.ingame #seasonBg{opacity:1}
+html:has(body.ingame){background:#1f3d27}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s}
 .sl.on{opacity:1}
 .s0{background:radial-gradient(ellipse 85% 60% at 50% 50%,#3f7647 0%,#1b3a23 55%,#0a160d 100%)}
@@ -1559,8 +1560,8 @@ function fxLoop(){requestAnimationFrame(fxLoop);const c=FX.ctx;if(!c||document.h
 /* ---------- Layout ---------- */
 function layout(){const W=innerWidth,H=innerHeight;const side=W>H*1.12;document.body.classList.toggle('side',side);
  const r=document.documentElement.style;let hs,mw,cw,handH,sideW=0,S;
- if(side){hs=clamp(H*.16,50,110);sideW=clamp(hs*2.2,140,260);const mainW=W-sideW-60;mw=Math.min(mainW/6.8,H*(H>600?.16:.15),124);cw=Math.min(mainW/7,H*.21,132);handH=cw*1.4*(H>600?.8:.6);S=clamp(Math.min(W*.4,H*.62/1.4)/cw,1.3,2.6)}
- else{hs=clamp(Math.min(W*.21,H*.1),52,104);mw=Math.min((W-20)/6.5,H*.115,118);cw=Math.min((W-12)/4.4,H*.16,140);handH=cw*1.4*.74;S=clamp(Math.min(W*.5,H*.42/1.4)/cw,1.25,2.6)}
+ if(side){hs=clamp(H*.16,50,110);sideW=clamp(hs*2.2,140,260);const mainW=W-sideW-60;mw=Math.min(mainW/6.8,H*(H>600?.16:.15),124);cw=Math.min(mainW/7,H*.21,132);handH=H>600?cw*1.4+24:cw*1.4*.6;S=clamp(Math.min(W*.4,H*.62/1.4)/cw,1.3,2.6)}
+ else{hs=clamp(Math.min(W*.21,H*.1),52,104);mw=Math.min((W-20)/6.5,H*.115,118);cw=Math.min((W-12)/4.4,H*.16,140);handH=cw*1.4+24;S=clamp(Math.min(W*.5,H*.42/1.4)/cw,1.25,2.6)}
  Object.assign(LAY,{side,hs,mw,cw,handH,S});
  r.setProperty('--hs',hs+'px');r.setProperty('--mw',mw+'px');r.setProperty('--cw',cw+'px');r.setProperty('--handH',handH+'px');r.setProperty('--sideW',sideW+'px');r.setProperty('--selS',S);r.setProperty('--lift',(cw*1.4-handH+10)+'px');
  $('#tut').classList.toggle('sidepos',side);
@@ -1642,6 +1643,7 @@ $('#netBack').onclick=()=>{sfx('click');netClose();goTitle()};
 $('#netHost').onclick=()=>{sfx('click');if(!myDeckCfg())return toast('Wähle ein spielbares Deck');netHost()};
 $('#netJoin').onclick=()=>{sfx('click');netJoin()};
 $('#netCode').addEventListener('keydown',e=>{if(e.key==='Enter')netJoin()});
+$('#netCode').addEventListener('blur',()=>setTimeout(()=>{window.scrollTo(0,0);layout()},120));
 $('#netDecks').addEventListener('click',e=>{const b=e.target.closest('[data-nd]');if(!b||b.classList.contains('off'))return;if(NET.role){return toast('Erst zurück, um das Deck zu wechseln')}sfx('click');NET.deck=b.dataset.nd;renderNet()});
 const game=$('#s-game');
 game.addEventListener('click',onTap);game.addEventListener('pointerdown',onDown);game.addEventListener('pointermove',onMove);
