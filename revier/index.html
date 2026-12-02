@@ -610,7 +610,8 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
  <div class="wrap" style="max-width:640px;display:flex;flex-direction:column;flex:1;min-height:0">
  <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Optionen</h2></header>
  <div class="scroll-y">
-  <div class="opt"><span>Ton</span><button class="tog" id="optSound" aria-label="Ton"></button></div>
+  <div class="opt"><span>Musik</span><button class="tog" id="optMusic" aria-label="Musik"></button></div>
+  <div class="opt"><span>Geräusche</span><button class="tog" id="optSound" aria-label="Geräusche"></button></div>
   <div class="opt"><span>Schnelle Animationen</span><button class="tog" id="optFast" aria-label="Schnelle Animationen"></button></div>
   <h3 class="sec" style="margin-top:22px">Spielstand übertragen</h3>
   <p class="lead" style="margin:8px 0 0">Kopiere den Code auf dem einen Gerät und füge ihn auf dem anderen ein.</p>
@@ -672,7 +673,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- Spielstand ---------- */
 const KEY='revier_save_v1';
-const DEF={v:1,story:0,unl:{wald:1},custom:{lead:'wald',cards:{}},sound:true,fast:false,tutDone:false,wins:0,amber:0,owDeck:'wald',ow:{started:false,map:'wald',x:4,y:11,dir:'down',beaten:{}}};
+const DEF={v:1,story:0,unl:{wald:1},custom:{lead:'wald',cards:{}},sound:true,music:true,fast:false,tutDone:false,wins:0,amber:0,owDeck:'wald',ow:{started:false,map:'wald',x:4,y:11,dir:'down',beaten:{}}};
 const freshSave=()=>JSON.parse(JSON.stringify(DEF));
 function normSave(S){if(!Array.isArray(S.decks)||S.decks.length!==3){const old=S.custom&&S.custom.cards?S.custom:{lead:'wald',cards:{}};const had=Object.keys(old.cards||{}).length>0;
   S.decks=[{name:'Deck 1',lead:'wald',cards:{},auto:true},{name:'Deck 2',lead:old.lead||'wald',cards:had?old.cards:{},auto:false},{name:'Deck 3',lead:'wald',cards:{},auto:false}];S.dk=had?1:0}
@@ -933,6 +934,22 @@ function tone(f,d,type='sine',v=.12,slide=1,delay=0){const a=ac();if(!a)return;c
 function noise(d,v=.1,fc=1200){const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*d);const b=a.createBuffer(1,n,a.sampleRate);const ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=fc;const g=a.createGain();g.gain.value=v;s.connect(f).connect(g).connect(a.destination);s.start()}
 const SFX={card:()=>{noise(.16,.12,1800);tone(520,.12,'triangle',.04,1.4)},hit:()=>{tone(150,.2,'sine',.25,.5);noise(.1,.12,500)},die:()=>tone(320,.38,'triangle',.1,.4),buff:()=>tone(660,.16,'sine',.07,1.5),season:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.55,'sine',.06,1,i*.09)),win:()=>[523,659,784,1046,1318].forEach((f,i)=>tone(f,.6,'triangle',.08,1,i*.12)),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.6,'sine',.08,1,i*.16)),click:()=>tone(880,.05,'sine',.035),shield:()=>tone(1200,.22,'sine',.07,.7),turn:()=>{tone(392,.25,'triangle',.07);tone(587,.35,'triangle',.06,1,.12)},power:()=>tone(300,.3,'sawtooth',.04,2)};
 function sfx(n){try{SFX[n]&&SFX[n]()}catch(e){}}
+/* ---------- Musik ---------- */
+const MTR={menu:'music/menu.mp3',kampf:'music/kampf.mp3',boss:'music/boss.mp3',story:'music/story.mp3'};const MVOL=.6;
+const MUS={want:'menu',unlocked:false,ctx:null,ch:[],fail:false};
+function mInit(){if(MUS.ctx||MUS.fail)return!!MUS.ctx;try{const C2=new(window.AudioContext||window.webkitAudioContext)();for(let i=0;i<2;i++){const el=new Audio();el.loop=true;el.preload='auto';el.setAttribute('playsinline','');const src=C2.createMediaElementSource(el);const g=C2.createGain();g.gain.value=0;src.connect(g);g.connect(C2.destination);MUS.ch.push({el,g,track:null,t:0})}MUS.ctx=C2;return true}catch(e){MUS.fail=true;return false}}
+function mFade(c,to,dur){const t=MUS.ctx.currentTime;try{c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(to,t+dur)}catch(e){c.g.gain.value=to}}
+function music(track){if(track!==undefined)MUS.want=track;mApply()}
+function mApply(){if(!MUS.unlocked)return;const want=SAVE.music&&!document.hidden?MUS.want:null;
+ if(!want){MUS.ch.forEach(c=>{if(MUS.ctx&&!c.el.paused){mFade(c,0,document.hidden?.05:.8);clearTimeout(c.t);c.t=setTimeout(()=>{if(!(SAVE.music&&!document.hidden&&MUS.want===c.track))c.el.pause()},document.hidden?60:850)}});return}
+ if(!mInit())return;if(MUS.ctx.state!=='running')MUS.ctx.resume().catch(()=>{});
+ let cur=MUS.ch.find(c=>c.track===want);
+ if(!cur){cur=MUS.ch.find(c=>c.el.paused)||MUS.ch.reduce((a,b)=>a.g.gain.value<b.g.gain.value?a:b);clearTimeout(cur.t);cur.track=want;cur.el.src=MTR[want];cur.g.gain.value=0;try{cur.el.currentTime=0}catch(e){}}
+ clearTimeout(cur.t);if(cur.el.paused){const pr=cur.el.play();if(pr&&pr.catch)pr.catch(()=>{})}mFade(cur,MVOL,1.4);
+ MUS.ch.forEach(c=>{if(c!==cur&&!c.el.paused){mFade(c,0,1.2);clearTimeout(c.t);c.t=setTimeout(()=>{if(c.track!==MUS.want||!SAVE.music)c.el.pause()},1300)}})}
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!MUS.unlocked){MUS.unlocked=true;mApply()}else if(SAVE.music&&MUS.want&&MUS.ch.some(c=>c.track===MUS.want&&c.el.paused))mApply()},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)MUS.ch.forEach(c=>{try{c.el.pause()}catch(e){}});else mApply()});
+function screenTrack(id){if(id==='s-game')return G&&G.cfg&&G.cfg.mode==='story'&&G.rule?'boss':'kampf';if(id==='s-dlg'||id==='s-story'||(id==='s-setup'&&SETUP.mode==='story'))return'story';return'menu'}
 
 /* ---------- Spiel-Engine ---------- */
 let G=null,UID=0;
@@ -1458,7 +1475,7 @@ $('#s-dlg').addEventListener('click',e=>{if(!DLG)return;if(e.target.closest('#dS
  DLG.i++;sfx('click');if(DLG.i>=DLG.lines.length)return dlgFinish();dlgRender()});
 
 /* ---------- Bildschirme ---------- */
-function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='s-game'){document.body.classList.remove('ingame');FX.setMode('title')}}
+function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));music(screenTrack(id));if(id!=='s-game'){document.body.classList.remove('ingame');FX.setMode('title')}}
 function goTitle(){renderTitle();show('s-title')}
 function renderTitle(){$('#resumeBtn').style.display=matchHas()?'':'none';$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,7)} von 7${SAVE.story>=7?' – abgeschlossen':''}`:''}
 function openStory(){renderStory();show('s-story')}
@@ -1557,8 +1574,9 @@ $('#dkAuto').onclick=()=>{const lead=LEAD[SAVE.custom.lead].bio;const pool=Objec
 
 /* ---------- Optionen ---------- */
 function encode(){return'REVIER1-'+btoa(unescape(encodeURIComponent(JSON.stringify(SAVE))))}
-function renderOpts(){$('#optSound').classList.toggle('on',SAVE.sound);$('#optFast').classList.toggle('on',SAVE.fast);$('#codeOut').value=encode();$('#resetBtn').textContent='Fortschritt löschen';delete $('#resetBtn').dataset.c}
+function renderOpts(){$('#optMusic').classList.toggle('on',SAVE.music);$('#optSound').classList.toggle('on',SAVE.sound);$('#optFast').classList.toggle('on',SAVE.fast);$('#codeOut').value=encode();$('#resetBtn').textContent='Fortschritt löschen';delete $('#resetBtn').dataset.c}
 $('#optSound').onclick=()=>{SAVE.sound=!SAVE.sound;save();renderOpts();sfx('click')};
+$('#optMusic').onclick=()=>{SAVE.music=!SAVE.music;save();renderOpts();sfx('click');mApply()};
 $('#optFast').onclick=()=>{SAVE.fast=!SAVE.fast;save();renderOpts()};
 $('#codeCopy').onclick=async()=>{const t=$('#codeOut');try{await navigator.clipboard.writeText(t.value);toast('Code kopiert')}catch(e){t.focus();t.select();try{document.execCommand('copy');toast('Code kopiert')}catch(x){toast('Bitte den Code markieren und kopieren')}}};
 $('#codeLoad').onclick=()=>{const v=$('#codeIn').value.trim();try{const raw=v.replace(/^REVIER1-/,'');const s=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s||s.v!==1)throw 0;SAVE=normSave(Object.assign(freshSave(),s));save();$('#codeIn').value='';renderOpts();toast('Spielstand geladen')}catch(e){toast('Dieser Code ist ungültig')}};
@@ -1690,7 +1708,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov.on').forEach(o=>{if(
 ART.forEach(a=>{const i=new Image();i.src=`img/${a}.webp`});
 buildTitle();buildRules();renderTitle();layout();fxResize();
 if(window.requestAnimationFrame)requestAnimationFrame(fxLoop);
-window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
+window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},MUS,doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
 }
 </script>
 <script>
