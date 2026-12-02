@@ -343,6 +343,8 @@ body:not(.side) .z-ehero .hinfo{padding-left:46px}
 .dk-cell .cft.t2{background:#1f6fae;color:#fff}.dk-cell .cft.t3{background:#7a3fc4;color:#fff}.dk-cell .cft.t4{background:linear-gradient(#ffe57a,#d9a12a);color:#3a2508}
 .dk-cell .cft.t2 svg,.dk-cell .cft.t3 svg{fill:#ffd27a}.dk-cell .cft.t4 svg{fill:#3a2508}
 .dk-row.t2{box-shadow:inset 4px 0 0 #4fb4ff}.dk-row.t3{box-shadow:inset 4px 0 0 #b874ff}.dk-row.t4{box-shadow:inset 4px 0 0 #ffd23a}
+.dksum{margin:6px 0 8px;padding:8px 12px;border-radius:12px;background:#0003;font-size:14px;line-height:1.4}
+.dksum small{opacity:.8;font-size:12.5px}.dksum .t2{color:#9fd6ff}.dksum .t3{color:#dcb6ff}.dksum .t4{color:#ffe57a}
 .dk-row small{opacity:.75;font-weight:700}
 .craft .ct{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.craft .tg{font-weight:900}.craft .tg.t1{color:#ece7d8}.craft .tg.t2{color:#7cc6ff}.craft .tg.t3{color:#cfa1ff}.craft .tg.t4{color:#ffe57a}
 .dk-cell .cnt.on{background:var(--gold);color:#2a1b04}
@@ -553,6 +555,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 
 <section id="s-deck" class="scr panel">
  <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Mein Deck</h2><span class="amber" id="dkAmber"></span><span class="pill" id="dkCount">0/20</span></header>
+ <div class="dksum" id="dkSum"></div>
  <div class="leadsel" id="dkLead"></div>
  <div class="tabs" id="dkTabs"></div>
  <div class="dk-body">
@@ -1458,9 +1461,9 @@ $('#chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');
 
 const SETUP={mode:'free',deck:'wald',foe:'savanne',diff:'normal',ch:null};
 function customCount(){return Object.values(SAVE.custom.cards).reduce((a,b)=>a+b,0)}
-function deckList(){const a=Object.keys(DECKS).filter(unl).map(b=>({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b,ok:true}));const cc=customCount();const L=LEAD[SAVE.custom.lead]||LEAD.wald;const ok=customOk();a.push({id:'custom',name:'Mein Deck',lead:L,bio:L.bio,ok,note:ok?'':cc!==20?`${cc}/20 Karten – im Deckbau ergänzen`:'Enthält Karten, die du nicht besitzt'});return a}
+function deckList(){const a=Object.keys(DECKS).filter(unl).map(b=>({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b,ok:true,note:'Feste 20 Grundkarten'}));const cc=customCount();const L=LEAD[SAVE.custom.lead]||LEAD.wald;const ok=customOk();a.push({id:'custom',name:'Mein Deck',lead:L,bio:L.bio,ok,note:ok?'Deine Sammlung · beste Stufen':cc!==20?`${cc}/20 Karten – im Deckbau ergänzen`:'Enthält Karten, die du nicht besitzt'});return a}
 function tileHTML(d,sel,kind){return `<button class="tile b-${d.bio} ${sel?'sel':''} ${d.ok===false?'off':''}" data-${kind}="${d.id}"><svg class="bgs"><use href="#bg-${d.bio}"/></svg><div class="shade"></div>${pic(d.lead.img,d.lead.emo,"fe")}<div class="tt"><b>${d.name}</b><small>${esc(d.lead.name)} · ${POW[d.lead.pow].n}</small>${d.note?`<small>${d.note}</small>`:''}</div></button>`}
-function openSetup(mode,ch){SETUP.mode=mode;SETUP.ch=ch||null;if(!deckList().some(d=>d.id===SETUP.deck&&d.ok))SETUP.deck='wald';renderSetup();show('s-setup')}
+function openSetup(mode,ch){SETUP.mode=mode;SETUP.ch=ch||null;if(!SETUP.picked&&customOk())SETUP.deck='custom';if(!deckList().some(d=>d.id===SETUP.deck&&d.ok))SETUP.deck='wald';renderSetup();show('s-setup')}
 function renderSetup(){
  $('#setupTitle').textContent=SETUP.mode==='story'?`Kapitel ${SETUP.ch.n}: ${SETUP.ch.title}`:'Freies Spiel';
  $('#myDecks').innerHTML=deckList().map(d=>tileHTML(d,SETUP.deck===d.id,'deck')).join('');
@@ -1469,7 +1472,7 @@ function renderSetup(){
  $('#foeDecks').innerHTML=foes.map(b=>tileHTML({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b},SETUP.foe===b,'foe')).join('');
  $$('#diffSeg button').forEach(b=>b.classList.toggle('on',b.dataset.d===SETUP.diff))}
 $('#s-setup').addEventListener('click',e=>{const d=e.target.closest('[data-deck]'),f=e.target.closest('[data-foe]'),df=e.target.closest('[data-d]');
- if(d){const x=deckList().find(q=>q.id===d.dataset.deck);if(x&&!x.ok){toast('Dein Deck braucht genau 20 Karten');return}SETUP.deck=d.dataset.deck;sfx('click');renderSetup()}
+ if(d){const x=deckList().find(q=>q.id===d.dataset.deck);if(x&&!x.ok){toast('Dein Deck braucht genau 20 Karten');return}SETUP.deck=d.dataset.deck;SETUP.picked=true;sfx('click');renderSetup()}
  if(f){SETUP.foe=f.dataset.foe;sfx('click');renderSetup()}
  if(df){SETUP.diff=df.dataset.d;sfx('click');renderSetup()}});
 $('#setupBack').onclick=()=>{SETUP.mode==='story'?openStory():goTitle()};
@@ -1507,7 +1510,9 @@ function renderDeck(){upgradeDeck();
  $('#dkAmber').innerHTML=`${ico('amber')}${SAVE.amber}`;
  const ent=Object.entries(SAVE.custom.cards).filter(([,n])=>n>0).map(([id,n])=>[C[id],n]).filter(x=>x[0]).sort((a,b)=>a[0].cost-b[0].cost||a[0].name.localeCompare(b[0].name));
  $('#dkList').innerHTML=ent.length?ent.map(([d,n])=>`<button class="dk-row b-${d.bio} t${d.rar}" data-rem="${d.id}"><span class="c">${d.cost}</span>${pic(d.img,d.emo)}<span class="n">${d.name}${d.rar>1?`<small> · ${TIERN[d.rar]}</small>`:''}</span><span class="x">×${n}</span></button>`).join(''):`<div class="empty">Tippe Karten an, um sie hinzuzufügen. Ein Deck hat genau 20 Karten, höchstens 2 gleiche (legendäre nur 1). Es wird immer deine stärkste Stufe genommen.</div>`;
- const cc=customCount();$('#dkCount').textContent=`${cc}/20`;$('#dkCount').style.background=customOk()?'#2f6338':''}
+ const cc=customCount();$('#dkCount').textContent=`${cc}/20`;
+ {const tc={1:0,2:0,3:0,4:0};let tot=0,kinds=new Set();for(const[id,n]of Object.entries(SAVE.coll)){const d=C[id];if(!d||d.tok||!n)continue;tot+=n;tc[d.rar]+=n;kinds.add(baseOf(id))}
+  $('#dkSum').innerHTML=`<b>Deine Sammlung: ${tot} Karten</b> (${kinds.size} verschiedene) · <span class="t1">${tc[1]} Gewöhnlich</span> · <span class="t2">${tc[2]} Selten</span> · <span class="t3">${tc[3]} Episch</span> · <span class="t4">${tc[4]} Legendär</span><br><small>Nur „Mein Deck“ spielt mit deiner Sammlung und deinen besten Stufen. Die fertigen Biom-Decks haben immer dieselben 20 Grundkarten.</small>`}$('#dkCount').style.background=customOk()?'#2f6338':''}
 $('#s-deck').addEventListener('click',e=>{if(suppress){suppress=false;return}
  const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rem]'),t=e.target.closest('[data-tab]'),l=e.target.closest('[data-lead]');
  if(a){const bid=a.dataset.add,b=C[bid];if(!unl(b.bio))return toast(`Wird in Kapitel ${LOCKCH[b.bio]} freigeschaltet`);const best=bestOwned(bid);if(!best){sfx('click');return inspectCard(b,craftHTML(b))}if(baseInDeck(bid)>=maxBase(bid))return toast(`Höchstens ${maxBase(bid)}× pro Deck`);const v=nextAdd(bid);if(!v){sfx('click');return inspectCard(C[best],craftHTML(C[best]))}if(customCount()>=20)return toast('Dein Deck ist voll (20 Karten)');SAVE.custom.cards[v]=inDeck(v)+1;sfx('click');save();renderDeck()}
