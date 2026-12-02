@@ -343,6 +343,12 @@ body:not(.side) .z-ehero .hinfo{padding-left:46px}
 .dk-cell .cft.t2{background:#1f6fae;color:#fff}.dk-cell .cft.t3{background:#7a3fc4;color:#fff}.dk-cell .cft.t4{background:linear-gradient(#ffe57a,#d9a12a);color:#3a2508}
 .dk-cell .cft.t2 svg,.dk-cell .cft.t3 svg{fill:#ffd27a}.dk-cell .cft.t4 svg{fill:#3a2508}
 .dk-row.t2{box-shadow:inset 4px 0 0 #4fb4ff}.dk-row.t3{box-shadow:inset 4px 0 0 #b874ff}.dk-row.t4{box-shadow:inset 4px 0 0 #ffd23a}
+.dkslots{display:flex;gap:8px;margin:6px 0 4px;align-items:stretch}
+.dslot{flex:1;border-radius:12px;padding:6px 8px;background:#0003;border:2px solid transparent;color:inherit;text-align:center;line-height:1.15}
+.dslot b{display:block;font-size:14px}.dslot small{opacity:.8;font-size:12px}.dslot.on{border-color:#e9c46a;background:#e9c46a26}
+.dauto{display:flex;align-items:center;gap:8px;background:#0003;border-radius:12px;padding:6px 10px;color:inherit;text-align:left;font-size:13px;line-height:1.15;font-weight:700}
+.dauto small{font-weight:400;opacity:.8}.dauto .tog{width:44px;height:26px}.dauto .tog::after{width:18px;height:18px}.dauto .tog.on::after{transform:translateX(18px)}
+#s-deck.autodk #dkAuto,#s-deck.autodk #dkClear{display:none}#s-deck.autodk .dk-row{opacity:.85}
 .dksum{margin:6px 0 8px;padding:8px 12px;border-radius:12px;background:#0003;font-size:14px;line-height:1.4}
 .dksum small{opacity:.8;font-size:12.5px}.dksum .t2{color:#9fd6ff}.dksum .t3{color:#dcb6ff}.dksum .t4{color:#ffe57a}
 .dk-row small{opacity:.75;font-weight:700}
@@ -554,7 +560,8 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 </section>
 
 <section id="s-deck" class="scr panel">
- <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Mein Deck</h2><span class="amber" id="dkAmber"></span><span class="pill" id="dkCount">0/20</span></header>
+ <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Meine Decks</h2><span class="amber" id="dkAmber"></span><span class="pill" id="dkCount">0/20</span></header>
+ <div class="dkslots" id="dkSlots"></div>
  <div class="dksum" id="dkSum"></div>
  <div class="leadsel" id="dkLead"></div>
  <div class="tabs" id="dkTabs"></div>
@@ -577,7 +584,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
   <h3>Bedienung</h3><ul><li><b>Karte ausspielen:</b> Karte antippen (sie wird groß), dann nochmal tippen. Braucht sie ein Ziel, leuchten die Ziele rot – Ziel antippen.</li><li><b>Angreifen:</b> Grün leuchtendes Tier antippen, dann ein rot leuchtendes Ziel. Die <b>Kampfvorschau</b> zeigt einen Totenkopf bei jedem Tier, das sterben würde, sonst das restliche Leben. Nochmal tippen greift an.</li><li><b>Handkarten lesen:</b> Karte antippen, sie wird groß und du kannst den Effekt lesen. Nach links oder rechts wischen blättert durch die Hand. Nochmal tippen spielt sie aus; braucht sie ein Ziel, wird sie kleiner und die Ziele leuchten rot.</li><li><b>Details:</b> Karte oder Tier gedrückt halten. Gegnerische Tiere einfach antippen.</li></ul>
   <h3>Story</h3><p>Sieben Kapitel führen dich durch Wald, Savanne, Küste, Eis und Wüste. Jeder Sieg über einen Anführer bringt 40 Bernstein und 2 Kartenpakete, manche schalten zusätzlich ein neues Deck frei.</p>
   <h3>Sammlung, Pakete und Bernstein</h3><p>Jeder Sieg bringt <b>Kartenpakete</b> mit 3 Karten (die dritte ist mindestens selten). Neue Karten landen in deiner Sammlung, und nur gesammelte Karten kannst du in „Mein Deck“ einbauen. Doppelte Karten über dem Maximum werden zu <b>Bernstein</b>. Damit stellst du gezielt Karten her: Der Preis steht im Deckbau oben rechts an jeder Karte, die dir noch fehlt (orange = genug Bernstein). Fehlende Karte antippen oder Karte gedrückt halten → „Herstellen“ (gewöhnlich 30, selten 80, episch 200, legendär 500).</p>
-  <h3>Stufen</h3><p>Jede Karte gibt es in mehreren <b>Stufen</b>: Gewöhnlich (weiß), <b style="color:#7cc6ff">Selten</b> (blau), <b style="color:#cfa1ff">Episch</b> (lila) und <b style="color:#ffe57a">Legendär</b> (gold). Eine Karte startet in ihrer Grundstufe und kann nur höher vorkommen. Jede Stufe darüber macht sie stärker:</p><ul><li><b>Tiere:</b> +0/+1, dann +1/+1, dann +2/+2</li><li><b>Pflanzen:</b> +1, +2 oder +3 Leben</li><li><b>Ereignisse:</b> zusätzlich 2 Leben für dein Revier, dann 1 Nahrung billiger, dann 1 billiger und du ziehst eine Karte</li></ul><p>Pro Deck höchstens 2 gleiche Karten, egal welche Stufe – legendäre nur 1. Im Deckbau wird automatisch deine stärkste Stufe genommen – bekommst du eine bessere Stufe aus einem Paket oder durch Herstellen, wird sie sofort in dein Deck getauscht.</p><p><b>Aufwerten:</b> Karte im Deckbau gedrückt halten (oder eine fehlende antippen). Dort kannst du jede Stufe herstellen oder eine vorhandene Karte gegen Bernstein eine Stufe höher bringen (Gewöhnlich→Selten 50, Selten→Episch 120, Episch→Legendär 300).</p>
+  <h3>Stufen</h3><p>Jede Karte gibt es in mehreren <b>Stufen</b>: Gewöhnlich (weiß), <b style="color:#7cc6ff">Selten</b> (blau), <b style="color:#cfa1ff">Episch</b> (lila) und <b style="color:#ffe57a">Legendär</b> (gold). Eine Karte startet in ihrer Grundstufe und kann nur höher vorkommen. Jede Stufe darüber macht sie stärker:</p><ul><li><b>Tiere:</b> +0/+1, dann +1/+1, dann +2/+2</li><li><b>Pflanzen:</b> +1, +2 oder +3 Leben</li><li><b>Ereignisse:</b> zusätzlich 2 Leben für dein Revier, dann 1 Nahrung billiger, dann 1 billiger und du ziehst eine Karte</li></ul><p>Du hast <b>drei eigene Decks</b>. Schaltest du bei einem <b>Automatisch</b> ein, stellt es sich selbst aus deinen besten Karten zusammen und aktualisiert sich bei jeder neuen Karte – Deck 1 ist anfangs automatisch. Vor jedem Kampf wählst du, welches Deck mitspielt. Pro Deck höchstens 2 gleiche Karten, egal welche Stufe – legendäre nur 1. Im Deckbau wird automatisch deine stärkste Stufe genommen – bekommst du eine bessere Stufe aus einem Paket oder durch Herstellen, wird sie sofort in dein Deck getauscht.</p><p><b>Aufwerten:</b> Karte im Deckbau gedrückt halten (oder eine fehlende antippen). Dort kannst du jede Stufe herstellen oder eine vorhandene Karte gegen Bernstein eine Stufe höher bringen (Gewöhnlich→Selten 50, Selten→Episch 120, Episch→Legendär 300).</p>
   <h3>Sonderregeln der Anführer</h3><p>Jeder Story-Anführer hat eine eigene Regel, zum Beispiel startet Graumähne mit einem Welpen auf dem Feld. Tippe im Kampf auf das rote Schild unter seinem Namen, um sie nachzulesen.</p>
   <h3>2 Spieler über zwei Handys</h3><p>Im Hauptmenü auf <b>2 Spieler</b> tippen und eines der fünf Biom-Decks wählen. Beide Spieler haben immer dieselben Decks zur Auswahl, alle mit Grundkarten ohne höhere Stufen – auch Biome, die du in der Story noch nicht freigeschaltet hast. Ein Gerät tippt <b>Spiel erstellen</b> und zeigt einen 4-stelligen Code, das andere gibt den Code ein und tippt <b>Beitreten</b>. Beide Geräte brauchen Internet; am zuverlässigsten klappt es im selben WLAN. Eine 2-Spieler-Partie wird nicht zwischengespeichert. Der Gewinner bekommt 10 Bernstein und ein Kartenpaket.</p>
   <h3>Sonstiges</h3><ul><li>Maximal 10 Handkarten – weitere verfallen.</li><li>Ist dein Stapel leer, leidest du <b>Hunger</b>: 1, dann 2, dann 3 … Schaden pro Zug.</li><li>Verlässt du eine Partie, wird sie gespeichert. Im Hauptmenü erscheint dann „Partie fortsetzen“.</li><li>Tipp fürs iPhone/iPad: In Safari über Teilen → „Zum Home-Bildschirm“ hinzufügen – dann läuft das Spiel im Vollbild.</li></ul>
@@ -667,7 +674,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const KEY='revier_save_v1';
 const DEF={v:1,story:0,unl:{wald:1},custom:{lead:'wald',cards:{}},sound:true,fast:false,tutDone:false,wins:0,amber:0,owDeck:'wald',ow:{started:false,map:'wald',x:4,y:11,dir:'down',beaten:{}}};
 const freshSave=()=>JSON.parse(JSON.stringify(DEF));
-let SAVE=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)return Object.assign(freshSave(),s)}catch(e){}return freshSave()})();
+function normSave(S){if(!Array.isArray(S.decks)||S.decks.length!==3){const old=S.custom&&S.custom.cards?S.custom:{lead:'wald',cards:{}};const had=Object.keys(old.cards||{}).length>0;
+  S.decks=[{name:'Deck 1',lead:'wald',cards:{},auto:true},{name:'Deck 2',lead:old.lead||'wald',cards:had?old.cards:{},auto:false},{name:'Deck 3',lead:'wald',cards:{},auto:false}];S.dk=had?1:0}
+ if(!(S.dk>=0&&S.dk<3))S.dk=0;delete S.custom;Object.defineProperty(S,'custom',{get(){return S.decks[S.dk]},configurable:true,enumerable:false});return S}
+let SAVE=normSave((()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)return Object.assign(freshSave(),s)}catch(e){}return freshSave()})());
 function save(){try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}}
 let SPEED=1;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPEED*(SAVE.fast?.55:1)));
@@ -1460,10 +1470,10 @@ $('#chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');
  else playDialog(ch.intro,ch.bio,()=>openSetup('story',ch),ch)});
 
 const SETUP={mode:'free',deck:'wald',foe:'savanne',diff:'normal',ch:null};
-function customCount(){return Object.values(SAVE.custom.cards).reduce((a,b)=>a+b,0)}
-function deckList(){const a=Object.keys(DECKS).filter(unl).map(b=>({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b,ok:true,note:'Feste 20 Grundkarten'}));const cc=customCount();const L=LEAD[SAVE.custom.lead]||LEAD.wald;const ok=customOk();a.push({id:'custom',name:'Mein Deck',lead:L,bio:L.bio,ok,note:ok?'Deine Sammlung · beste Stufen':cc!==20?`${cc}/20 Karten – im Deckbau ergänzen`:'Enthält Karten, die du nicht besitzt'});return a}
+function customCount(dk=SAVE.custom){return Object.values(dk.cards).reduce((a,b)=>a+b,0)}
+function deckList(){const a=Object.keys(DECKS).filter(unl).map(b=>({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b,ok:true,note:'Feste 20 Grundkarten'}));const my=SAVE.decks.map((dk,i)=>{const cc=customCount(dk);const L=LEAD[dk.lead]||LEAD.wald;const ok=customOk(dk);return{id:'custom'+i,name:dk.name+(dk.auto?' · Auto':''),lead:L,bio:L.bio,ok,note:ok?(dk.auto?'Automatisch: deine besten Karten':'Deine Sammlung · beste Stufen'):cc!==20?`${cc}/20 Karten – im Deckbau ergänzen`:'Enthält Karten, die du nicht besitzt'}});return[...my.filter(d=>d.ok),...a,...my.filter(d=>!d.ok)]}
 function tileHTML(d,sel,kind){return `<button class="tile b-${d.bio} ${sel?'sel':''} ${d.ok===false?'off':''}" data-${kind}="${d.id}"><svg class="bgs"><use href="#bg-${d.bio}"/></svg><div class="shade"></div>${pic(d.lead.img,d.lead.emo,"fe")}<div class="tt"><b>${d.name}</b><small>${esc(d.lead.name)} · ${POW[d.lead.pow].n}</small>${d.note?`<small>${d.note}</small>`:''}</div></button>`}
-function openSetup(mode,ch){SETUP.mode=mode;SETUP.ch=ch||null;if(!SETUP.picked&&customOk())SETUP.deck='custom';if(!deckList().some(d=>d.id===SETUP.deck&&d.ok))SETUP.deck='wald';renderSetup();show('s-setup')}
+function openSetup(mode,ch){SETUP.mode=mode;SETUP.ch=ch||null;upgradeAll();if(SETUP.deck==='custom')SETUP.deck='custom0';if(!SETUP.picked){const i=SAVE.decks.findIndex(d=>d.auto&&customOk(d));const j=SAVE.decks.findIndex(d=>customOk(d));if(i>=0)SETUP.deck='custom'+i;else if(j>=0)SETUP.deck='custom'+j}if(!deckList().some(d=>d.id===SETUP.deck&&d.ok))SETUP.deck='wald';renderSetup();show('s-setup')}
 function renderSetup(){
  $('#setupTitle').textContent=SETUP.mode==='story'?`Kapitel ${SETUP.ch.n}: ${SETUP.ch.title}`:'Freies Spiel';
  $('#myDecks').innerHTML=deckList().map(d=>tileHTML(d,SETUP.deck===d.id,'deck')).join('');
@@ -1476,7 +1486,7 @@ $('#s-setup').addEventListener('click',e=>{const d=e.target.closest('[data-deck]
  if(f){SETUP.foe=f.dataset.foe;sfx('click');renderSetup()}
  if(df){SETUP.diff=df.dataset.d;sfx('click');renderSetup()}});
 $('#setupBack').onclick=()=>{SETUP.mode==='story'?openStory():goTitle()};
-function buildMine(id){if(id==='custom'){if(!customOk())return null;const L=LEAD[SAVE.custom.lead]||LEAD.wald;return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(SAVE.custom.cards)}}const D=DECKS[id];const L=LEAD[D.lead];return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(D.c)}}
+function buildMine(id){if(String(id).startsWith('custom')){const dk=SAVE.decks[+id.slice(6)||0];if(!dk||!customOk(dk))return null;const L=LEAD[dk.lead]||LEAD.wald;return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(dk.cards)}}const D=DECKS[id];const L=LEAD[D.lead];return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(D.c)}}
 $('#setupGo').onclick=()=>{sfx('click');const mine=buildMine(SETUP.deck);if(!mine)return toast('Dein Deck braucht genau 20 gesammelte Karten');let op;
  if(SETUP.mode==='story'){const f=SETUP.ch.foe;op={name:f.name,emo:f.emo,img:f.img,bio:f.bio,pow:f.power,hp:f.hp,diff:f.diff,rule:f.rule,deck:expand(typeof f.deck==='string'?DECKS[f.deck].c:f.deck)}}
  else{const L=LEAD[DECKS[SETUP.foe].lead];op={name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,hp:30,diff:SETUP.diff,deck:expand(DECKS[SETUP.foe].c)}}
@@ -1490,16 +1500,29 @@ const inDeck=id=>SAVE.custom.cards[id]||0;
 const baseInDeck=bid=>tiersOf(bid).reduce((a,v)=>a+inDeck(v),0);
 const bestOwned=bid=>{const ts=tiersOf(bid);for(let i=ts.length-1;i>=0;i--)if(owned(ts[i]))return ts[i];return null};
 function nextAdd(bid){if(baseInDeck(bid)>=maxBase(bid))return null;const ts=tiersOf(bid);for(let i=ts.length-1;i>=0;i--){const v=ts[i];if(owned(v)>inDeck(v)&&inDeck(v)<maxCopies(C[v]))return v}return null}
-function upgradeDeck(){const per={};for(const[id,n]of Object.entries(SAVE.custom.cards)){if(!C[id])continue;const b=baseOf(id);per[b]=(per[b]||0)+n}
- const old=JSON.stringify(SAVE.custom.cards);const ups=[];const nw={};
+function cardScore(v){const b=C[v.base||v.id];let sc;if(v.type==='tier')sc=(v.atk+v.hp*.9)/(v.cost+.6);else if(v.type==='pflanze')sc=(v.hp*.6+1)/(v.cost+.6);else sc=1.1+(v.lvl||0)*.35;
+ sc+=v.kw.length*.35+(v.bc?.5:0)+(v.death?.4:0)+(v.start?.4:0)+(b.rar-1)*.35+(v.rar-b.rar)*.3;return sc}
+function autoFill(dk){const pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio));const cand=[];
+ for(const b of pool){let left=maxBase(b.id);const ts=tiersOf(b.id);for(let i=ts.length-1;i>=0&&left>0;i--){const v=ts[i];const k=Math.min(left,owned(v),maxCopies(C[v]));for(let j=0;j<k;j++)cand.push(C[v]);left-=k}}
+ cand.sort((a,b)=>cardScore(b)-cardScore(a));const pick=[],used=new Set();let hi=0,top=0;
+ cand.forEach((v,i)=>{if(pick.length>=20)return;if(v.cost>=7&&top>=2)return;if(v.cost>=5&&hi>=5)return;pick.push(v);used.add(i);if(v.cost>=5)hi++;if(v.cost>=7)top++});
+ cand.forEach((v,i)=>{if(pick.length<20&&!used.has(i)){pick.push(v);used.add(i)}});
+ const cards={};pick.forEach(v=>cards[v.id]=(cards[v.id]||0)+1);
+ const bs={};pick.forEach(v=>{if(v.bio!=='natur')bs[v.bio]=(bs[v.bio]||0)+cardScore(v)});const L=Object.keys(LEAD).filter(unl);const lead=L.slice().sort((a,b)=>(bs[b]||0)-(bs[a]||0))[0]||'wald';
+ const ch=JSON.stringify(cards)!==JSON.stringify(dk.cards)||dk.lead!==lead;dk.cards=cards;dk.lead=lead;return ch}
+function upgradeAll(){let ups=[];SAVE.decks.forEach(d=>{ups=ups.concat(upgradeDeck(d))});return ups}
+function upgradeDeck(dk=SAVE.custom){if(dk.auto){if(autoFill(dk))save();return[]}const per={};for(const[id,n]of Object.entries(dk.cards)){if(!C[id])continue;const b=baseOf(id);per[b]=(per[b]||0)+n}
+ const old=JSON.stringify(dk.cards);const ups=[];const nw={};
  for(const[b,n0]of Object.entries(per)){let n=Math.min(n0,maxBase(b));const ts=tiersOf(b);for(let i=ts.length-1;i>=0&&n>0;i--){const v=ts[i];const k=Math.min(n,owned(v),maxCopies(C[v]));if(k>0){nw[v]=k;n-=k}}}
- for(const[v,k]of Object.entries(nw)){const prev=SAVE.custom.cards[v]||0;if(k>prev&&C[v].rar>C[baseOf(v)].rar)ups.push(C[v])}
- SAVE.custom.cards=nw;if(JSON.stringify(nw)!==old)save();return ups}
+ for(const[v,k]of Object.entries(nw)){const prev=dk.cards[v]||0;if(k>prev&&C[v].rar>C[baseOf(v)].rar)ups.push(C[v])}
+ dk.cards=nw;if(JSON.stringify(nw)!==old)save();return ups}
 function upNote(ups){if(!ups.length)return;const u=ups[0];toast(ups.length===1?`${u.name} im Deck auf ${TIERN[u.rar]} verbessert`:`${ups.length} Karten in deinem Deck verbessert`)}
 function craftPrice(v){const c=C[v];if(!c.base)return CRAFT[c.rar];const ts=tiersOf(c.base);const prev=ts[ts.indexOf(v)-1];return owned(prev)?CRAFT[c.rar]-CRAFT[C[prev].rar]:CRAFT[c.rar]}
 function nextCraft(bid){const b=bestOwned(bid);const ts=tiersOf(bid);if(!b)return ts[0];const i=ts.indexOf(b);if(owned(b)<maxCopies(C[b])&&i===0&&ts.length===1)return b;return ts[i+1]||(owned(b)<maxCopies(C[b])?b:null)}
 function deckCW(){const W=innerWidth;return W<560?Math.floor((W-60)/3):W<900?120:132}
 function renderDeck(){upgradeDeck();
+ $('#dkSlots').innerHTML=SAVE.decks.map((d,i)=>`<button class="dslot ${SAVE.dk===i?'on':''}" data-slot="${i}"><b>${d.name}</b><small>${d.auto?'Auto':customCount(d)+'/20'}</small></button>`).join('')+`<button class="dauto" id="dkAutoT"><span class="tog ${SAVE.custom.auto?'on':''}"></span><span>Automatisch<br><small>beste Karten</small></span></button>`;
+ $('#s-deck').classList.toggle('autodk',!!SAVE.custom.auto);
  const L=Object.keys(LEAD).filter(unl);if(!L.includes(SAVE.custom.lead))SAVE.custom.lead='wald';
  $('#dkLead').innerHTML=`<span class="pill" style="background:none;padding-left:0;flex:none">Anführer</span>`+L.map(b=>`<button class="lchip ${SAVE.custom.lead===b?'on':''}" data-lead="${b}">${pic(LEAD[b].img,LEAD[b].emo)}${esc(LEAD[b].name)} · ${POW[LEAD[b].pow].n}</button>`).join('');
  const tabs=['alle',...ORDER];$('#dkTabs').innerHTML=tabs.map(t=>`<button class="${DK.tab===t?'on':''}" data-tab="${t}">${t==='alle'?'Alle':BIO[t]}</button>`).join('');
@@ -1512,9 +1535,10 @@ function renderDeck(){upgradeDeck();
  $('#dkList').innerHTML=ent.length?ent.map(([d,n])=>`<button class="dk-row b-${d.bio} t${d.rar}" data-rem="${d.id}"><span class="c">${d.cost}</span>${pic(d.img,d.emo)}<span class="n">${d.name}${d.rar>1?`<small> · ${TIERN[d.rar]}</small>`:''}</span><span class="x">×${n}</span></button>`).join(''):`<div class="empty">Tippe Karten an, um sie hinzuzufügen. Ein Deck hat genau 20 Karten, höchstens 2 gleiche (legendäre nur 1). Es wird immer deine stärkste Stufe genommen.</div>`;
  const cc=customCount();$('#dkCount').textContent=`${cc}/20`;
  {const tc={1:0,2:0,3:0,4:0};let tot=0,kinds=new Set();for(const[id,n]of Object.entries(SAVE.coll)){const d=C[id];if(!d||d.tok||!n)continue;tot+=n;tc[d.rar]+=n;kinds.add(baseOf(id))}
-  $('#dkSum').innerHTML=`<b>Deine Sammlung: ${tot} Karten</b> (${kinds.size} verschiedene) · <span class="t1">${tc[1]} Gewöhnlich</span> · <span class="t2">${tc[2]} Selten</span> · <span class="t3">${tc[3]} Episch</span> · <span class="t4">${tc[4]} Legendär</span><br><small>Nur „Mein Deck“ spielt mit deiner Sammlung und deinen besten Stufen. Die fertigen Biom-Decks haben immer dieselben 20 Grundkarten.</small>`}$('#dkCount').style.background=customOk()?'#2f6338':''}
+  $('#dkSum').innerHTML=`<b>Deine Sammlung: ${tot} Karten</b> (${kinds.size} verschiedene) · <span class="t1">${tc[1]} Gewöhnlich</span> · <span class="t2">${tc[2]} Selten</span> · <span class="t3">${tc[3]} Episch</span> · <span class="t4">${tc[4]} Legendär</span><br><small>${SAVE.custom.auto?'Dieses Deck stellt sich automatisch aus deinen besten Karten zusammen und aktualisiert sich bei jeder neuen Karte.':'Nur deine eigenen Decks spielen mit deiner Sammlung und deinen besten Stufen. Die fertigen Biom-Decks haben immer dieselben 20 Grundkarten.'}</small>`}$('#dkCount').style.background=customOk()?'#2f6338':''}
 $('#s-deck').addEventListener('click',e=>{if(suppress){suppress=false;return}
  const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rem]'),t=e.target.closest('[data-tab]'),l=e.target.closest('[data-lead]');
+ if(SAVE.custom.auto&&(a||r||l)){if(a){const bid=a.dataset.add;const d=C[bestOwned(bid)||bid];sfx('click');return inspectCard(d,craftHTML(d))}return toast('Automatisch ist an – schalte es oben aus, um selbst zu wählen')}
  if(a){const bid=a.dataset.add,b=C[bid];if(!unl(b.bio))return toast(`Wird in Kapitel ${LOCKCH[b.bio]} freigeschaltet`);const best=bestOwned(bid);if(!best){sfx('click');return inspectCard(b,craftHTML(b))}if(baseInDeck(bid)>=maxBase(bid))return toast(`Höchstens ${maxBase(bid)}× pro Deck`);const v=nextAdd(bid);if(!v){sfx('click');return inspectCard(C[best],craftHTML(C[best]))}if(customCount()>=20)return toast('Dein Deck ist voll (20 Karten)');SAVE.custom.cards[v]=inDeck(v)+1;sfx('click');save();renderDeck()}
  if(r){const id=r.dataset.rem;SAVE.custom.cards[id]=(SAVE.custom.cards[id]||1)-1;if(SAVE.custom.cards[id]<=0)delete SAVE.custom.cards[id];sfx('click');save();renderDeck()}
  if(t){DK.tab=t.dataset.tab;renderDeck()}
@@ -1523,6 +1547,8 @@ $('#dkGrid').addEventListener('pointerdown',e=>{suppress=false;const el=e.target
 $('#dkGrid').addEventListener('pointermove',onMove);
 ['pointerup','pointercancel'].forEach(t=>$('#dkGrid').addEventListener(t,()=>clearTimeout(lpT)));
 $('#dkClear').onclick=()=>{SAVE.custom.cards={};save();renderDeck()};
+$('#dkSlots').addEventListener('click',e=>{const sl=e.target.closest('[data-slot]');if(sl){SAVE.dk=+sl.dataset.slot;sfx('click');save();renderDeck();return}
+ if(e.target.closest('#dkAutoT')){const d=SAVE.custom;d.auto=!d.auto;sfx('click');if(d.auto){autoFill(d);toast(`${d.name} stellt sich jetzt automatisch aus deinen besten Karten zusammen`)}else toast(`${d.name}: Du wählst die Karten jetzt selbst`);save();renderDeck()}});
 $('#dkAuto').onclick=()=>{const lead=LEAD[SAVE.custom.lead].bio;const pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio));
  const pref=shuffle(pool.filter(d=>d.bio===lead||d.bio==='natur')),rest=shuffle(pool.filter(d=>d.bio!==lead&&d.bio!=='natur'));
  for(const d of [...pref,...pref,...rest]){if(customCount()>=20)break;const v=nextAdd(d.id);if(v)SAVE.custom.cards[v]=inDeck(v)+1}
@@ -1535,8 +1561,8 @@ function renderOpts(){$('#optSound').classList.toggle('on',SAVE.sound);$('#optFa
 $('#optSound').onclick=()=>{SAVE.sound=!SAVE.sound;save();renderOpts();sfx('click')};
 $('#optFast').onclick=()=>{SAVE.fast=!SAVE.fast;save();renderOpts()};
 $('#codeCopy').onclick=async()=>{const t=$('#codeOut');try{await navigator.clipboard.writeText(t.value);toast('Code kopiert')}catch(e){t.focus();t.select();try{document.execCommand('copy');toast('Code kopiert')}catch(x){toast('Bitte den Code markieren und kopieren')}}};
-$('#codeLoad').onclick=()=>{const v=$('#codeIn').value.trim();try{const raw=v.replace(/^REVIER1-/,'');const s=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s||s.v!==1)throw 0;SAVE=Object.assign(freshSave(),s);save();$('#codeIn').value='';renderOpts();toast('Spielstand geladen')}catch(e){toast('Dieser Code ist ungültig')}};
-$('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(!b.dataset.c){b.dataset.c='1';b.textContent='Wirklich löschen? Nochmal tippen';return}SAVE=freshSave();save();renderOpts();toast('Fortschritt gelöscht')};
+$('#codeLoad').onclick=()=>{const v=$('#codeIn').value.trim();try{const raw=v.replace(/^REVIER1-/,'');const s=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!s||s.v!==1)throw 0;SAVE=normSave(Object.assign(freshSave(),s));save();$('#codeIn').value='';renderOpts();toast('Spielstand geladen')}catch(e){toast('Dieser Code ist ungültig')}};
+$('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(!b.dataset.c){b.dataset.c='1';b.textContent='Wirklich löschen? Nochmal tippen';return}SAVE=normSave(freshSave());save();renderOpts();toast('Fortschritt gelöscht')};
 
 /* ---------- Partikel ---------- */
 const FX={mode:'title',P:[],cv:$('#fx'),ctx:null,w:0,h:0,glow:null,
@@ -1583,7 +1609,7 @@ function buildRules(){$('#rulesKw').innerHTML=Object.values(KW).map(k=>`<div><sp
 const DUP={1:5,2:12,3:30,4:80},CRAFT={1:30,2:80,3:200,4:500};
 const owned=id=>SAVE.coll[id]||0;
 function addDeckToColl(b){for(const[k,n]of Object.entries(DECKS[b].c)){if(C[k])SAVE.coll[k]=Math.min(maxCopies(C[k]),Math.max(owned(k),n))}}
-function customOk(){if(customCount()!==20)return false;const per={};for(const[id,n]of Object.entries(SAVE.custom.cards)){if(!C[id]||n>owned(id)||n>maxCopies(C[id]))return false;const b=baseOf(id);per[b]=(per[b]||0)+n;if(per[b]>maxBase(b))return false}return true}
+function customOk(dk=SAVE.custom){if(customCount(dk)!==20)return false;const per={};for(const[id,n]of Object.entries(dk.cards)){if(!C[id]||n>owned(id)||n>maxCopies(C[id]))return false;const b=baseOf(id);per[b]=(per[b]||0)+n;if(per[b]>maxBase(b))return false}return true}
 function rollRar(w){let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<4;i++){r-=w[i];if(r<0)return i+1}return 1}
 function rollPack(){const pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio));const res=[];
  for(let s=0;s<3;s++){const rar=rollRar(s<2?[70,22,6,2]:[0,74,20,6]);const same=pool.filter(d=>d.rar===rar),low=pool.filter(d=>d.rar<rar);
@@ -1596,7 +1622,7 @@ function packOverlay(res,title){return new Promise(done=>{const ov=$('#ov-pack')
  draw();ov.classList.add('on');
  $('#packRow').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(open.has(i))return inspectCard(res[i].d);open.add(i);sfx(res[i].d.rar>=3?'win':'card');draw()};
  $('#packGo').onclick=()=>{if(open.size<res.length){res.forEach((_,i)=>open.add(i));sfx('card');draw();return}ov.classList.remove('on');done()}})}
-async function openPacks(n,title){for(let i=0;i<n;i++)await packOverlay(rollPack(),n>1?`${title} (${i+1}/${n})`:title);upNote(upgradeDeck())}
+async function openPacks(n,title){for(let i=0;i<n;i++)await packOverlay(rollPack(),n>1?`${title} (${i+1}/${n})`:title);upNote(upgradeAll())}
 
 /* ---------- Laufende Partie sichern ---------- */
 const MKEY='revier_match_v1';
@@ -1631,7 +1657,7 @@ function pvHTML(key){if(!PVR)return'';let dies,hp;if(key===PVR.t){dies=PVR.r.tDi
  return dies?`<div class="pvb die">${ico('skull')}</div>`:`<div class="pvb ok">${Math.max(0,hp)}<i>♥</i></div>`}
 
 /* ---------- Start ---------- */
-if(!SAVE.coll){SAVE.coll={};Object.keys(DECKS).filter(unl).forEach(addDeckToColl);for(const[k,n]of Object.entries(SAVE.custom.cards))if(C[k])SAVE.coll[k]=Math.min(maxCopies(C[k]),Math.max(owned(k),n));save()}
+if(!SAVE.coll){SAVE.coll={};Object.keys(DECKS).filter(unl).forEach(addDeckToColl);for(const dk of SAVE.decks)for(const[k,n]of Object.entries(dk.cards))if(C[k])SAVE.coll[k]=Math.min(maxCopies(C[k]),Math.max(owned(k),n));save()}
 let swX=null;$('#pHand').addEventListener('pointerdown',e=>{swX=e.clientX});$('#pHand').addEventListener('pointerup',e=>{if(swX===null||!G)return;const dx=e.clientX-swX;swX=null;if(Math.abs(dx)<40||!UI.sel||UI.sel.kind!=='hand'||G.cur!==0||G.busy)return;const h=G.p[0].hand;let i=h.findIndex(c=>c.uid===UI.sel.uid);if(i<0)return;i=clamp(i+(dx<0?1:-1),0,h.length-1);suppress=true;setTimeout(()=>{suppress=false},350);selectHand(h[i])});
 $('#menuBtn').innerHTML=ico('menu');
 $$('.bk[data-back]').forEach(b=>b.addEventListener('click',()=>{sfx('click');goTitle()}));
@@ -1654,8 +1680,8 @@ const game=$('#s-game');
 game.addEventListener('click',onTap);game.addEventListener('pointerdown',onDown);game.addEventListener('pointermove',onMove);
 ['pointerup','pointercancel'].forEach(t=>game.addEventListener(t,()=>clearTimeout(lpT)));
 $('#ov-insp').addEventListener('click',e=>{const u=e.target.closest('[data-up]');if(u){const d=C[u.dataset.up];const ts=tiersOf(d.base);const prev=ts[ts.indexOf(d.id)-1];const cost=CRAFT[d.rar]-CRAFT[C[prev].rar];if(!owned(prev))return;if(SAVE.amber<cost)return toast(`Du brauchst ${cost} Bernstein (du hast ${SAVE.amber})`);
-  SAVE.amber-=cost;SAVE.coll[prev]=owned(prev)-1;if(!SAVE.coll[prev])delete SAVE.coll[prev];SAVE.coll[d.id]=owned(d.id)+1;save();upgradeDeck();sfx('win');toast(`${d.name} auf ${TIERN[d.rar]} aufgewertet!`);$('#ov-insp').classList.remove('on');if($('#s-deck').classList.contains('on'))renderDeck();return}
- const b=e.target.closest('[data-craft]');if(b){const d=C[b.dataset.craft];const cost=CRAFT[d.rar];if(SAVE.amber<cost)return toast(`Du brauchst ${cost} Bernstein (du hast ${SAVE.amber})`);SAVE.amber-=cost;SAVE.coll[d.id]=owned(d.id)+1;save();upgradeDeck();sfx('win');toast(`${d.name} (${TIERN[d.rar]}) hergestellt!`);$('#ov-insp').classList.remove('on');if($('#s-deck').classList.contains('on'))renderDeck();return}$('#ov-insp').classList.remove('on')});
+  SAVE.amber-=cost;SAVE.coll[prev]=owned(prev)-1;if(!SAVE.coll[prev])delete SAVE.coll[prev];SAVE.coll[d.id]=owned(d.id)+1;save();upgradeAll();sfx('win');toast(`${d.name} auf ${TIERN[d.rar]} aufgewertet!`);$('#ov-insp').classList.remove('on');if($('#s-deck').classList.contains('on'))renderDeck();return}
+ const b=e.target.closest('[data-craft]');if(b){const d=C[b.dataset.craft];const cost=CRAFT[d.rar];if(SAVE.amber<cost)return toast(`Du brauchst ${cost} Bernstein (du hast ${SAVE.amber})`);SAVE.amber-=cost;SAVE.coll[d.id]=owned(d.id)+1;save();upgradeAll();sfx('win');toast(`${d.name} (${TIERN[d.rar]}) hergestellt!`);$('#ov-insp').classList.remove('on');if($('#s-deck').classList.contains('on'))renderDeck();return}$('#ov-insp').classList.remove('on')});
 function craftHTML(d){if(!unl(d.bio)||d.tok)return'';const bid=d.base||d.id;
  return `<div class="craft"><div>Bernstein: <b>${SAVE.amber}</b> · Stufen dieser Karte:</div>${tiersOf(bid).map((v,i,arr)=>{const c=C[v],o=owned(v),mx=maxCopies(c);return `<div class="ct"><span class="tg t${c.rar}">${TIERN[c.rar]}</span><span>${c.type==='ereignis'?'Kosten '+c.cost:c.type==='pflanze'?c.hp+' Leben':c.atk+'/'+c.hp} · Besitz ${o}/${mx}</span>${o<mx?`<button class="btn sm" data-craft="${v}">Herstellen · ${CRAFT[c.rar]}</button>`:''}${o<mx&&i>0&&owned(arr[i-1])?`<button class="btn sm alt" data-up="${v}">Aufwerten · ${CRAFT[c.rar]-CRAFT[C[arr[i-1]].rar]}</button>`:''}</div>`}).join('')}<div class="hintsm">Aufwerten macht aus einer Karte der Stufe darunter diese Stufe.</div></div>`}
 $('#tut').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!G||!G.tut)return;sfx('click');if(b.dataset.t==='next'){G.tut.i++;tutAdvance()}else{G.tut=null;SAVE.tutDone=true;save();tutShow();render()}});
@@ -1664,7 +1690,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov.on').forEach(o=>{if(
 ART.forEach(a=>{const i=new Image();i.src=`img/${a}.webp`});
 buildTitle();buildRules();renderTitle();layout();fxResize();
 if(window.requestAnimationFrame)requestAnimationFrame(fxLoop);
-window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},doAct,eventVisual,fxVisual,canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
+window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
 }
 </script>
 <script>
