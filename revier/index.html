@@ -357,7 +357,7 @@ body:not(.side) .z-ehero .hinfo{padding-left:46px}
  #s-deck .dk-body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important}
  #s-deck.v-grid .dk-rows{display:none}
  #s-deck .leadsel{padding-bottom:4px}
- #s-deck.v-list .dk-grid,#s-deck.v-list .tabs{display:none}
+ #s-deck.v-list .dk-grid,#s-deck.v-list .tabs,#s-deck.v-list .dkfilt{display:none!important}
  #s-deck.v-list .dk-body{grid-template-rows:minmax(0,1fr)!important}
  #s-deck.v-grid .dk-list{background:none;padding:0}
  #s-deck .dk-row{min-height:50px;font-size:16px}
@@ -466,6 +466,55 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 #netStatus{min-height:60px;margin-top:8px}
 .hintsm{opacity:.75;font-size:14px}
 @media (prefers-reduced-motion:reduce){.mart .in img.pic,.hero .pin img.pic,.hc.drawn .card{animation:none}}
+
+/* Deckbau neu */
+.dkbar{display:flex;gap:6px;align-items:stretch;margin:4px 0 6px}
+.dkchip{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;background:#0004;border:2px solid #e9c46a55;border-radius:12px;padding:5px 10px;color:inherit;text-align:left;min-width:0;line-height:1.15}
+.dkchip b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.dkchip small{font-size:12px;opacity:.8}
+.dkchip.ld{flex-direction:row;align-items:center;gap:6px;flex:1 1 auto;max-width:300px}.dkchip.ld .pic{width:30px;height:28px;flex:none}.dkchip.ld .pt{display:flex;flex-direction:column;min-width:0}.dkchip small{white-space:nowrap}
+.dkinfo{display:flex;align-items:center;gap:4px;background:#0004;border-radius:12px;padding:0 10px;font-weight:800;color:#f6c75a}.dkinfo svg{width:15px;height:15px;fill:#f6a62a}
+.tabs .fbtn{background:#ffffff14}.tabs .fbtn.on{background:#e9c46a;color:#2a1b04}
+.dkfilt{display:none;background:#0004;border-radius:12px;padding:8px;margin:0 0 6px;flex:none}.dkfilt.on{display:block}
+.dkfilt input{width:100%;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid #ffffff33;background:#0005;color:#fff;margin-bottom:6px}
+.dkfilt .fr{display:flex;gap:5px;align-items:center;overflow-x:auto;padding:3px 0;scrollbar-width:none}.dkfilt .fr span{font-size:12px;opacity:.75;width:42px;flex:none}
+.dkfilt .fr button{flex:none;padding:5px 10px;border-radius:999px;background:#ffffff14;font-size:13px;font-weight:700;color:inherit}.dkfilt .fr button.on{background:var(--gold);color:#2a1b04}
+.dkfilt .freset{margin-top:4px;font-size:13px;text-decoration:underline;opacity:.85;color:inherit}
+.dk-cell .nw{position:absolute;right:-4px;top:22%;z-index:5;background:#e3423a;color:#fff;font-weight:900;font-size:10.5px;padding:2px 6px;border-radius:6px;box-shadow:0 2px 6px #0008;transform:rotate(8deg)}
+.nwb{background:#e3423a;color:#fff;font-size:12px;font-weight:900;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.dk-stats{padding:4px 4px 8px}
+.curve{display:flex;gap:4px;align-items:flex-end;height:64px;padding:0 2px}
+.curve .cb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.curve .cb i{display:block;width:100%;min-height:2px;background:linear-gradient(#f6d77a,#c9952f);border-radius:4px 4px 1px 1px}
+.curve .cb b{font-size:11px;line-height:1}.curve .cb span{font-size:11px;opacity:.7;line-height:1}
+.stl{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;margin:6px 2px 4px;opacity:.9}.stl span{display:flex;align-items:center;gap:3px}.stl svg{width:13px;height:13px;fill:currentColor}
+.dk-stats .tip{font-size:12.5px;background:#e6b94f22;color:#ffe9a8;border-radius:8px;padding:4px 8px;margin-top:4px}
+.dk-row{position:relative;cursor:pointer}.dk-row .rm{margin-left:4px;width:34px;height:34px;border-radius:50%;background:#0006;font-size:22px;font-weight:900;line-height:1;color:#fff;flex:none}
+.ov.sheet{justify-content:flex-end;padding-left:0;padding-right:0;padding-bottom:0}
+.csheet,.psheet{position:relative;width:min(760px,100%);max-height:92%;overflow-y:auto;background:#122318;border-radius:20px 20px 0 0;padding:16px 14px calc(var(--sab) + 18px);box-shadow:0 -10px 40px #000a;animation:sheetup .25s ease-out}
+@keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.csheet{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.cs-card{flex:none}.cs-side{flex:1;min-width:250px;display:flex;flex-direction:column;gap:8px}
+.cs-tiers{display:flex;gap:6px;flex-wrap:wrap}
+.tchip{display:flex;flex-direction:column;align-items:flex-start;padding:5px 9px;border-radius:10px;background:#ffffff12;border:2px solid transparent;color:inherit;line-height:1.15}
+.tchip small{font-size:11.5px;opacity:.8}.tchip.t2 b{color:#7cc6ff}.tchip.t3 b{color:#cfa1ff}.tchip.t4 b{color:#ffe57a}.tchip.on{border-color:var(--gold);background:#e9c46a22}
+.cs-deck{background:#0004;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.cs-pm{display:flex;gap:8px}.cs-pm .btn{flex:1;min-height:46px;font-size:16px}.cs-pm .btn[disabled]{opacity:.35;pointer-events:none}
+.cs-acts{display:flex;flex-wrap:wrap;gap:6px}.cs-acts .btn svg{width:13px;height:13px;fill:currentColor;vertical-align:-1px}
+.csheet .kwl{max-width:none}
+.xclose{position:absolute;right:10px;top:8px;width:36px;height:36px;border-radius:50%;background:#0006;font-size:18px;color:#fff;z-index:3}
+.psheet h3{margin:4px 0 8px;font-size:18px}
+.pkrow{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;background:#ffffff0f;margin-bottom:6px;text-align:left;color:inherit;border:2px solid transparent}
+.pkrow.cur{border-color:var(--gold)}.pkrow .pic{width:40px;height:36px;flex:none}.pkrow .pt{display:flex;flex-direction:column}.pkrow small{opacity:.75;font-size:12.5px}
+.rename{display:flex;gap:8px;margin-top:8px}.rename input{flex:1;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid #ffffff33;background:#0005;color:#fff;min-width:0}
+.sumbig{font-size:16px;margin-bottom:6px}.tierrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tierrow .tg,.splist .tg{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:#ffffff1f}.tierrow .tg b{margin-left:5px}
+.tg.t2{background:#1f6fae!important;color:#fff}.tg.t3{background:#7a3fc4!important;color:#fff}.tg.t4{background:#d9a12a!important;color:#2a1b04}
+.splist{max-height:240px;overflow-y:auto;margin:6px 0 10px;display:flex;flex-direction:column;gap:4px}
+.splist>div{display:flex;align-items:center;gap:6px;font-size:14px;background:#ffffff0c;padding:5px 8px;border-radius:8px}.splist b{margin-left:auto;color:#f6c75a}
+@media (orientation:portrait) and (max-width:760px){
+ #s-deck .dk-stats{display:none}#s-deck.v-list .dk-stats{display:block}
+ .csheet{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.cs-card{--cw:min(52vw,190px)!important}.cs-side{width:100%;min-width:0;flex:none}
+}
 </style>
 </head>
 <body>
@@ -558,7 +607,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
   <button class="btn alt" data-go="tut">Tutorial</button>
   <button class="btn alt" data-go="free">Freies Spiel</button>
   <button class="btn alt" data-go="net">2 Spieler</button>
-  <button class="btn ghost" data-go="deck">Mein Deck</button>
+  <button class="btn ghost" data-go="deck" id="goDeck">Meine Decks</button>
   <button class="btn ghost" data-go="rules">Anleitung</button>
   <button class="btn ghost" data-go="opts">Optionen</button>
  </div>
@@ -585,14 +634,13 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 
 <section id="s-deck" class="scr panel">
  <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Meine Decks</h2><span class="amber" id="dkAmber"></span><span class="pill" id="dkCount">0/20</span></header>
- <div class="dkslots" id="dkSlots"></div>
- <div class="dksum" id="dkSum"></div>
+ <div class="dkbar" id="dkBar"></div>
  <div class="dkseg" id="dkSeg"></div>
- <div class="leadsel" id="dkLead"></div>
  <div class="tabs" id="dkTabs"></div>
+ <div class="dkfilt" id="dkFilt"></div>
  <div class="dk-body">
   <div class="dk-grid" id="dkGrid"></div>
-  <aside class="dk-list"><div class="dk-rows" id="dkList"></div><div class="dk-acts"><button class="btn alt" id="dkAuto">Auffüllen</button><button class="btn ghost" id="dkClear">Leeren</button></div></aside>
+  <aside class="dk-list"><div class="dk-stats" id="dkStats"></div><div class="dk-rows" id="dkList"></div><div class="dk-acts"><button class="btn alt" id="dkAuto">Auffüllen</button><button class="btn ghost" id="dkClear">Leeren</button></div></aside>
  </div>
 </section>
 
@@ -673,6 +721,8 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
  <button class="menubtn" data-k="menu" aria-label="Menü" id="menuBtn"></button>
 </section>
 
+<div class="ov sheet" id="ov-card"><div class="csheet" id="cardBody"></div></div>
+<div class="ov sheet" id="ov-pick"><div class="psheet" id="pickBody"></div></div>
 <div class="ov" id="ov-insp"><div class="insp" id="inspBody"></div><p class="hintsm">Tippen zum Schließen</p></div>
 <div class="ov clear" id="ov-show"></div>
 <div class="ov clear" id="ov-ban"></div>
@@ -1500,9 +1550,9 @@ $('#s-dlg').addEventListener('click',e=>{if(!DLG)return;if(e.target.closest('#dS
  DLG.i++;sfx('click');if(DLG.i>=DLG.lines.length)return dlgFinish();dlgRender()});
 
 /* ---------- Bildschirme ---------- */
-function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));music(screenTrack(id));if(id!=='s-game'){document.body.classList.remove('ingame');FX.setMode('title')}}
+function show(id){if(id!=='s-deck'&&$('#s-deck').classList.contains('on')&&SAVE.newc&&Object.keys(SAVE.newc).length){SAVE.newc={};save()}$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));music(screenTrack(id));if(id!=='s-game'){document.body.classList.remove('ingame');FX.setMode('title')}}
 function goTitle(){renderTitle();show('s-title')}
-function renderTitle(){$('#resumeBtn').style.display=matchHas()?'':'none';$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,7)} von 7${SAVE.story>=7?' – abgeschlossen':''}`:''}
+function renderTitle(){const nn=SAVE.newc?Object.keys(SAVE.newc).length:0;$('#goDeck').innerHTML=`Meine Decks${nn?` <span class="nwb">${nn} neu</span>`:''}`;$('#resumeBtn').style.display=matchHas()?'':'none';$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,7)} von 7${SAVE.story>=7?' – abgeschlossen':''}`:''}
 function openStory(){renderStory();show('s-story')}
 function renderStory(){$('#storyProg').textContent=`${SAVE.story}/7`;
  $('#chList').innerHTML=CH.map(ch=>{const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
@@ -1562,44 +1612,118 @@ function upNote(ups){if(!ups.length)return;const u=ups[0];toast(ups.length===1?`
 function craftPrice(v){const c=C[v];if(!c.base)return CRAFT[c.rar];const ts=tiersOf(c.base);const prev=ts[ts.indexOf(v)-1];return owned(prev)?CRAFT[c.rar]-CRAFT[C[prev].rar]:CRAFT[c.rar]}
 function nextCraft(bid){const b=bestOwned(bid);const ts=tiersOf(bid);if(!b)return ts[0];const i=ts.indexOf(b);if(owned(b)<maxCopies(C[b])&&i===0&&ts.length===1)return b;return ts[i+1]||(owned(b)<maxCopies(C[b])?b:null)}
 function deckCW(){const W=innerWidth;return W<560?Math.floor((W-58)/4):W<900?110:124}
-function renderDeck(){if(SAVE.custom.auto)upgradeDeck();else{for(const[id,n]of Object.entries(SAVE.custom.cards)){const m=C[id]?Math.min(n,owned(id),maxCopies(C[id])):0;if(m<=0)delete SAVE.custom.cards[id];else SAVE.custom.cards[id]=m}}
- $('#dkSlots').innerHTML=SAVE.decks.map((d,i)=>`<button class="dslot ${SAVE.dk===i?'on':''}" data-slot="${i}"><b>${d.name}</b><small>${d.auto?'Auto':customCount(d)+'/20'}</small></button>`).join('')+`<button class="dauto" id="dkAutoT"><span class="tog ${SAVE.custom.auto?'on':''}"></span><span>Auto</span></button>`;
- const sd=$('#s-deck');sd.classList.toggle('v-grid',DK.view==='grid');sd.classList.toggle('v-list',DK.view==='list');
+const COSTF=[['all','Alle'],['1','0–1'],['2','2'],['3','3'],['4','4'],['5','5+']],TYPEF=[['all','Alle'],['tier','Tiere'],['pflanze','Pflanzen'],['ereignis','Ereignisse']],TIERF=[['all','Alle'],['1','Gewöhnlich'],['2','Selten'],['3','Episch'],['4','Legendär']];
+Object.assign(DK,{cost:'all',type:'all',tier:'all',q:'',filt:false,sheet:null});
+const isNew=v=>!!(SAVE.newc&&SAVE.newc[v]);
+function markNew(v){if(!SAVE.newc)SAVE.newc={};SAVE.newc[v]=1}
+function costOk(d){const c=d.cost;return DK.cost==='all'||(DK.cost==='1'?c<=1:DK.cost==='5'?c>=5:c===+DK.cost)}
+function filtCount(){return(DK.cost!=='all')+(DK.type!=='all')+(DK.tier!=='all')+(DK.q.trim()?1:0)}
+function deckSanitize(){if(SAVE.custom.auto)upgradeDeck();else{for(const[id,n]of Object.entries(SAVE.custom.cards)){const m=C[id]?Math.min(n,owned(id),maxCopies(C[id])):0;if(m<=0)delete SAVE.custom.cards[id];else SAVE.custom.cards[id]=m}}}
+function deckStats(dk=SAVE.custom){const ent=Object.entries(dk.cards).filter(([id,n])=>C[id]&&n>0);const curve=[0,0,0,0,0,0,0,0];const ty={tier:0,pflanze:0,ereignis:0};let tot=0,sum=0,guards=0;
+ for(const[id,n]of ent){const d=C[id];curve[Math.min(7,d.cost)]+=n;ty[d.type]=(ty[d.type]||0)+n;tot+=n;sum+=d.cost*n;if(d.kw.includes('waechter'))guards+=n}
+ const cheap=curve[0]+curve[1]+curve[2],dear=curve[5]+curve[6]+curve[7];const tips=[];
+ if(tot<20)tips.push(`Noch ${20-tot} Karten bis 20.`);
+ if(tot>=10&&cheap<6)tips.push('Wenig günstige Karten (bis 2 Nahrung) – du startest langsam.');
+ if(dear>6)tips.push('Viele teure Karten (ab 5 Nahrung) – die liegen lange auf der Hand.');
+ if(tot>=10&&ty.tier<10)tips.push('Wenig Tiere – du hast kaum etwas auf dem Feld.');
+ if(ty.ereignis>7)tips.push('Sehr viele Ereignisse – ohne Tiere wirken viele davon nicht.');
+ if(tot>=12&&!guards)tips.push('Kein Wächter – dein Revier ist schlecht geschützt.');
+ if(tot===20&&!tips.length)tips.push('Gut gemischt – das Deck sieht ausgewogen aus.');
+ return{curve,ty,tot,avg:tot?sum/tot:0,tips}}
+function statsHTML(){const st=deckStats();const mx=Math.max(1,...st.curve);
+ return `<div class="curve">${st.curve.map((n,i)=>`<div class="cb"><i style="height:${Math.round(n/mx*100)}%"></i><b>${n||''}</b><span>${i===7?'7+':i}</span></div>`).join('')}</div>
+ <div class="stl"><span>${ico('paw')} ${st.ty.tier} Tiere</span><span>${ico('sprout')} ${st.ty.pflanze} Pflanzen</span><span>${ico('star')} ${st.ty.ereignis} Ereignisse</span><span>Ø ${st.avg.toFixed(1)} Nahrung</span></div>
+ ${st.tips.map(t=>`<div class="tip">${t}</div>`).join('')}`}
+function renderDeck(){deckSanitize();const dk=SAVE.custom;const L=LEAD[dk.lead]||LEAD.wald;if(!unl(dk.lead))dk.lead='wald';
+ const sd=$('#s-deck');sd.classList.toggle('v-grid',DK.view==='grid');sd.classList.toggle('v-list',DK.view==='list');sd.classList.toggle('autodk',!!dk.auto);
+ $('#dkBar').innerHTML=`<button class="dkchip" id="dkPickDeck"><b>${esc(dk.name)}</b><small>${dk.auto?'Auto':customCount()+'/20'} ▾</small></button>
+  <button class="dkchip ld" id="dkPickLead">${pic(L.img,L.emo)}<span class="pt"><b>${esc(L.name)}</b><small>${POW[L.pow].n} ▾</small></span></button>
+  <button class="dauto" id="dkAutoT"><span class="tog ${dk.auto?'on':''}"></span><span>Auto</span></button>
+  <button class="dkinfo" id="dkInfo" aria-label="Sammlung">${ico('amber')}<span>${SAVE.amber}</span></button>`;
  $('#dkSeg').innerHTML=`<button class="${DK.view==='grid'?'on':''}" data-view="grid">Sammlung</button><button class="${DK.view==='list'?'on':''}" data-view="list">Im Deck · ${customCount()}/20</button>`;
- $('#s-deck').classList.toggle('autodk',!!SAVE.custom.auto);
- const L=Object.keys(LEAD).filter(unl);if(!L.includes(SAVE.custom.lead))SAVE.custom.lead='wald';
- $('#dkLead').innerHTML=`<span class="pill" style="background:none;padding-left:0;flex:none">Anführer</span>`+L.map(b=>`<button class="lchip ${SAVE.custom.lead===b?'on':''}" data-lead="${b}">${pic(LEAD[b].img,LEAD[b].emo)}${esc(LEAD[b].name)} · ${POW[LEAD[b].pow].n}</button>`).join('');
- const tabs=['alle',...ORDER.filter(b=>!DK.own||unl(b))];if(!tabs.includes(DK.tab))DK.tab='alle';$('#dkTabs').innerHTML=`<button class="own ${DK.own?'on':''}" data-own="1">${DK.own?'✓ ':''}Nur meine</button>`+tabs.map(t=>`<button class="${DK.tab===t?'on':''}" data-tab="${t}">${t==='alle'?'Alle':BIO[t]}</button>`).join('');
- const list=Object.values(C).filter(d=>!d.tok&&!d.base&&(DK.tab==='alle'||d.bio===DK.tab)&&(!DK.own||bestOwned(d.id))).sort((a,b)=>ORDER.indexOf(a.bio)-ORDER.indexOf(b.bio)||a.cost-b.cost||a.name.localeCompare(b.name));
- const g=$('#dkGrid');g.style.setProperty('--cw',deckCW()+'px');
- const cells=[];for(const b of list){const lock=!unl(b.bio);const ow=lock?[]:tiersOf(b.id).filter(v=>owned(v));if(!ow.length){cells.push({b,v:b.id,lock,miss:true});continue}
-  ow.forEach((v,k)=>cells.push({b,v,lock:false,miss:false,top:k===ow.length-1}))}
- g.innerHTML=(cells.length?'':`<div class="empty">${DK.own?'Hier hast du noch keine Karten. Tippe „Nur meine“ aus, um alle Karten zu sehen.':'Keine Karten.'}</div>`)+cells.map(({b,v,lock,miss,top})=>{const d=C[v];const n=inDeck(v);const o=Math.min(owned(v),maxCopies(d));const nc=lock?null:(miss||top)?nextCraft(b.id):null;
-  return `<button class="dk-cell ${miss&&!lock?'none':''} ${n?'indk':''}" data-add="${v}">${cardHTML(d,{cls:lock?'locked':''})}${lock?`<span class="lk">${ico('lock')} Kapitel ${LOCKCH[d.bio]}</span>`:`<span class="cnt ${n?'on':''}">${o?n+'/'+o:'fehlt'}</span>${nc?`<span class="cft t${C[nc].rar} ${SAVE.amber>=craftPrice(nc)?'ok':''}">${ico('amber')}${craftPrice(nc)}</span>`:''}`}</button>`}).join('');
- $('#dkAmber').innerHTML=`${ico('amber')}${SAVE.amber}`;
- const ent=Object.entries(SAVE.custom.cards).filter(([,n])=>n>0).map(([id,n])=>[C[id],n]).filter(x=>x[0]).sort((a,b)=>a[0].cost-b[0].cost||a[0].name.localeCompare(b[0].name));
- $('#dkList').innerHTML=ent.length?ent.map(([d,n])=>`<button class="dk-row b-${d.bio} t${d.rar}" data-rem="${d.id}"><span class="c">${d.cost}</span>${pic(d.img,d.emo)}<span class="n">${d.name}${d.rar>1?`<small> · ${TIERN[d.rar]}</small>`:''}</span><span class="x">×${n}</span></button>`).join(''):`<div class="empty">Tippe Karten an, um sie hinzuzufügen. Ein Deck hat genau 20 Karten, höchstens 2 gleiche (legendäre nur 1). Jede Stufe ist eine eigene Karte.</div>`;
- const cc=customCount();$('#dkCount').textContent=`${cc}/20`;
- {const tc={1:0,2:0,3:0,4:0};let tot=0,kinds=new Set();for(const[id,n]of Object.entries(SAVE.coll)){const d=C[id];if(!d||d.tok||!n)continue;tot+=n;tc[d.rar]+=n;kinds.add(baseOf(id))}
-  $('#dkSum').innerHTML=`<b>Sammlung: ${tot} Karten</b> · ${kinds.size} verschiedene <span class="tiers"><i class="t1">${tc[1]}</i><i class="t2">${tc[2]}</i><i class="t3">${tc[3]}</i><i class="t4">${tc[4]}</i></span>${SAVE.custom.auto?'<div class="autonote">Automatisch an: Dieses Deck nimmt immer deine besten Karten.</div>':''}`}$('#dkCount').style.background=customOk()?'#2f6338':''}
-$('#s-deck').addEventListener('click',e=>{if(suppress){suppress=false;return}
- const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rem]'),t=e.target.closest('[data-tab]'),l=e.target.closest('[data-lead]');
- if(l&&SAVE.custom.auto){SAVE.custom.lead=l.dataset.lead;SAVE.custom.leadLock=true;sfx('click');save();renderDeck();return}
- if(SAVE.custom.auto&&(a||r||l)){if(a){const d=C[a.dataset.add];sfx('click');return inspectCard(d,craftHTML(d))}return toast('Automatisch ist an – schalte es oben aus, um selbst zu wählen')}
- if(a){const v=a.dataset.add,d=C[v],bid=baseOf(v);if(!unl(d.bio))return toast(`Wird in Kapitel ${LOCKCH[d.bio]} freigeschaltet`);if(!owned(v)){sfx('click');return inspectCard(d,craftHTML(d))}
-  if(baseInDeck(bid)>=maxBase(bid))return toast(`Höchstens ${maxBase(bid)}× ${d.name} pro Deck`);if(inDeck(v)>=Math.min(owned(v),maxCopies(d)))return toast(`Du hast ${d.name}${d.rar>1?' ('+TIERN[d.rar]+')':''} nur ${owned(v)}×`);
-  if(customCount()>=20)return toast('Dein Deck ist voll (20 Karten)');SAVE.custom.cards[v]=inDeck(v)+1;sfx('click');save();renderDeck()}
- if(r){const id=r.dataset.rem;SAVE.custom.cards[id]=(SAVE.custom.cards[id]||1)-1;if(SAVE.custom.cards[id]<=0)delete SAVE.custom.cards[id];sfx('click');save();renderDeck()}
- if(t){DK.tab=t.dataset.tab;renderDeck()}
- const ow=e.target.closest('[data-own]');if(ow){DK.own=!DK.own;sfx('click');renderDeck()}
- const vw=e.target.closest('[data-view]');if(vw){DK.view=vw.dataset.view;sfx('click');renderDeck()}
- if(l){SAVE.custom.lead=l.dataset.lead;SAVE.custom.leadLock=true;sfx('click');save();renderDeck()}});
-$('#dkGrid').addEventListener('pointerdown',e=>{suppress=false;const el=e.target.closest('[data-add]');if(!el)return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>{suppress=true;const d=C[el.dataset.add];inspectCard(d,craftHTML(d))},460)});
-$('#dkGrid').addEventListener('pointermove',onMove);
-['pointerup','pointercancel'].forEach(t=>$('#dkGrid').addEventListener(t,()=>clearTimeout(lpT)));
+ const tabs=['alle',...ORDER.filter(b=>!DK.own||unl(b))];if(!tabs.includes(DK.tab))DK.tab='alle';const fc=filtCount();
+ $('#dkTabs').innerHTML=`<button class="fbtn ${DK.filt||fc?'on':''}" data-filt="1">Filter${fc?' · '+fc:''} ${DK.filt?'▴':'▾'}</button><button class="own ${DK.own?'on':''}" data-own="1">${DK.own?'✓ ':''}Nur meine</button>`+tabs.map(t=>`<button class="${DK.tab===t?'on':''}" data-tab="${t}">${t==='alle'?'Alle':BIO[t]}</button>`).join('');
+ const fsel=(k,arr)=>arr.map(([v,n])=>`<button class="${DK[k]===v?'on':''}" data-f="${k}" data-v="${v}">${n}</button>`).join('');
+ $('#dkFilt').innerHTML=`<input id="dkQ" type="search" placeholder="Suchen: Name oder Fähigkeit" value="${esc(DK.q)}" autocomplete="off"><div class="fr"><span>Kosten</span>${fsel('cost',COSTF)}</div><div class="fr"><span>Art</span>${fsel('type',TYPEF)}</div><div class="fr"><span>Stufe</span>${fsel('tier',TIERF)}</div>${fc?'<button class="freset" data-freset="1">Filter zurücksetzen</button>':''}`;
+ $('#dkFilt').classList.toggle('on',DK.filt);
+ renderDeckGrid();renderDeckList();
+ $('#dkAmber').innerHTML=`${ico('amber')}${SAVE.amber}`;$('#dkCount').textContent=`${customCount()}/20`;$('#dkCount').style.background=customOk()?'#2f6338':''}
+function renderDeckGrid(){const q=DK.q.trim().toLowerCase();const txt=d=>(d.name+' '+(d.txt||'')+' '+d.kw.map(k=>KW[k]?KW[k].n:'').join(' ')).toLowerCase().replace(/<[^>]+>/g,'');
+ const list=Object.values(C).filter(d=>!d.tok&&!d.base&&(DK.tab==='alle'||d.bio===DK.tab)&&(!DK.own||bestOwned(d.id))&&costOk(d)&&(DK.type==='all'||d.type===DK.type)&&(!q||txt(d).includes(q))).sort((a,b)=>ORDER.indexOf(a.bio)-ORDER.indexOf(b.bio)||a.cost-b.cost||a.name.localeCompare(b.name));
+ const g=$('#dkGrid');g.style.setProperty('--cw',deckCW()+'px');const cells=[];
+ for(const b of list){const lock=!unl(b.bio);const ow=lock?[]:tiersOf(b.id).filter(v=>owned(v));
+  if(!ow.length){if(DK.tier==='all'||+DK.tier===b.rar)cells.push({b,v:b.id,lock,miss:true});continue}
+  ow.forEach((v,k)=>{if(DK.tier==='all'||+DK.tier===C[v].rar)cells.push({b,v,lock:false,miss:false,top:k===ow.length-1})})}
+ g.innerHTML=(cells.length?'':`<div class="empty">${filtCount()?'Keine Karte passt zu deinen Filtern.':DK.own?'Hier hast du noch keine Karten. Tippe „Nur meine“ aus, um alle Karten zu sehen.':'Keine Karten.'}</div>`)+cells.map(({b,v,lock,miss,top})=>{const d=C[v];const n=inDeck(v);const o=Math.min(owned(v),maxCopies(d));const nc=lock?null:(miss||top)?nextCraft(b.id):null;
+  return `<button class="dk-cell ${miss&&!lock?'none':''} ${n?'indk':''}" data-add="${v}">${cardHTML(d,{cls:lock?'locked':''})}${!lock&&isNew(v)?'<span class="nw">NEU</span>':''}${lock?`<span class="lk">${ico('lock')} Kapitel ${LOCKCH[d.bio]}</span>`:`<span class="cnt ${n?'on':''}">${o?n+'/'+o:'fehlt'}</span>${nc?`<span class="cft t${C[nc].rar} ${SAVE.amber>=craftPrice(nc)?'ok':''}">${ico('amber')}${craftPrice(nc)}</span>`:''}`}</button>`}).join('')}
+function renderDeckList(){const ent=Object.entries(SAVE.custom.cards).filter(([,n])=>n>0).map(([id,n])=>[C[id],n]).filter(x=>x[0]).sort((a,b)=>a[0].cost-b[0].cost||a[0].name.localeCompare(b[0].name)||a[0].rar-b[0].rar);
+ $('#dkStats').innerHTML=statsHTML();
+ $('#dkList').innerHTML=ent.length?ent.map(([d,n])=>`<div class="dk-row b-${d.bio} t${d.rar}" data-open="${d.id}"><span class="c">${d.cost}</span>${pic(d.img,d.emo)}<span class="n">${d.name}${d.rar>1?`<small> · ${TIERN[d.rar]}</small>`:''}</span><span class="x">×${n}</span>${SAVE.custom.auto?'':`<button class="rm" data-rem="${d.id}" aria-label="Eine entfernen">−</button>`}</div>`).join(''):`<div class="empty">Tippe in der Sammlung eine Karte an und dann auf „Ins Deck“ – oder nutze Auffüllen. Ein Deck hat genau 20 Karten, höchstens 2 gleiche (legendäre nur 1).</div>`}
+/* Karten-Fenster */
+function openSheet(v){DK.sheet=v;if(SAVE.newc&&SAVE.newc[v]){delete SAVE.newc[v];save()}renderSheet();$('#ov-card').classList.add('on')}
+function closeSheet(){DK.sheet=null;$('#ov-card').classList.remove('on');if($('#s-deck').classList.contains('on'))renderDeck()}
+function renderSheet(){const v=DK.sheet;if(!v)return;const d=C[v];const bid=baseOf(v);const lock=!unl(d.bio);const dk=SAVE.custom;const o=owned(v),mx=maxCopies(d),n=inDeck(v);
+ const cw=Math.min(innerWidth*.62,innerHeight*.42/1.4,250);const kws=d.kw.filter(k=>KW[k]);const ts=tiersOf(bid);const i=ts.indexOf(v);const prev=i>0?ts[i-1]:null;
+ const canAdd=!lock&&!dk.auto&&o>n&&baseInDeck(bid)<maxBase(bid)&&customCount()<20;
+ const why=lock?`Wird in Kapitel ${LOCKCH[d.bio]} freigeschaltet`:dk.auto?'Auto ist an – dieses Deck wählt selbst':!o?'Noch nicht in deiner Sammlung':o<=n?`Du hast diese Stufe nur ${o}×`:baseInDeck(bid)>=maxBase(bid)?`Höchstens ${maxBase(bid)}× pro Deck`:customCount()>=20?'Deck ist voll (20 Karten)':'';
+ $('#cardBody').innerHTML=`<button class="xclose" data-close="1" aria-label="Schließen">✕</button>
+ <div class="cs-card" style="--cw:${cw}px">${cardHTML(d)}</div>
+ <div class="cs-side">
+  <div class="cs-tiers">${ts.map(t=>{const c=C[t];return `<button class="tchip t${c.rar} ${t===v?'on':''}" data-tier="${t}"><b>${TIERN[c.rar]}</b><small>${c.type==='ereignis'?'Kosten '+c.cost:c.type==='pflanze'?c.hp+' Leben':c.atk+'/'+c.hp} · ${owned(t)}×</small></button>`}).join('')}</div>
+  ${lock?'':`<div class="cs-deck"><span>Im Deck <b>${n}</b> · Besitz <b>${o}/${mx}</b></span><div class="cs-pm"><button class="btn sm ghost" data-out="${v}" ${!dk.auto&&n?'':'disabled'}>− Raus</button><button class="btn sm" data-in="${v}" ${canAdd?'':'disabled'}>+ Ins Deck</button></div>${why&&!canAdd?`<div class="hintsm">${why}</div>`:''}</div>
+  <div class="cs-acts">${o<mx?`<button class="btn sm" data-craft="${v}">Herstellen · ${ico('amber')}${CRAFT[d.rar]}</button>`:''}${o<mx&&prev&&owned(prev)?`<button class="btn sm alt" data-up="${v}">Aus ${TIERN[C[prev].rar]} aufwerten · ${ico('amber')}${CRAFT[d.rar]-CRAFT[C[prev].rar]}</button>`:''}${o>0?`<button class="btn sm ghost" data-sell="${v}">Verkaufen · +${SELL[d.rar]}</button>`:''}</div>
+  <div class="hintsm">Bernstein: ${SAVE.amber}</div>`}
+  <div class="kwl">${d.bonus?`<div><span class="kw">${ico('plus')}</span><span><b>${TIERN[d.rar]}:</b> ${d.bonus}</span></div>`:''}${kws.map(k=>`<div><span class="kw">${ico(KW[k].i)}</span><span><b>${KW[k].n}:</b> ${KW[k].d}</span></div>`).join('')}${d.bc?`<div><span class="kw">${ico('star')}</span><span><b>Auftauchen:</b> wirkt einmal, wenn die Karte ausgespielt wird.</span></div>`:''}${d.death?`<div><span class="kw">${ico('acorn')}</span><span>Hat einen Effekt, wenn es stirbt.</span></div>`:''}${d.start?`<div><span class="kw">${ico('sprout')}</span><span>Wirkt zu Beginn jedes eigenen Zuges.</span></div>`:''}</div>
+ </div>`}
+function sellOne(v){const d=C[v];if(!owned(v))return false;SAVE.coll[v]=owned(v)-1;if(!SAVE.coll[v])delete SAVE.coll[v];SAVE.amber+=SELL[d.rar];let hit=false;
+ for(const k of SAVE.decks){if(!k.auto&&k.cards[v]>owned(v)){k.cards[v]=owned(v);if(!k.cards[v])delete k.cards[v];hit=true}}return hit}
+$('#ov-card').addEventListener('click',e=>{const ov=$('#ov-card');if(e.target===ov||e.target.closest('[data-close]'))return closeSheet();const v=DK.sheet;if(!v)return;const d=C[v];
+ const tc=e.target.closest('[data-tier]');if(tc){sfx('click');openSheet(tc.dataset.tier);return}
+ if(e.target.closest('[data-in]')){const bid=baseOf(v);if(SAVE.custom.auto||owned(v)<=inDeck(v)||baseInDeck(bid)>=maxBase(bid)||customCount()>=20)return;SAVE.custom.cards[v]=inDeck(v)+1;sfx('click');save();renderSheet();return}
+ if(e.target.closest('[data-out]')){if(SAVE.custom.auto||!inDeck(v))return;SAVE.custom.cards[v]--;if(!SAVE.custom.cards[v])delete SAVE.custom.cards[v];sfx('click');save();renderSheet();return}
+ if(e.target.closest('[data-sell]')){const hit=sellOne(v);SAVE.decks.forEach(k=>{if(k.auto)autoFill(k)});save();sfx('click');toast(`${d.name}${d.rar>1?' ('+TIERN[d.rar]+')':''} verkauft · +${SELL[d.rar]} Bernstein${hit?' – fehlt jetzt in einem Deck':''}`);renderSheet();return}
+ if(e.target.closest('[data-up]')){const ts=tiersOf(baseOf(v));const prev=ts[ts.indexOf(v)-1];const cost=CRAFT[d.rar]-CRAFT[C[prev].rar];if(!owned(prev))return;if(SAVE.amber<cost)return toast(`Du brauchst ${cost} Bernstein (du hast ${SAVE.amber})`);
+  SAVE.amber-=cost;SAVE.coll[prev]=owned(prev)-1;if(!SAVE.coll[prev])delete SAVE.coll[prev];SAVE.coll[v]=owned(v)+1;markNew(v);save();upgradeAll();sfx('win');toast(`${d.name} auf ${TIERN[d.rar]} aufgewertet!`);renderSheet();return}
+ if(e.target.closest('[data-craft]')){const cost=CRAFT[d.rar];if(SAVE.amber<cost)return toast(`Du brauchst ${cost} Bernstein (du hast ${SAVE.amber})`);SAVE.amber-=cost;SAVE.coll[v]=owned(v)+1;markNew(v);save();upgradeAll();sfx('win');toast(`${d.name} (${TIERN[d.rar]}) hergestellt!`);renderSheet();return}});
+/* Auswahl-Fenster (Deck, Anführer, Sammlung) */
+function openPick(html){$('#pickBody').innerHTML=`<button class="xclose" data-close="1" aria-label="Schließen">✕</button>`+html;$('#ov-pick').classList.add('on')}
+function closePick(){$('#ov-pick').classList.remove('on');renderDeck()}
+function deckPickHTML(){return `<h3>Deck wählen</h3>${SAVE.decks.map((k,i)=>{const L=LEAD[k.lead]||LEAD.wald;return `<button class="pkrow ${SAVE.dk===i?'cur':''}" data-pdeck="${i}">${pic(L.img,L.emo)}<span class="pt"><b>${esc(k.name)}</b><small>${k.auto?'Automatisch · beste Karten':customCount(k)+'/20 Karten'}${customOk(k)?' · spielbereit':''}</small></span></button>`}).join('')}
+ <div class="rename"><input id="dkName" maxlength="20" value="${esc(SAVE.custom.name)}" placeholder="Name für ${esc(SAVE.custom.name)}"><button class="btn sm" data-rename="1">Umbenennen</button></div>`}
+function leadPickHTML(){const L=Object.keys(LEAD).filter(unl);return `<h3>Anführer wählen</h3>${L.map(b=>`<button class="pkrow ${SAVE.custom.lead===b?'cur':''}" data-plead="${b}">${pic(LEAD[b].img,LEAD[b].emo)}<span class="pt"><b>${esc(LEAD[b].name)} · ${POW[LEAD[b].pow].n}</b><small>${POW[LEAD[b].pow].txt||''} (${POW[LEAD[b].pow].cost} Nahrung)</small></span></button>`).join('')}`}
+function surplus(){const out={};for(const b of Object.values(C).filter(d=>!d.tok&&!d.base)){const ts=tiersOf(b.id).slice().reverse();let keep=maxBase(b.id);
+  for(const v of ts){const o=owned(v);if(!o)continue;const used=Math.max(0,...SAVE.decks.filter(k=>!k.auto).map(k=>k.cards[v]||0));const k=Math.min(o,Math.max(used,Math.min(keep,maxCopies(C[v]))));keep=Math.max(0,keep-k);if(o>k)out[v]=o-k}}return out}
+function infoHTML(){const tc={1:0,2:0,3:0,4:0};let tot=0;const kinds=new Set();for(const[id,n]of Object.entries(SAVE.coll)){const d=C[id];if(!d||d.tok||!n)continue;tot+=n;tc[d.rar]+=n;kinds.add(baseOf(id))}
+ const sp=surplus();const ent=Object.entries(sp);const val=ent.reduce((a,[v,n])=>a+SELL[C[v].rar]*n,0);
+ return `<h3>Deine Sammlung</h3><div class="sumbig"><b>${tot}</b> Karten · <b>${kinds.size}</b> verschiedene</div>
+ <div class="tierrow">${[1,2,3,4].map(t=>`<span class="tg t${t}">${TIERN[t]}<b>${tc[t]}</b></span>`).join('')}</div>
+ <div class="hintsm">Bernstein: ${SAVE.amber}. Doppelte aus Paketen geben 5/12/30/80, Verkaufen die Hälfte.</div>
+ <h3>Überflüssige verkaufen</h3>${ent.length?`<div class="hintsm">Diese Karten braucht keins deiner Decks: Von jeder Karte behältst du die 2 besten Exemplare (legendäre 1) und alles, was in deinen Decks steckt.</div>
+ <div class="splist">${ent.sort((a,b)=>C[b[0]].rar-C[a[0]].rar).map(([v,n])=>`<div><span class="tg t${C[v].rar}">${TIERN[C[v].rar]}</span> ${C[v].name} ×${n}<b>+${SELL[C[v].rar]*n}</b></div>`).join('')}</div>
+ <button class="btn" data-sellall="1">Alle verkaufen · +${val} Bernstein</button>`:'<div class="hintsm">Nichts Überflüssiges – jede Karte kann noch in ein Deck.</div>'}`}
+$('#ov-pick').addEventListener('click',e=>{const ov=$('#ov-pick');if(e.target===ov||e.target.closest('[data-close]'))return closePick();
+ const pd=e.target.closest('[data-pdeck]');if(pd){SAVE.dk=+pd.dataset.pdeck;sfx('click');save();return closePick()}
+ const pl=e.target.closest('[data-plead]');if(pl){SAVE.custom.lead=pl.dataset.plead;SAVE.custom.leadLock=true;if(SAVE.custom.auto)autoFill(SAVE.custom);sfx('click');save();return closePick()}
+ if(e.target.closest('[data-rename]')){const n=($('#dkName').value||'').trim().slice(0,20);if(!n)return toast('Bitte einen Namen eingeben');SAVE.custom.name=n;sfx('click');save();toast('Deck umbenannt');return closePick()}
+ if(e.target.closest('[data-sellall]')){const sp=surplus();let am=0,cnt=0;for(const[v,n]of Object.entries(sp)){for(let j=0;j<n;j++){sellOne(v);am+=SELL[C[v].rar];cnt++}}SAVE.decks.forEach(k=>{if(k.auto)autoFill(k)});save();sfx('win');toast(`${cnt} Karten verkauft · +${am} Bernstein`);openPick(infoHTML())}});
+$('#ov-pick').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dkName')$('[data-rename]').click()});
+/* Deckbau-Bildschirm */
+$('#s-deck').addEventListener('click',e=>{
+ if(e.target.closest('#dkPickDeck')){sfx('click');return openPick(deckPickHTML())}
+ if(e.target.closest('#dkPickLead')){sfx('click');return openPick(leadPickHTML())}
+ if(e.target.closest('#dkInfo')){sfx('click');return openPick(infoHTML())}
+ if(e.target.closest('#dkAutoT')){const d=SAVE.custom;d.auto=!d.auto;sfx('click');if(d.auto){autoFill(d);toast(`${d.name} stellt sich jetzt automatisch aus deinen besten Karten zusammen`)}else toast(`${d.name}: Du wählst die Karten jetzt selbst`);save();return renderDeck()}
+ const rm=e.target.closest('[data-rem]');if(rm){if(SAVE.custom.auto)return;const id=rm.dataset.rem;SAVE.custom.cards[id]=(SAVE.custom.cards[id]||1)-1;if(SAVE.custom.cards[id]<=0)delete SAVE.custom.cards[id];sfx('click');save();return renderDeck()}
+ const op=e.target.closest('[data-open]');if(op){sfx('click');return openSheet(op.dataset.open)}
+ const a=e.target.closest('[data-add]');if(a){const d=C[a.dataset.add];if(!unl(d.bio))return toast(`Wird in Kapitel ${LOCKCH[d.bio]} freigeschaltet`);sfx('click');return openSheet(a.dataset.add)}
+ const t=e.target.closest('[data-tab]');if(t){DK.tab=t.dataset.tab;sfx('click');return renderDeck()}
+ if(e.target.closest('[data-own]')){DK.own=!DK.own;sfx('click');return renderDeck()}
+ if(e.target.closest('[data-filt]')){DK.filt=!DK.filt;sfx('click');return renderDeck()}
+ const f=e.target.closest('[data-f]');if(f){DK[f.dataset.f]=f.dataset.v;sfx('click');return renderDeck()}
+ if(e.target.closest('[data-freset]')){Object.assign(DK,{cost:'all',type:'all',tier:'all',q:''});sfx('click');return renderDeck()}
+ const vw=e.target.closest('[data-view]');if(vw){DK.view=vw.dataset.view;sfx('click');return renderDeck()}});
+$('#s-deck').addEventListener('input',e=>{if(e.target.id==='dkQ'){DK.q=e.target.value;renderDeckGrid();const fb=$('[data-filt]');if(fb)fb.textContent=`Filter${filtCount()?' · '+filtCount():''} ${DK.filt?'▴':'▾'}`}});
 $('#dkClear').onclick=()=>{SAVE.custom.cards={};save();renderDeck()};
-$('#dkSlots').addEventListener('click',e=>{const sl=e.target.closest('[data-slot]');if(sl){SAVE.dk=+sl.dataset.slot;sfx('click');save();renderDeck();return}
- if(e.target.closest('#dkAutoT')){const d=SAVE.custom;d.auto=!d.auto;sfx('click');if(d.auto){autoFill(d);toast(`${d.name} stellt sich jetzt automatisch aus deinen besten Karten zusammen`)}else toast(`${d.name}: Du wählst die Karten jetzt selbst`);save();renderDeck()}});
 $('#dkAuto').onclick=()=>{const dk=SAVE.custom;const pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio));const cand=[];
  for(const b of pool){for(const v of tiersOf(b.id).slice().reverse()){for(let j=0;j<Math.min(owned(v),maxCopies(C[v]));j++)cand.push(C[v])}}
  cand.sort((a,b)=>cardScore(b)-cardScore(a));let added=0;
@@ -1666,7 +1790,7 @@ function customOk(dk=SAVE.custom){if(customCount(dk)!==20)return false;const per
 function rollRar(w){let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<4;i++){r-=w[i];if(r<0)return i+1}return 1}
 function rollPack(){const pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio));const res=[];
  for(let s=0;s<3;s++){const rar=rollRar(s<2?[80,16,3.5,.5]:[0,84,13.5,2.5]);const same=pool.filter(d=>d.rar===rar),low=pool.filter(d=>d.rar<rar);
-  const d=low.length&&(!same.length||Math.random()<.6)?C[rnd(low).id+'@'+rar]:rnd(same.length?same:pool.filter(x=>x.rar===1));const have=owned(d.id);let amber=0;if(have>=maxCopies(d)){amber=DUP[d.rar];SAVE.amber+=amber}else SAVE.coll[d.id]=have+1;res.push({d,amber,neu:have===0})}
+  const d=low.length&&(!same.length||Math.random()<.6)?C[rnd(low).id+'@'+rar]:rnd(same.length?same:pool.filter(x=>x.rar===1));const have=owned(d.id);let amber=0;if(have>=maxCopies(d)){amber=DUP[d.rar];SAVE.amber+=amber}else{SAVE.coll[d.id]=have+1;markNew(d.id)}res.push({d,amber,neu:have===0})}
  save();return res}
 function packOverlay(res,title){return new Promise(done=>{const ov=$('#ov-pack');const cw=Math.min((innerWidth-70)/3.2,innerHeight*.5/1.4,190);
  $('#packTitle').textContent=title;const open=new Set();
@@ -1742,7 +1866,7 @@ function craftHTML(d){if(!unl(d.bio)||d.tok)return'';const bid=d.base||d.id;
  return `<div class="craft"><div>Bernstein: <b>${SAVE.amber}</b> · Stufen dieser Karte:</div>${tiersOf(bid).map((v,i,arr)=>{const c=C[v],o=owned(v),mx=maxCopies(c);return `<div class="ct"><span class="tg t${c.rar}">${TIERN[c.rar]}</span><span>${c.type==='ereignis'?'Kosten '+c.cost:c.type==='pflanze'?c.hp+' Leben':c.atk+'/'+c.hp} · Besitz ${o}/${mx}</span>${o<mx?`<button class="btn sm" data-craft="${v}">Herstellen · ${CRAFT[c.rar]}</button>`:''}${o<mx&&i>0&&owned(arr[i-1])?`<button class="btn sm alt" data-up="${v}">Aufwerten · ${CRAFT[c.rar]-CRAFT[C[arr[i-1]].rar]}</button>`:''}${o>0?`<button class="btn sm ghost" data-sell="${v}">Verkaufen · +${SELL[c.rar]}</button>`:''}</div>`}).join('')}<div class="hintsm">Aufwerten macht aus einer Karte der Stufe darunter diese Stufe. Verkaufen gibt die Hälfte des Bernsteins einer doppelt gezogenen Karte.</div></div>`}
 $('#tut').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!G||!G.tut)return;sfx('click');if(b.dataset.t==='next'){G.tut.i++;tutAdvance()}else{G.tut=null;SAVE.tutDone=true;save();tutShow();render()}});
 addEventListener('resize',()=>{layout();fxResize()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov.on').forEach(o=>{if(o.id==='ov-insp'||o.id==='ov-menu')o.classList.remove('on')});if(G&&UI.sel){clearSel();render()}}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov.on').forEach(o=>{if(o.id==='ov-insp'||o.id==='ov-menu')o.classList.remove('on');if(o.id==='ov-card')closeSheet();if(o.id==='ov-pick')closePick()});if(G&&UI.sel){clearSel();render()}}});
 ART.forEach(a=>{const i=new Image();i.src=`img/${a}.webp`});
 buildTitle();buildRules();renderTitle();layout();fxResize();
 if(window.requestAnimationFrame)requestAnimationFrame(fxLoop);
