@@ -355,7 +355,8 @@ body:not(.side) .z-ehero .hinfo{padding-left:46px}
 @media (orientation:portrait) and (max-width:760px){
  #s-deck .dkseg{display:flex}
  #s-deck .dk-body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important}
- #s-deck.v-grid .dk-rows,#s-deck.v-grid .leadsel{display:none}
+ #s-deck.v-grid .dk-rows{display:none}
+ #s-deck .leadsel{padding-bottom:4px}
  #s-deck.v-list .dk-grid,#s-deck.v-list .tabs{display:none}
  #s-deck.v-list .dk-body{grid-template-rows:minmax(0,1fr)!important}
  #s-deck.v-grid .dk-list{background:none;padding:0}
@@ -1550,7 +1551,7 @@ function autoFill(dk){const pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl
  cand.forEach((v,i)=>{if(pick.length<20&&!used.has(i)){pick.push(v);used.add(i)}});
  const cards={};pick.forEach(v=>cards[v.id]=(cards[v.id]||0)+1);
  const bs={};pick.forEach(v=>{if(v.bio!=='natur')bs[v.bio]=(bs[v.bio]||0)+cardScore(v)});const L=Object.keys(LEAD).filter(unl);const lead=L.slice().sort((a,b)=>(bs[b]||0)-(bs[a]||0))[0]||'wald';
- const ch=JSON.stringify(cards)!==JSON.stringify(dk.cards)||dk.lead!==lead;dk.cards=cards;dk.lead=lead;return ch}
+ const nl=dk.leadLock&&LEAD[dk.lead]&&unl(dk.lead)?dk.lead:lead;const ch=JSON.stringify(cards)!==JSON.stringify(dk.cards)||dk.lead!==nl;dk.cards=cards;dk.lead=nl;return ch}
 function upgradeAll(){let ups=[];SAVE.decks.forEach(d=>{ups=ups.concat(upgradeDeck(d))});return ups}
 function upgradeDeck(dk=SAVE.custom){if(dk.auto){if(autoFill(dk))save();return[]}const per={};for(const[id,n]of Object.entries(dk.cards)){if(!C[id])continue;const b=baseOf(id);per[b]=(per[b]||0)+n}
  const old=JSON.stringify(dk.cards);const ups=[];const nw={};
@@ -1581,13 +1582,14 @@ function renderDeck(){upgradeDeck();
   $('#dkSum').innerHTML=`<b>Sammlung: ${tot} Karten</b> · ${kinds.size} verschiedene <span class="tiers"><i class="t1">${tc[1]}</i><i class="t2">${tc[2]}</i><i class="t3">${tc[3]}</i><i class="t4">${tc[4]}</i></span>${SAVE.custom.auto?'<div class="autonote">Automatisch an: Dieses Deck nimmt immer deine besten Karten.</div>':''}`}$('#dkCount').style.background=customOk()?'#2f6338':''}
 $('#s-deck').addEventListener('click',e=>{if(suppress){suppress=false;return}
  const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rem]'),t=e.target.closest('[data-tab]'),l=e.target.closest('[data-lead]');
+ if(l&&SAVE.custom.auto){SAVE.custom.lead=l.dataset.lead;SAVE.custom.leadLock=true;sfx('click');save();renderDeck();return}
  if(SAVE.custom.auto&&(a||r||l)){if(a){const bid=a.dataset.add;const d=C[bestOwned(bid)||bid];sfx('click');return inspectCard(d,craftHTML(d))}return toast('Automatisch ist an – schalte es oben aus, um selbst zu wählen')}
  if(a){const bid=a.dataset.add,b=C[bid];if(!unl(b.bio))return toast(`Wird in Kapitel ${LOCKCH[b.bio]} freigeschaltet`);const best=bestOwned(bid);if(!best){sfx('click');return inspectCard(b,craftHTML(b))}if(baseInDeck(bid)>=maxBase(bid))return toast(`Höchstens ${maxBase(bid)}× pro Deck`);const v=nextAdd(bid);if(!v){sfx('click');return inspectCard(C[best],craftHTML(C[best]))}if(customCount()>=20)return toast('Dein Deck ist voll (20 Karten)');SAVE.custom.cards[v]=inDeck(v)+1;sfx('click');save();renderDeck()}
  if(r){const id=r.dataset.rem;SAVE.custom.cards[id]=(SAVE.custom.cards[id]||1)-1;if(SAVE.custom.cards[id]<=0)delete SAVE.custom.cards[id];sfx('click');save();renderDeck()}
  if(t){DK.tab=t.dataset.tab;renderDeck()}
  const ow=e.target.closest('[data-own]');if(ow){DK.own=!DK.own;sfx('click');renderDeck()}
  const vw=e.target.closest('[data-view]');if(vw){DK.view=vw.dataset.view;sfx('click');renderDeck()}
- if(l){SAVE.custom.lead=l.dataset.lead;save();renderDeck()}});
+ if(l){SAVE.custom.lead=l.dataset.lead;SAVE.custom.leadLock=true;sfx('click');save();renderDeck()}});
 $('#dkGrid').addEventListener('pointerdown',e=>{suppress=false;const el=e.target.closest('[data-add]');if(!el)return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>{suppress=true;const bid=el.dataset.add;const d=C[bestOwned(bid)||bid];inspectCard(d,craftHTML(d))},460)});
 $('#dkGrid').addEventListener('pointermove',onMove);
 ['pointerup','pointercancel'].forEach(t=>$('#dkGrid').addEventListener(t,()=>clearTimeout(lpT)));
