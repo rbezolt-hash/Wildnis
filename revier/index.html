@@ -826,7 +826,7 @@ T('w_leitwolf','Leitwolf','🐺','wald',5,4,4,'rudel',{txt:'<b>Auftauchen:</b> R
 T('w_ursa','Bärin Ursa','🐻','wald',7,6,8,'waechter',{txt:'<b>Auftauchen:</b> Dein Revier erhält 5 Leben zurück.',bc:{f:p=>heal(p,5)}},4);
 P('w_eiche','Alte Eiche','🌳','wald',2,5,'waechter',{txt:'<b>Zugbeginn:</b> Erhält +1 Leben.',start:(p,m)=>buff(m,0,1)},2);
 P('w_beere','Heidelbeerstrauch','🫐','wald',2,3,'',{txt:'<b>Zugbeginn:</b> Dein Revier erhält 2 Leben zurück.',start:p=>heal(p,2)});
-P('w_pilz','Fliegenpilz','🍄','wald',1,2,'',{txt:'<b>Sporen:</b> Stirbt er, erleiden alle gegnerischen Tiere 1 Schaden.',death:p=>foe(p).board.forEach(m=>dmg(m,1))});
+P('w_pilz','Fliegenpilz','🍄','wald',2,2,'waechter',{txt:'<b>Sporen:</b> Stirbt er, erleiden alle gegnerischen Tiere 1 Schaden.',death:p=>foe(p).board.forEach(m=>dmg(m,1))});
 // Herbeigerufene Tiere
 T('t_hase','Feldhase','🐇','wald',1,1,1,'flink',{tok:1});
 T('t_welpe','Wolfswelpe','🐺','wald',1,1,1,'rudel',{tok:1});
