@@ -107,7 +107,8 @@ h3.sec{font-size:22px;margin:6px 0 0}
 
 /* Biome */
 .b-wald{--f1:#5c9852;--f2:#22462a}.b-savanne{--f1:#d58f3c;--f2:#7a4416}.b-ozean{--f1:#3190c2;--f2:#123f63}
-.b-arktis{--f1:#a9d6ef;--f2:#4a7a9f}.b-wueste{--f1:#e2b266;--f2:#8a5a26}.b-natur{--f1:#8d91ab;--f2:#3c4058}
+.b-arktis{--f1:#a9d6ef;--f2:#4a7a9f}.b-wueste{--f1:#e2b266;--f2:#8a5a26}
+.chs .act{grid-column:1/-1;margin:10px 2px 0;font-size:18px;color:#f4e3b0}.chs .act small{font-size:13px;opacity:.7;font-weight:400}.b-gebirge{--f1:#8a9aa8;--f2:#323f4a}.b-natur{--f1:#8d91ab;--f2:#3c4058}
 
 /* Karte */
 .card{--u:calc(var(--cw)/10);font-size:var(--u);width:10em;height:14em;position:relative;border-radius:.9em;padding:.4em;display:flex;flex-direction:column;background:linear-gradient(155deg,var(--f1),var(--f2));box-shadow:0 .25em .7em #000a,inset 0 0 0 .12em #ffffff38;color:var(--ink);flex:none;text-align:left}
@@ -213,7 +214,7 @@ body:not(.side) .z-ehero .hinfo{padding-left:46px}
 .power.sel{box-shadow:0 0 0 .25em #ffe27a,0 0 1.2em #ffd23a}
 .power.small{width:5em;height:5em}
 .ehand{display:flex;align-items:center}
-.cbk{display:block;width:calc(var(--hs)*.26);height:calc(var(--hs)*.37);border-radius:4px;margin-left:calc(var(--hs)*-.15);background:repeating-linear-gradient(45deg,#3b5e3a 0 3px,#2c4a2d 3px 6px);box-shadow:0 0 0 1.5px #a87a22,0 2px 4px #0008}
+.cbk{display:block;width:calc(var(--hs)*.26);height:calc(var(--hs)*.37);border-radius:4px;margin-left:calc(var(--hs)*-.15);background:repeating-linear-gradient(45deg,var(--bk-a,#3b5e3a) 0 3px,var(--bk-b,#2c4a2d) 3px 6px);box-shadow:0 0 0 1.5px var(--bk-e,#a87a22),0 2px 4px #0008}
 .cbk:first-child{margin-left:0}
 .board{display:flex;align-items:center;justify-content:center;gap:calc(var(--mw)*.12);position:relative;min-height:calc(var(--mw)*1.45);padding:calc(var(--mw)*.14) 0}
 .board::before{content:"";position:absolute;inset:3% 1%;border-radius:40px;background:radial-gradient(ellipse at center,#ffffff10,#0000 70%);pointer-events:none;transition:box-shadow .2s}
@@ -427,7 +428,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 /* Pakete */
 .prow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .pslot{position:relative;width:var(--cw);height:calc(var(--cw)*1.4);border-radius:12px}
-.pback{position:absolute;inset:0;border-radius:12px;background:radial-gradient(circle at 50% 50%,#46a332 0 16%,#0000 17%),repeating-linear-gradient(45deg,#3b5e3a 0 6px,#2c4a2d 6px 12px);box-shadow:0 0 0 3px #a87a22,0 10px 24px #000b;animation:wob 1.6s ease-in-out infinite}
+.pback{position:absolute;inset:0;border-radius:12px;background:radial-gradient(circle at 50% 50%,#46a332 0 16%,#0000 17%),repeating-linear-gradient(45deg,var(--bk-a,#3b5e3a) 0 6px,var(--bk-b,#2c4a2d) 6px 12px);box-shadow:0 0 0 3px var(--bk-e,#a87a22),0 10px 24px #000b;animation:wob 1.6s ease-in-out infinite}
 .pslot.r2 .pback{box-shadow:0 0 0 3px #4fb4ff,0 0 26px #4fb4ff,0 10px 24px #000b}
 .pslot.r3 .pback{box-shadow:0 0 0 3px #b874ff,0 0 30px #b874ff,0 10px 24px #000b}
 .pslot.r4 .pback{box-shadow:0 0 0 3px #ffe57a,0 0 40px #ffd23a,0 10px 24px #000b}
@@ -515,6 +516,44 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
  #s-deck .dk-stats{display:none}#s-deck.v-list .dk-stats{display:block}
  .csheet{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.cs-card{--cw:min(52vw,190px)!important}.cs-side{width:100%;min-width:0;flex:none}
 }
+
+#seasonBg::after{content:"";position:absolute;inset:0;background:var(--board-tint,transparent);pointer-events:none}
+.mlist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));padding:6px 0 20px}
+.mtile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(#ffffff14,#ffffff08);border:1px solid #ffffff1c;text-align:left;color:inherit;position:relative}
+.mtile .mi{font-size:34px;width:48px;text-align:center}.mtile .mt{display:flex;flex-direction:column;gap:2px}.mtile b{font-size:17px}.mtile small{opacity:.8;font-size:13px}
+.mbadge{position:absolute;right:10px;top:10px;background:#e3423a;color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px}.mbadge.ok{background:#3a9a46}
+.modeinfo{background:#0004;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;margin:8px 0}.modeinfo.daily{display:flex;gap:12px;align-items:center}.modeinfo .mi2{width:56px;height:56px;flex:none;font-size:40px}
+.foot2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.offer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}.ofc{padding:0;background:none;transition:transform .15s}.ofc:active{transform:scale(.96)}
+.leadpick{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.lp{position:relative;overflow:hidden;border-radius:16px;min-height:96px;display:flex;align-items:center;gap:10px;padding:10px;color:#fff;text-align:left}.lp .bgs{position:absolute;inset:0;width:100%;height:100%}.lp .shade{position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0002)}
+.lp .fe{position:relative;width:76px;height:76px;font-size:54px;object-fit:contain}.lp .ct{position:relative;display:flex;flex-direction:column}.lp b{font-size:18px}.lp small{opacity:.9}
+.arscore{display:flex;gap:30px;justify-content:center;align-items:center;margin:10px 0}.arscore>div{display:flex;flex-direction:column;align-items:center}.arscore b{font-size:42px;color:#ffe08a}
+.hrow{display:flex;gap:2px}.ptabs button{font-size:14px;padding-left:6px;padding-right:6px}
+.hearts i{font-style:normal;font-size:30px;color:#e3423a;margin:0 2px}.hearts i.lost{color:#ffffff30}
+.dkpeek{margin:10px 0;background:#0003;border-radius:12px;padding:8px}.dkpeek summary{cursor:pointer;font-weight:700;padding:4px}.dkpeek .dk-row{margin-top:4px}
+.exmap{display:flex;align-items:center;justify-content:center;margin:12px 0 6px}.exmap>i{flex:1;max-width:26px;height:3px;background:#ffffff30}
+.exn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#0005;border:2px solid #ffffff30;font-size:18px}.exn.done{background:#3a9a46;border-color:#7fd88a}.exn.cur{border-color:var(--gold);box-shadow:0 0 12px #e9c46a99}
+.exhp{display:flex;gap:16px;justify-content:center;font-weight:700;margin-bottom:6px}
+.exch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:10px}.exch button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:14px;background:#ffffff12;color:inherit;font-size:26px}.exch b{font-size:15px}.exch small{font-size:12px;opacity:.8}
+.exlist{display:flex;flex-direction:column;gap:4px}.exlist .tn.t2{color:#7cc6ff}.exlist .tn.t3{color:#cfa1ff}.exlist .tn.t4{color:#ffe57a}
+.ptabs{margin:4px 0 8px}
+.qcard{background:#ffffff10;border-radius:14px;padding:10px 12px;margin:8px 0}.qcard.done{box-shadow:0 0 0 2px #7fd88a}.qt{font-weight:700;margin-bottom:6px}
+.qbar{position:relative;height:16px;border-radius:999px;background:#0005;overflow:hidden}.qbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3a9a46,#8be07a)}.qbar span{position:relative;display:block;text-align:center;font-size:11px;line-height:16px;font-weight:800}
+.qr{display:flex;align-items:center;gap:6px;margin-top:8px;font-weight:800;color:#f6c75a}.qr svg{width:15px;height:15px;fill:#f6a62a}.qr .btn{margin-left:auto}
+.achs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.ach{display:flex;gap:10px;align-items:center;background:#ffffff0c;border-radius:12px;padding:8px 10px;opacity:.6}.ach.ok{opacity:1;background:#e9c46a1c}
+.ach .am{font-size:28px}.ach b{display:block}.ach small{display:block;font-size:12.5px;opacity:.85}.ach .rw{color:#f6c75a}.ach .rw svg{width:12px;height:12px;fill:#f6a62a;vertical-align:-1px}
+.albrow{position:relative;overflow:hidden;width:100%;border-radius:14px;min-height:70px;margin:6px 0;color:#fff;text-align:left;display:flex;align-items:center;padding:10px 14px}.albrow .bgs{position:absolute;inset:0;width:100%;height:100%}.albrow .shade{position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0003)}
+.albrow .at{position:relative;flex:1;display:flex;flex-direction:column;gap:4px}.albrow b{font-size:17px}.albrow small{opacity:.9}
+.cosg{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}.cos{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:12px;background:#ffffff0c;border:2px solid transparent;color:inherit;width:96px}.cos.on{border-color:var(--gold)}.cos.lock{opacity:.5}.cos small{font-size:11.5px;text-align:center}
+.cbkp{display:block;width:46px;height:64px;border-radius:6px;background:radial-gradient(circle at 50% 50%,#ffffff33 0 14%,#0000 15%),repeating-linear-gradient(45deg,var(--bk-a) 0 5px,var(--bk-b) 5px 10px);box-shadow:0 0 0 2px var(--bk-e)}
+.bdp{display:block;width:72px;height:50px;border-radius:8px;background:var(--tint),linear-gradient(#7fb6d6,#5c9852 70%,#3f6b3a)}
+.tsheet h2{margin:0 0 6px;text-align:center}.trow{display:flex;gap:8px;justify-content:center;align-items:center}.trow h3{font-size:14px;text-align:center;margin:0 0 4px;opacity:.85}.tarrow{font-size:28px;opacity:.7}
+.tslot{min-height:168px;display:grid;place-items:center}.tslot.empty{width:120px;border:2px dashed #ffffff33;border-radius:12px;font-size:12px;text-align:center;padding:8px;opacity:.75}
+.tstat{text-align:center;font-weight:700;color:#ffe9a8;min-height:20px}.tq{width:100%;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid #ffffff33;background:#0005;color:#fff;margin:4px 0}
+.tlist{display:flex;flex-direction:column;gap:4px;max-height:34vh;overflow-y:auto}.tlist .dk-row.sel{outline:3px solid var(--gold)}
+.tsheet .btn[disabled]{opacity:.4;pointer-events:none}
+.dk-grid .empty{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -525,6 +564,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 <linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd896"/><stop offset=".8" stop-color="#ef8f4e"/></linearGradient>
 <linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdcef"/><stop offset=".55" stop-color="#13598a"/><stop offset="1" stop-color="#082f50"/></linearGradient>
 <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102a4a"/><stop offset=".55" stop-color="#3f7fb0"/><stop offset="1" stop-color="#d6ecf7"/></linearGradient>
+<linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6ec"/><stop offset=".75" stop-color="#eef3f6"/></linearGradient>
 <linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cc"/><stop offset=".8" stop-color="#f2a860"/></linearGradient>
 <linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4566"/><stop offset=".6" stop-color="#8d8fb0"/><stop offset="1" stop-color="#f0c88e"/></linearGradient>
 <symbol id="bg-wald" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
@@ -563,6 +603,13 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 <path d="M0 44 Q20 34 45 42 T100 38 V70H0Z" fill="#eaab60"/><path d="M0 54 Q35 44 70 54 T100 52 V70H0Z" fill="#d08544"/>
 <g fill="#4f6d35"><rect x="78" y="34" width="5" height="20" rx="2.5"/><path d="M78 44 h-3 a2 2 0 0 1 -2 -2 v-5 a1.4 1.4 0 0 1 2.8 0 v4 h2.2Z"/><path d="M83 41 h2.2 v-6 a1.4 1.4 0 0 1 2.8 0 v6 a3 3 0 0 1 -3 3 h-2Z"/></g>
 <path d="M0 63 Q40 58 100 64 V70H0Z" fill="#a9632d"/>
+</symbol>
+<symbol id="bg-gebirge" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
+<rect width="100" height="70" fill="url(#gG)"/><circle cx="80" cy="14" r="7" fill="#fffdf2" opacity=".85"/>
+<path d="M-5 56 L22 18 L34 34 L48 14 L66 40 L78 26 L105 58 V70H-5Z" fill="#8797a6"/>
+<path d="M22 18 L28 27 L24 25 L19 29Z M48 14 L55 24 L50 22 L45 26 L43 21Z M78 26 L84 34 L80 33 L75 36Z" fill="#fff"/>
+<path d="M-5 60 Q25 46 52 56 T105 52 V70H-5Z" fill="#5d7a5a"/><path d="M-5 66 Q40 58 105 66 V70H-5Z" fill="#3f5a3f"/>
+<g fill="#2f4a35"><path d="M12 58 l3 -9 l3 9z"/><path d="M17 60 l2.5 -7 l2.5 7z"/><path d="M84 58 l3 -9 l3 9z"/></g>
 </symbol>
 <symbol id="bg-natur" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
 <rect width="100" height="70" fill="url(#gN)"/>
@@ -604,15 +651,39 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
  <div class="menu">
   <button class="btn" data-go="resume" id="resumeBtn" style="display:none">Partie fortsetzen</button>
   <button class="btn" data-go="story">Story</button>
-  <button class="btn alt" data-go="tut">Tutorial</button>
-  <button class="btn alt" data-go="free">Freies Spiel</button>
-  <button class="btn alt" data-go="net">2 Spieler</button>
+  <button class="btn alt" data-go="modes">Spielmodi</button>
   <button class="btn ghost" data-go="deck" id="goDeck">Meine Decks</button>
+  <button class="btn ghost" data-go="prog" id="goProg">Fortschritt</button>
   <button class="btn ghost" data-go="rules">Anleitung</button>
   <button class="btn ghost" data-go="opts">Optionen</button>
  </div>
 </section>
 
+<section id="s-modes" class="scr panel">
+ <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
+ <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Spielmodi</h2></header>
+ <div class="scroll-y"><div class="mlist" id="modeList"></div></div>
+ </div>
+</section>
+<section id="s-arena" class="scr panel">
+ <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
+ <header class="bar"><button class="bk" data-tomodes aria-label="Zurück">‹</button><h2>Arena</h2></header>
+ <div class="scroll-y" id="arenaBody"></div>
+ </div>
+</section>
+<section id="s-exp" class="scr panel">
+ <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
+ <header class="bar"><button class="bk" data-tomodes aria-label="Zurück">‹</button><h2>Expedition</h2></header>
+ <div class="scroll-y" id="expBody"></div>
+ </div>
+</section>
+<section id="s-prog" class="scr panel">
+ <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
+ <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Fortschritt</h2></header>
+ <div class="seg ptabs" id="prgTabs"></div>
+ <div class="scroll-y" id="prgBody"></div>
+ </div>
+</section>
 <section id="s-story" class="scr panel">
  <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
  <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Die Reise zur Quelle</h2><span class="pill" id="storyProg"></span></header>
@@ -624,6 +695,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
  <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
  <header class="bar"><button class="bk" id="setupBack" aria-label="Zurück">‹</button><h2 id="setupTitle">Freies Spiel</h2></header>
  <div class="scroll-y">
+  <div class="modeinfo daily" id="setupInfo" style="display:none"></div>
   <h3 class="sec">Dein Deck</h3><div class="tiles" id="myDecks"></div>
   <div id="foeSec"><h3 class="sec">Gegner</h3><div class="tiles" id="foeDecks"></div>
   <h3 class="sec">Schwierigkeit</h3><div class="seg" id="diffSeg"><button data-d="easy">Leicht</button><button data-d="normal">Normal</button><button data-d="hard">Schwer</button></div></div>
@@ -658,8 +730,12 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
   <h3>Story</h3><p>Sieben Kapitel führen dich durch Wald, Savanne, Küste, Eis und Wüste. Jeder Sieg über einen Anführer bringt 40 Bernstein und 2 Kartenpakete, manche schalten zusätzlich ein neues Deck frei.</p>
   <h3>Sammlung, Pakete und Bernstein</h3><p>Jeder Sieg bringt <b>Kartenpakete</b> mit 3 Karten (die dritte ist mindestens selten). Neue Karten landen in deiner Sammlung, und nur gesammelte Karten kannst du in deine eigenen Decks einbauen. Bessere Stufen sind seltener: In etwa jedem 4.–5. Paket steckt eine epische Karte, eine legendäre nur in etwa jedem 30. Paket. Ziehst du eine Karte, die du in genau dieser Stufe schon 2× hast (legendäre 1×), bekommst du stattdessen <b>Bernstein</b> (Gewöhnlich 5, Selten 12, Episch 30, Legendär 80). Karten, die du nicht brauchst – z. B. schwächere Stufen –, kannst du im Deckbau (Karte gedrückt halten) <b>verkaufen</b> und bekommst die Hälfte (3, 6, 15, 40 Bernstein). Mit Bernstein stellst du gezielt Karten her: Der Preis steht im Deckbau oben an jeder Karte, die dir noch fehlt oder die du aufwerten kannst. Fehlende Karte antippen oder Karte gedrückt halten → „Herstellen“ (gewöhnlich 30, selten 80, episch 200, legendär 500).</p>
   <h3>Stufen</h3><p>Jede Karte gibt es in mehreren <b>Stufen</b>: Gewöhnlich (weiß), <b style="color:#7cc6ff">Selten</b> (blau), <b style="color:#cfa1ff">Episch</b> (lila) und <b style="color:#ffe57a">Legendär</b> (gold). Eine Karte startet in ihrer Grundstufe und kann nur höher vorkommen. Jede Stufe darüber macht sie stärker:</p><ul><li><b>Tiere:</b> +0/+1, dann +1/+1, dann +2/+2</li><li><b>Pflanzen:</b> +1, +2 oder +3 Leben</li><li><b>Ereignisse:</b> zusätzlich 2 Leben für dein Revier, dann 1 Nahrung billiger, dann 1 billiger und du ziehst eine Karte</li></ul><p>Du hast <b>drei eigene Decks</b>. Schaltest du bei einem <b>Automatisch</b> ein, stellt es sich selbst aus deinen besten Karten zusammen und aktualisiert sich bei jeder neuen Karte – Deck 1 ist anfangs automatisch. Vor jedem Kampf wählst du, welches Deck mitspielt. Pro Deck höchstens 2 gleiche Karten, egal welche Stufe – legendäre nur 1. <b>Auffüllen</b> ergänzt einmalig die fehlenden Plätze mit deinen stärksten Karten, die noch nicht im Deck sind – danach bleibt das Deck so, bis du es änderst. Im Deckbau siehst du jede Stufe als eigene Karte und wählst selbst, welche ins Deck kommt. Bekommst du eine bessere Stufe aus einem Paket oder durch Herstellen, wird sie automatisch gegen eine schwächere im Deck getauscht.</p><p><b>Aufwerten:</b> Karte im Deckbau gedrückt halten (oder eine fehlende antippen). Dort kannst du jede Stufe herstellen oder eine vorhandene Karte gegen Bernstein eine Stufe höher bringen (Gewöhnlich→Selten 50, Selten→Episch 120, Episch→Legendär 300).</p>
+  <h3>Spielmodi</h3><ul><li><b>Freies Spiel:</b> Gegner und Schwierigkeit frei wählen.</li><li><b>Tägliche Herausforderung:</b> Jeden Tag ein anderer Gegner mit Sonderregel. Beim ersten Sieg des Tages: 30 Bernstein und ein Kartenpaket.</li><li><b>Expedition:</b> 7 Kämpfe am Stück, deine Lebenskraft bleibt erhalten. Nach jedem Sieg wählst du: neue Karte, Aufwertung, Rast (+10 Leben) oder eine Karte aussortieren. Am Ende wartet ein Boss.</li><li><b>Arena:</b> Du wählst 20-mal 1 von 3 zufälligen Karten und kämpfst, bis du 7 Siege oder 3 Niederlagen hast. Belohnung nach Siegen.</li></ul>
+  <h3>Fortschritt</h3><p><b>Aufgaben:</b> Jeden Tag kommen neue dazu (bis zu 3), z. B. „Spiele 6 Pflanzen“. Eine Aufgabe pro Tag kannst du gegen eine andere tauschen. <b>Erfolge</b> geben Bernstein und schalten <b>Kartenrücken</b> und <b>Spielbretter</b> frei. Im <b>Album</b> siehst du, wie viele Karten pro Biom dir noch fehlen.</p>
+  <h3>Neue Fähigkeiten</h3><ul><li><b>Seilschaft</b> (Gebirge): Kommt das Tier aufs Feld, während du schon ein anderes Gebirgstier hast, erhält es +1/+1.</li><li><b>Jäger:</b> Greift es ein Tier mit weniger Angriff an, verursacht es 1 Schaden mehr.</li><li><b>Herde:</b> Kommt es aufs Feld, erhält es +1 Leben für jedes andere eigene Tier mit Herde (höchstens +2).</li></ul>
+  <h3>Wetter</h3><p>Ab Runde 3 kann zu Beginn einer Runde zufällig Wetter auftreten: Sturm, Gewitter, Nebel, Platzregen oder Rückenwind. Es steht unter der Jahreszeit; antippen zeigt alle Wirkungen. In den Optionen abschaltbar.</p>
   <h3>Sonderregeln der Anführer</h3><p>Jeder Story-Anführer hat eine eigene Regel, zum Beispiel startet Graumähne mit einem Welpen auf dem Feld. Tippe im Kampf auf das rote Schild unter seinem Namen, um sie nachzulesen.</p>
-  <h3>2 Spieler über zwei Handys</h3><p>Im Hauptmenü auf <b>2 Spieler</b> tippen und eines der fünf Biom-Decks wählen. Beide Spieler haben immer dieselben Decks zur Auswahl, alle mit Grundkarten ohne höhere Stufen – auch Biome, die du in der Story noch nicht freigeschaltet hast. Ein Gerät tippt <b>Spiel erstellen</b> und zeigt einen 4-stelligen Code, das andere gibt den Code ein und tippt <b>Beitreten</b>. Beide Geräte brauchen Internet; am zuverlässigsten klappt es im selben WLAN. Eine 2-Spieler-Partie wird nicht zwischengespeichert. Im 2-Spieler-Modus gibt es keine Belohnungen – es zählt nur der Sieg.</p>
+  <h3>2 Spieler über zwei Handys</h3><p>Im Hauptmenü auf <b>2 Spieler</b> tippen und eines der fünf Biom-Decks wählen. Beide Spieler haben immer dieselben Decks zur Auswahl, alle mit Grundkarten ohne höhere Stufen – auch Biome, die du in der Story noch nicht freigeschaltet hast. Ein Gerät tippt <b>Spiel erstellen</b> und zeigt einen 4-stelligen Code, das andere gibt den Code ein und tippt <b>Beitreten</b>. Beide Geräte brauchen Internet; am zuverlässigsten klappt es im selben WLAN. Eine 2-Spieler-Partie wird nicht zwischengespeichert. Im 2-Spieler-Modus gibt es keine Belohnungen – es zählt nur der Sieg.</p><p><b>Karten tauschen:</b> Ein Gerät tippt <b>Tausch erstellen</b>, das andere tritt mit dem Code bei. Jeder wählt eine Karte aus seiner Sammlung, beide tippen <b>Tauschen</b> – dann wechseln die Karten den Besitzer.</p>
   <h3>Sonstiges</h3><ul><li>Maximal 10 Handkarten – weitere verfallen.</li><li>Ist dein Stapel leer, leidest du <b>Hunger</b>: 1, dann 2, dann 3 … Schaden pro Zug.</li><li>Verlässt du eine Partie, wird sie gespeichert. Im Hauptmenü erscheint dann „Partie fortsetzen“.</li><li>Tipp fürs iPhone/iPad: In Safari über Teilen → „Zum Home-Bildschirm“ hinzufügen – dann läuft das Spiel im Vollbild.</li></ul>
  </div></div>
 </section>
@@ -671,7 +747,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
   <p class="lead">Spielt gegeneinander auf zwei Handys oder Tablets. Damit es fair ist, wählen beide aus denselben fünf Decks mit Grundkarten – eure Sammlung und Kartenstufen zählen hier nicht. Beide brauchen Internet, am besten im selben WLAN.</p>
   <h3 class="sec">Dein Deck</h3><div class="tiles" id="netDecks"></div>
   <div class="netbox">
-   <div class="netrow"><button class="btn" id="netHost">Spiel erstellen</button></div>
+   <div class="netrow"><button class="btn" id="netHost">Spiel erstellen</button><button class="btn alt" id="netTrade">Tausch erstellen</button></div>
    <div class="netrow"><input id="netCode" inputmode="numeric" maxlength="4" placeholder="Code" autocomplete="off"><button class="btn alt" id="netJoin">Beitreten</button></div>
    <div id="netStatus"></div>
   </div>
@@ -684,6 +760,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
  <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Optionen</h2></header>
  <div class="scroll-y">
   <div class="opt"><span>Musik</span><button class="tog" id="optMusic" aria-label="Musik"></button></div>
+  <div class="opt"><span>Wetter im Kampf</span><button class="tog" id="optWeather" aria-label="Wetter"></button></div>
   <div class="opt"><span>Geräusche</span><button class="tog" id="optSound" aria-label="Geräusche"></button></div>
   <div class="opt"><span>Schnelle Animationen</span><button class="tog" id="optFast" aria-label="Schnelle Animationen"></button></div>
   <h3 class="sec" style="margin-top:22px">Spielstand übertragen</h3>
@@ -723,6 +800,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 
 <div class="ov sheet" id="ov-card"><div class="csheet" id="cardBody"></div></div>
 <div class="ov sheet" id="ov-pick"><div class="psheet" id="pickBody"></div></div>
+<div class="ov sheet" id="ov-trade"><div class="psheet tsheet" id="tradeBody"></div></div>
 <div class="ov" id="ov-insp"><div class="insp" id="inspBody"></div><p class="hintsm">Tippen zum Schließen</p></div>
 <div class="ov clear" id="ov-show"></div>
 <div class="ov clear" id="ov-ban"></div>
@@ -760,6 +838,9 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPEED*(SAVE.fast?.55:1)));
 
 /* ---------- Symbole ---------- */
 const IC={
+ claw:'<path d="M5 21c2-6 2-11 0-17 3 4 4 9 3 17zM10 21c2-6 2-12 1-18 3 5 4 11 2 18zM15 21c2-5 3-10 3-15 2 5 2 10-1 15z"/>',
+ herd:'<circle cx="7" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M1 20c0-4 3-6 6-6s6 2 6 6zM11 20c0-4 3-6 6-6s6 2 6 6z"/>',
+ peak:'<path d="M1.5 20.5 8.5 7l3.6 5.6L15 8.5l7.5 12z"/><path d="M8.5 7l1.8 3.2-1.8-.8-1.6 1z" fill="#fff" opacity=".7"/>',
  shield:'<path d="M12 2l8 3v6c0 5.2-3.4 9.3-8 11-4.6-1.7-8-5.8-8-11V5z"/>',
  bolt:'<path d="M13.5 2L4 14h6.5L9 22l10-13h-6.5z"/>',
  wing:'<path d="M2 15C6 14 10 10 12 4c1.6 4 1 7.5-1 10 3-1.5 6.5-1.8 11-.5-3.5 2.8-7.5 4-12 3.8 2 .9 4 2.2 5.5 4.2C10 22 5 20 2 15z"/>',
@@ -795,10 +876,19 @@ const KW={
  rudel:{n:'Rudel',i:'paw',d:'+1 Angriff für jedes andere eigene Tier mit Rudel.'},
  aas:{n:'Aasfresser',i:'plus',d:'Erhält +1/+1, wann immer ein anderes Tier stirbt.'},
  dornen:{n:'Dornen',i:'spike',d:'Wer dieses Tier angreift, erleidet 1 zusätzlichen Schaden.'},
- winterfell:{n:'Winterfell',i:'flake',d:'Verliert im Winter keinen Angriff.'}
+ winterfell:{n:'Winterfell',i:'flake',d:'Verliert im Winter keinen Angriff.'},
+ jaeger:{n:'Jäger',i:'claw',d:'Greift es ein Tier mit weniger Angriff an, verursacht es 1 Schaden mehr.'},
+ herde:{n:'Herde',i:'herd',d:'Kommt es aufs Feld, erhält es +1 Leben für jedes andere eigene Tier mit Herde (höchstens +2).'},
+ seil:{n:'Seilschaft',i:'peak',d:'Kommt es aufs Feld, während du schon ein anderes Gebirgstier hast, erhält es +1/+1.'}
 };
-const BIO={wald:'Wald',savanne:'Savanne',ozean:'Ozean',arktis:'Arktis',wueste:'Wüste',natur:'Natur'};
-const ORDER=['wald','savanne','ozean','arktis','wueste','natur'];
+const BIO={wald:'Wald',savanne:'Savanne',ozean:'Ozean',arktis:'Arktis',wueste:'Wüste',gebirge:'Gebirge',natur:'Natur'};
+const ORDER=['wald','savanne','ozean','arktis','wueste','gebirge','natur'];
+const WEATHER={
+ sturm:{n:'Sturm',ic:'🌪️',d:'Alle Tiere mit Flug erleiden 1 Schaden.',f:()=>allMins().forEach(m=>{if(m.kw.has('flug'))dmg(m,1)})},
+ gewitter:{n:'Gewitter',ic:'⛈️',d:'Ein Blitz trifft ein zufälliges Tier: 2 Schaden.',f:()=>{const t=rnd(allMins().filter(m=>alive(m)&&C[m.id].type==='tier'));if(t)dmg(t,2)}},
+ nebel:{n:'Nebel',ic:'🌫️',d:'Alle Tiere erhalten Tarnung.',f:()=>allMins().forEach(m=>{if(C[m.id].type==='tier')m.stealth=true})},
+ regen:{n:'Platzregen',ic:'🌧️',d:'Pflanzen erhalten +1 Leben, beide Reviere 2 Leben zurück.',f:()=>{allMins().forEach(m=>{if(C[m.id].type==='pflanze')buff(m,0,1)});G.p.forEach(p=>heal(p,2))}},
+ wind:{n:'Rückenwind',ic:'🍃',d:'Beide Spieler erhalten in dieser Runde +1 Nahrung.'}};
 const SEASONS=[
  {n:'Frühling',k:'Neues Leben',d:'Ausgespielte Tiere erhalten +1 Leben.',ic:'flower',c:'#a6e884'},
  {n:'Sommer',k:'Jagdzeit',d:'Alle Tiere haben +1 Angriff.',ic:'sun',c:'#ffd257'},
@@ -829,6 +919,9 @@ P('w_beere','Heidelbeerstrauch','🫐','wald',2,3,'',{txt:'<b>Zugbeginn:</b> Dei
 P('w_pilz','Fliegenpilz','🍄','wald',2,2,'waechter',{txt:'<b>Sporen:</b> Stirbt er, erleiden alle gegnerischen Tiere 1 Schaden.',death:p=>foe(p).board.forEach(m=>dmg(m,1))});
 // Herbeigerufene Tiere
 T('t_hase','Feldhase','🐇','wald',1,1,1,'flink',{tok:1});
+T('t_funke','Funkenflug','🔥','natur',1,1,1,'flink',{tok:1,txt:'Ein Funke, der überall Feuer fängt.'});
+T('t_glut','Glutnest','🔥','natur',3,3,3,'',{tok:1,txt:'<b>Stirbt es:</b> 1 Schaden an dein Revier.',death:p=>dmg(foe(p),1)});
+T('t_flamme','Flammenwand','🔥','natur',5,4,6,'waechter',{tok:1});
 T('t_welpe','Wolfswelpe','🐺','wald',1,1,1,'rudel',{tok:1});
 T('t_jungwolf','Jungwolf','🐺','wald',2,2,2,'rudel',{tok:1});
 T('t_frischling','Frischling','🐗','wald',1,1,1,'',{tok:1});
@@ -882,6 +975,23 @@ T('d_kaefer','Skarabäus','🪲','wueste',2,2,3,'panzer');
 T('d_kamel','Dromedar','🐫','wueste',4,3,7,'waechter',{},2);
 T('d_waran','Komodowaran','🦎','wueste',6,5,6,'gift',{},4);
 P('d_kaktus','Saguaro-Kaktus','🌵','wueste',2,5,'waechter dornen');
+T('g_dohle','Alpendohle','🐦‍⬛','gebirge',1,1,1,'flug seil');
+T('g_murmel','Murmeltier','🦫','gebirge',1,1,2,'seil',{txt:'<b>Warnpfiff:</b> Auftauchen: Ein anderes eigenes Tier erhält Panzer.',bc:{t:'friendlyMinion',ai:'buff',f:(p,t)=>{t.shield=true}}});
+T('g_salamander','Alpensalamander','🦎','gebirge',2,1,2,'gift');
+T('g_gams','Gämse','🐐','gebirge',2,2,2,'flink seil');
+T('g_schneehuhn','Alpenschneehuhn','🐦','gebirge',2,1,3,'tarnung winterfell');
+T('g_steinbock','Steinbock','🐐','gebirge',3,3,3,'panzer seil');
+T('g_luchs','Luchs','🐈','gebirge',4,4,3,'tarnung',{},2);
+T('g_adler','Steinadler','🦅','gebirge',4,3,3,'flug',{txt:'<b>Auftauchen:</b> 2 Schaden an ein Tier.',bc:{t:'minion',ai:'dmg',v:2,f:(p,t,s)=>dmg(t,2,s)}},2);
+T('g_bartgeier','Bartgeier','🦅','gebirge',5,4,5,'flug aas',{},2);
+T('g_leopard','Schneeleopard','🐆','gebirge',5,5,4,'tarnung winterfell',{},3);
+T('g_ardo','Steinbock-König Ardo','🐐','gebirge',7,6,7,'panzer seil',{txt:'<b>Auftauchen:</b> Alle anderen eigenen Tiere erhalten Panzer.',bc:{f:(p,t,m)=>p.board.forEach(x=>{if(x!==m&&C[x.id].type==='tier')x.shield=true})}},4);
+P('g_edelweiss','Edelweiß','🌼','gebirge',1,2,'',{txt:'<b>Zugbeginn:</b> Ein zufälliges eigenes Tier erhält +1 Leben.',start:p=>{const t=rnd(p.board.filter(x=>C[x.id].type==='tier'));if(t)buff(t,0,1)}});
+P('g_latsche','Latschenkiefer','🌲','gebirge',3,6,'waechter');
+E('e_felssturz','Felssturz','🪨','gebirge',3,'3 Schaden an ein Tier.',{t:'minion',ai:'dmg',v:3,f:(p,t)=>dmg(t,3)});
+E('e_hoehensonne','Höhensonne','🌄','gebirge',2,'Ein eigenes Tier erhält +2/+2.',{t:'friendlyMinion',ai:'buff',f:(p,t)=>buff(t,2,2)});
+E('e_gipfelsturm','Gipfelsturm','⛰️','gebirge',4,'Alle eigenen Tiere mit Seilschaft erhalten +2/+1.',{ai:'buffall',f:p=>p.board.forEach(m=>{if(m.kw.has('seil'))buff(m,2,1)})},2);
+E('e_bergnebel','Bergnebel','🌫️','gebirge',1,'Ein gegnerisches Tier erstarrt einen Zug lang.',{t:'enemyMinion',ai:'freeze1',f:(p,t)=>freeze(t)});
 // Ereignisse
 E('e_honig','Wilder Honig','🍯','natur',0,'+1 Nahrung in diesem Zug.',{ai:'mana',f:p=>{p.food+=1}},1,{tok:1});
 E('e_vorrat','Wintervorrat','🌰','natur',3,'Ziehe 2 Karten.',{ai:'draw',f:p=>drawN(p,2)});
@@ -917,9 +1027,11 @@ const DECKS={
  savanne:{n:'Savannenherde',lead:'savanne',c:{s_ameise:2,s_skorpion:2,s_zebra:1,s_pavian:2,s_gepard:2,s_mamba:1,s_geier:2,s_krokodil:2,s_giraffe:1,s_loewe:1,s_nashorn:1,s_elefant:1,e_bienen:1,e_herde:1}},
  ozean:{n:'Gezeitenschwarm',lead:'ozean',c:{o_krabbe:2,o_hering:1,o_koralle:1,o_qualle:2,o_kugelfisch:1,o_otter:2,o_kalmar:2,o_seehund:2,o_delfin:2,o_schildkroete:1,o_krake:1,o_hai:1,o_wal:1,e_flut:1}},
  arktis:{n:'Nordwind',lead:'arktis',c:{a_pinguin:2,a_hase:2,a_polarfuchs:2,a_vielfrass:1,a_polarwolf:2,a_schneeeule:2,a_rentier:2,a_walross:1,a_flechte:1,a_moschus:1,a_orca:1,a_nanuq:1,e_boe:1,e_schneesturm:1}},
- wueste:{n:'Staubsturm',lead:'wueste',c:{d_maus:2,s_skorpion:2,d_fennek:2,d_kaefer:2,d_kaktus:2,d_kamel:2,s_geier:2,d_waran:1,s_mamba:1,e_sand:2,e_hitze:1,e_stein:1}}
+ wueste:{n:'Staubsturm',lead:'wueste',c:{d_maus:2,s_skorpion:2,d_fennek:2,d_kaefer:2,d_kaktus:2,d_kamel:2,s_geier:2,d_waran:1,s_mamba:1,e_sand:2,e_hitze:1,e_stein:1}},
+ gebirge:{n:'Bergwacht',lead:'gebirge',c:{g_dohle:2,g_murmel:2,g_gams:2,g_salamander:1,g_schneehuhn:1,g_steinbock:2,g_edelweiss:2,g_luchs:1,g_adler:1,g_bartgeier:1,g_leopard:1,g_ardo:1,g_latsche:1,e_felssturz:1,e_gipfelsturm:1}}
 };
 const WOLF={w_wolf:2,w_leitwolf:1,w_fuchs:2,w_dachs:2,w_eichhorn:2,w_keiler:2,w_uhu:1,w_specht:2,w_igel:2,w_hirsch:1,w_pilz:1,e_vorrat:1,e_stein:1};
+const upT=(c,map)=>{const o={};for(const[id,n]of Object.entries(c)){const r=C[id]?C[id].rar:1;const t=map[r];const v=t&&t>r&&C[id+'@'+t]?id+'@'+t:id;o[v]=(o[v]||0)+n}return o};
 const MILA={o_krabbe:2,o_hering:2,o_qualle:1,o_otter:2,o_kalmar:1,o_seehund:2,o_delfin:1,o_kugelfisch:2,o_schildkroete:1,o_koralle:1,e_regen:1,e_flut:1,o_hai:1,e_beute:2};
 const TUT_ME=['w_eichhorn','w_dachs','w_specht','w_wolf','w_keiler','w_uhu','w_igel','w_fuchs','w_wolf','w_hirsch','w_eichhorn','w_keiler','w_uhu','w_dachs','w_fuchs','w_specht','w_leitwolf','w_igel','w_ursa','w_eiche'];
 const TUT_OP=['t_frischling','w_igel','w_keiler','t_frischling','w_eichhorn','t_frischling','w_dachs','w_keiler','w_pilz','t_frischling','w_fuchs','w_wolf','w_eichhorn','w_dachs','w_uhu','w_keiler','w_wolf','t_frischling','w_igel','w_hirsch'];
@@ -930,6 +1042,7 @@ const POW={
  glut:{n:'Sonnenglut',cost:2,t:'any',ai:'dmg',v:1,txt:'Füge einem Ziel 1 Schaden zu.',i:'sun',f:(p,t)=>dmg(t,1)},
  stroemung:{n:'Strömung',cost:2,t:'friendlyMinion',ai:'buff',txt:'Ein eigenes Tier erhält +1/+1.',i:'wave',f:(p,t)=>buff(t,1,1)},
  eisdecke:{n:'Eisdecke',cost:2,t:null,txt:'Dein Revier erhält 2 Schutz.',i:'flake',f:p=>armor(p,2)},
+ seil:{n:'Seilsicherung',cost:2,t:'friendlyMinion',ai:'buff',txt:'Ein eigenes Tier erhält Panzer.',i:'ring',f:(p,t)=>{t.shield=true}},
  flimmern:{n:'Hitzeflimmern',cost:3,t:null,txt:'1 Schaden an alle gegnerischen Tiere.',i:'sun',f:p=>foe(p).board.forEach(m=>dmg(m,1))}
 };
 for(const k in POW)POW[k].key=k;
@@ -938,10 +1051,13 @@ const LEAD={
  savanne:{name:'Asha',title:'Löwin',emo:'🦁',bio:'savanne',pow:'glut'},
  ozean:{name:'Tava',title:'Buckelwal',emo:'🐋',bio:'ozean',pow:'stroemung'},
  arktis:{name:'Nanuq',title:'Eisbärin',emo:'🐻‍❄️',bio:'arktis',pow:'eisdecke'},
- wueste:{name:'Die Große Dürre',title:'Naturgewalt',emo:'🏜️',bio:'wueste',pow:'flimmern'}
+ wueste:{name:'Die Große Dürre',title:'Naturgewalt',emo:'🏜️',bio:'wueste',pow:'flimmern'},
+ gebirge:{name:'Ardo',title:'Steinbock-König',emo:'🐐',bio:'gebirge',pow:'seil'}
 };
 const ART=new Set(["L_asha", "L_duerre", "L_tava", "a_flechte", "a_hase", "a_moschus", "a_nanuq", "a_orca", "a_pinguin", "a_polarfuchs", "a_polarwolf", "a_rentier", "a_schneeeule", "a_vielfrass", "a_walross", "d_fennek", "d_kaefer", "d_kaktus", "d_kamel", "d_maus", "d_waran", "o_delfin", "o_hai", "o_hering", "o_kalmar", "o_koralle", "o_krabbe", "o_krake", "o_kugelfisch", "o_otter", "o_qualle", "o_schildkroete", "o_seehund", "o_wal", "s_ameise", "s_elefant", "s_geier", "s_gepard", "s_giraffe", "s_krokodil", "s_loewe", "s_mamba", "s_nashorn", "s_palme", "s_pavian", "s_skorpion", "s_zebra", "t_frischling", "t_gnu", "t_hase", "w_beere", "w_dachs", "w_eiche", "w_eichhorn", "w_fuchs", "w_hirsch", "w_igel", "w_keiler", "w_leitwolf", "w_pilz", "w_specht", "w_uhu", "w_ursa", "w_wolf"]);
 const pic=(img,emo,cls='')=>img&&ART.has(img)?`<img class="pic ${cls}" src="img/${img}.webp" alt="" draggable="false">`:`<span class="emo ${cls}">${emo}</span>`;
+['w_fuchs','s_gepard','s_loewe','g_luchs','g_leopard','a_polarfuchs','o_hai'].forEach(id=>{if(C[id]&&!C[id].kw.includes('jaeger'))C[id].kw.push('jaeger')});
+['s_zebra','t_gnu','a_rentier','a_moschus','s_giraffe','g_gams'].forEach(id=>{if(C[id]&&!C[id].kw.includes('herde'))C[id].kw.push('herde')});
 for(const id in C)C[id].img=ART.has(id)?id:({t_welpe:'w_wolf',t_jungwolf:'w_wolf',t_hering:'o_hering'})[id]||null;
 const TIERN={1:'Gewöhnlich',2:'Selten',3:'Episch',4:'Legendär'};
 const BONUS_T=['',' +0/+1',' +1/+1',' +2/+2'],EVB=['','Dein Revier erhält 2 Leben.','Kostet 1 weniger.','Kostet 1 weniger, du ziehst eine Karte.'];
@@ -952,13 +1068,14 @@ for(const id of Object.keys(C)){const b=C[id];if(b.tok)continue;for(let t=b.rar+
  C[v.id]=v}}
 const baseOf=id=>id.split('@')[0];
 const tiersOf=bid=>{const b=C[bid];const a=[];for(let t=b.rar;t<=4;t++)a.push(t===b.rar?bid:bid+'@'+t);return a};
-Object.assign(LEAD.wald,{img:'w_hirsch'});Object.assign(LEAD.savanne,{img:'L_asha'});Object.assign(LEAD.ozean,{img:'L_tava'});Object.assign(LEAD.arktis,{img:'a_nanuq'});Object.assign(LEAD.wueste,{img:'L_duerre'});
+Object.assign(LEAD.wald,{img:'w_hirsch'});Object.assign(LEAD.savanne,{img:'L_asha'});Object.assign(LEAD.ozean,{img:'L_tava'});Object.assign(LEAD.arktis,{img:'a_nanuq'});Object.assign(LEAD.wueste,{img:'L_duerre'});Object.assign(LEAD.gebirge,{img:'g_ardo'});
 const unl=b=>b==='wald'||b==='natur'||!!SAVE.unl[b];
-const LOCKCH={savanne:3,ozean:5,arktis:6,wueste:7};
+const LOCKCH={savanne:3,ozean:5,arktis:6,wueste:7,gebirge:8};
 
 const SPK={otti:{n:'Ottilie',t:'Uhu',e:'🦉'},eiko:{n:'Eiko',t:'Rothirsch',e:'🦌'},rotte:{n:'Frischling',e:'🐗'},grau:{n:'Graumähne',t:'Leitwolf',e:'🐺'},asha:{n:'Asha',t:'Löwin',e:'🦁'},mila:{n:'Mila',t:'Seehund',e:'🦭'},krake:{n:'Der Alte Krake',e:'🐙'},nanuq:{n:'Nanuq',t:'Eisbärin',e:'🐻‍❄️'},duerre:{n:'Die Große Dürre',e:'🏜️'}};
 const LEFTSPK=['eiko','otti'];
-Object.entries({otti:'w_uhu',eiko:'w_hirsch',rotte:'t_frischling',grau:'w_leitwolf',asha:'L_asha',mila:'o_seehund',krake:'o_krake',nanuq:'a_nanuq',duerre:'L_duerre'}).forEach(([k,v])=>SPK[k].img=v);
+Object.assign(SPK,{ardo:{n:'Ardo',t:'Steinbock-König',e:'🐐'},tava:{n:'Tava',t:'Buckelwal',e:'🐋'},herde:{n:'Zara',t:'Leitstute',e:'🦓'},feuer:{n:'Der Waldbrand',e:'🔥'}});
+Object.entries({ardo:'g_ardo',tava:'L_tava',herde:'s_zebra',feuer:'L_feuer',otti:'w_uhu',eiko:'w_hirsch',rotte:'t_frischling',grau:'w_leitwolf',asha:'L_asha',mila:'o_seehund',krake:'o_krake',nanuq:'a_nanuq',duerre:'L_duerre'}).forEach(([k,v])=>SPK[k].img=v);
 const CH=[
 {n:1,title:'Erste Spuren',sub:'Die Frischlings-Rotte',bio:'wald',tutch:true,foe:{name:'Frischlings-Rotte',emo:'🐗'},
  intro:[['otti','Eiko, wach auf. Spürst du es? Die Quelle am Grund unseres Tals wird mit jedem Tag schwächer.'],['eiko','Das Wasser ist warm geworden. Und die Kraniche ziehen viel früher als sonst.'],['otti','Von Süden kriecht die Große Dürre heran. Kein Revier kann ihr allein standhalten.'],['otti','Nur wenn die großen Anführer der Wildnis zusammenstehen, haben wir eine Chance. Aber Respekt verdient man sich hier nur auf eine Art: im Revierkampf.'],['otti','Fang klein an. Eine Rotte Frischlinge wühlt gerade dein Unterholz um. Zeig ihnen, wer hier wacht!']],
@@ -982,8 +1099,31 @@ const CH=[
  intro:[['otti','Sieh nur. Der Himmel ist weiß vor Hitze, die Quelle nur noch ein Rinnsal.'],['duerre','Ich bin kein Tier, kleiner Hirsch. Ich bin Staub. Ich bin Durst. Ich nehme mir, was übrig bleibt.'],['eiko','Dann wirst du heute nichts bekommen. Wir sind nicht mehr allein.'],['otti','Halte stand, Eiko! Die Wolken sind schon unterwegs!']],
  outro:[['otti','Hörst du das?'],['eiko','… Regen.'],['asha','Die Wasserlöcher füllen sich. Meine Herden kehren heim.'],['grau','Das Rudel hat gut gekämpft. Für einen Hirsch warst du gar nicht übel.'],['otti','Die Wildnis kennt keine Herrscher, Eiko. Nur Gleichgewicht. Und heute hast du es zurückgebracht.']]}
 ];
-['t_frischling','w_leitwolf','L_asha','o_seehund','o_krake','a_nanuq','L_duerre'].forEach((v,i)=>CH[i].foe.img=v);
-const REWARD={savanne:'Neues Deck: <b>Savannenherde</b> mit Asha als Anführerin. Alle Savannenkarten stehen jetzt auch für dein eigenes Deck bereit.',ozean:'Neues Deck: <b>Gezeitenschwarm</b> mit Buckelwal Tava. Alle Meereskarten sind freigeschaltet.',arktis:'Neues Deck: <b>Nordwind</b> mit Eisbärin Nanuq. Alle Arktiskarten sind freigeschaltet.',wueste:'Die Wüstenkarten und das Deck <b>Staubsturm</b> sind freigeschaltet.'};
+CH.push(
+{n:8,act:2,title:'Über den Wolken',sub:'Ardo, der Steinbock-König',bio:'gebirge',reward:'gebirge',foe:{name:'Ardo',emo:'🐐',bio:'gebirge',power:'seil',hp:28,diff:'easy',rule:'duenneluft',deck:'gebirge'},
+ intro:[['otti','Eiko! Rauch über den Bergen. Ein Blitz hat in den ausgedörrten Hängen ein Feuer entfacht.'],['eiko','Wenn es ins Tal kommt, war alles umsonst. Wir müssen hinauf und die Tiere warnen.'],['ardo','Ein Hirsch, der Felsen klettern will? Hier oben ist die Luft dünn und der Weg schmal.'],['eiko','Das Feuer frisst sich zu dir hinauf, Ardo. Hilf uns, eine Schneise zu schlagen.'],['ardo','In den Bergen zählt nur, wer sicher steht. Zeig es mir.']],
+ outro:[['ardo','Trittsicher wie eine Gämse. Gut. Meine Seilschaft hält zu dir.'],['ardo','Aber das Feuer treibt alle Tiere in Panik. Auch deine alten Freunde. Graumähnes Rudel jagt im Rauch alles, was sich bewegt.'],['otti','Dann müssen wir sie zur Vernunft bringen – bevor sie sich gegenseitig zerfleischen.']]},
+{n:9,act:2,title:'Wölfe im Rauch',sub:'Graumähne in Panik',bio:'wald',foe:{name:'Graumähne',emo:'🐺',bio:'wald',power:'heulen',hp:32,diff:'normal',rule:'meute',deck:upT(WOLF,{1:2})},
+ intro:[['grau','Bleib weg, Hirsch! Der Rauch frisst unsere Fährten, die Welpen finden nicht zurück!'],['eiko','Graumähne, ich bin es. Wenn ihr kopflos rennt, rennt ihr direkt ins Feuer.'],['grau','Das Rudel hört nur auf einen, der stärker ist als die Angst!']],
+ outro:[['grau','… Du hast recht. Rennen bringt nichts. Wir halten die Nordflanke.'],['otti','Die Funken fliegen schon bis in die Savanne. Asha wird ihre Herden niemals kampflos zurücklassen.']]},
+{n:10,act:2,title:'Die brennende Steppe',sub:'Asha verteidigt ihr Land',bio:'savanne',foe:{name:'Asha',emo:'🦁',bio:'savanne',power:'glut',hp:30,diff:'easy',rule:'hitze',deck:'savanne'},
+ intro:[['asha','Die Steppe brennt, und du kommst schon wieder mit Ratschlägen, Hirsch?'],['eiko','Das Gras trägt das Feuer schneller als jeder Gepard rennt. Führe die Herden zum Fluss!'],['asha','Eine Königin flieht nicht. Bezwinge mich – dann höre ich dir zu.']],
+ outro:[['asha','Zum Fluss also. Meine Herden folgen dir, nicht mir. Seltsame Zeiten.'],['otti','Wir brauchen Wasser, viel Wasser. Und niemand singt die Wolken so herbei wie Tava.']]},
+{n:11,act:2,title:'Der Gesang der Tiefe',sub:'Tava, die Buckelwalin',bio:'ozean',foe:{name:'Tava',emo:'🐋',bio:'ozean',power:'stroemung',hp:32,diff:'normal',rule:'walgesang',deck:upT(DECKS.ozean.c,{1:2})},
+ intro:[['tava','Ich höre das Feuer bis unter die Wellen. Es ist laut, kleiner Hirsch. Und du bist es auch.'],['eiko','Sing die Regenwolken über die Berge, Tava. Bitte.'],['tava','Ein Lied braucht Kraft. Zeig mir, dass deine reicht.']],
+ outro:[['tava','Du hast den Takt gehalten. Ich singe – aber Regen allein löscht dieses Feuer nicht.'],['otti','Nanuq! Wenn der Nordwind den Regen zu Schnee macht, ersticken die Flammen.']]},
+{n:12,act:2,title:'Der lange Winter',sub:'Nanuqs Prüfung',bio:'arktis',foe:{name:'Nanuq',emo:'🐻‍❄️',bio:'arktis',power:'eisdecke',hp:30,diff:'normal',rule:'winter',deck:'arktis'},
+ intro:[['nanuq','Schon wieder du. Und wieder willst du meinen Wind.'],['eiko','Diesmal brennt der Wald, Nanuq. Ohne Schnee verlieren wir alles.'],['nanuq','Der Nordwind gehorcht nur dem, der den längsten Winter übersteht.']],
+ outro:[['nanuq','Hart wie Packeis. Der Nordwind ist dein.'],['otti','Aber sieh nur – das Feuer hat eine riesige Herde vor sich hergetrieben. Sie rennen direkt auf uns zu!']]},
+{n:13,act:2,title:'Die Flucht',sub:'Eine Herde in Panik',bio:'savanne',foe:{name:'Zara',emo:'🦓',bio:'savanne',power:'lockruf',hp:30,diff:'normal',rule:'panik',deck:{s_zebra:2,s_giraffe:1,a_rentier:2,w_hirsch:2,s_pavian:2,g_gams:2,w_keiler:2,a_hase:2,w_fuchs:2,s_gepard:1,e_herde:1,e_hetzjagd:1}},
+ intro:[['herde','Lauf! Lauf! Hinter uns ist nur noch Feuer!'],['eiko','Halt, Zara! Ihr rennt in die Schlucht – da gibt es keinen Ausweg!'],['herde','Aus dem Weg, oder wir trampeln dich nieder!']],
+ outro:[['herde','… Du hast uns aufgehalten. Wir wären alle in die Schlucht gestürzt.'],['eiko','Bleibt hinter dem Fluss. Den Rest erledigen wir.'],['otti','Alle sind bereit, Eiko. Ardo am Grat, Graumähne im Norden, Asha am Fluss, Tava singt, Nanuq bläst. Jetzt gilt es.']]},
+{n:14,act:2,title:'Das Feuer',sub:'Der letzte Revierkampf',bio:'gebirge',foe:{name:'Der Waldbrand',emo:'🔥',bio:'natur',power:'flimmern',hp:32,diff:'easy',rule:'funkenflug',deck:{t_funke:5,t_glut:3,t_flamme:2,e_feuer:2,e_blitz:2,e_hitze:2,e_stein:2,e_sand:2}},
+ intro:[['feuer','Knisternd. Hungrig. Ich bin kein Feind, kleiner Hirsch. Ich bin nur Hunger.'],['eiko','Dann wirst du heute hungrig bleiben.'],['otti','Halte die Schneise, Eiko! Der Schnee kommt!']],
+ outro:[['otti','Hörst du das Zischen? Schnee auf Glut.'],['ardo','Die Schneise hat gehalten. Die Gipfel sind sicher.'],['tava','Und der Regen kommt hinterher. Die Erde wird es danken.'],['grau','Selbst die Welpen sind zurück. Alle.'],['otti','Feuer gehört zur Wildnis, Eiko. Aus der Asche wächst neuer Wald. Aber heute hast du dafür gesorgt, dass noch jemand da ist, der ihn sieht.']]}
+);
+['t_frischling','w_leitwolf','L_asha','o_seehund','o_krake','a_nanuq','L_duerre','g_ardo','w_leitwolf','L_asha','L_tava','s_zebra','L_feuer'].forEach((v,i)=>{if(CH[i])CH[i].foe.img=v});
+const REWARD={gebirge:'Neues Deck: <b>Bergwacht</b> mit Steinbock-König Ardo. Alle Gebirgskarten mit <b>Seilschaft</b> sind freigeschaltet.',savanne:'Neues Deck: <b>Savannenherde</b> mit Asha als Anführerin. Alle Savannenkarten stehen jetzt auch für dein eigenes Deck bereit.',ozean:'Neues Deck: <b>Gezeitenschwarm</b> mit Buckelwal Tava. Alle Meereskarten sind freigeschaltet.',arktis:'Neues Deck: <b>Nordwind</b> mit Eisbärin Nanuq. Alle Arktiskarten sind freigeschaltet.',wueste:'Die Wüstenkarten und das Deck <b>Staubsturm</b> sind freigeschaltet.'};
 
 const TUT=[
  {txt:'Willkommen zum <b>Revierkampf</b>! Oben die Frischlings-Rotte, unten du: Eiko. Wer die <b>Lebenskraft</b> (rote Zahl) des Gegners auf 0 bringt, gewinnt.',next:1,hl:'#eHero .hero'},
@@ -1024,7 +1164,7 @@ function mApply(){if(!MUS.unlocked)return;const want=SAVE.music&&!document.hidde
  MUS.ch.forEach(c=>{if(c!==cur&&!c.el.paused){mFade(c,0,1.2);clearTimeout(c.t);c.t=setTimeout(()=>{if(c.track!==MUS.want||!SAVE.music)c.el.pause()},1300)}})}
 ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!MUS.unlocked){MUS.unlocked=true;mApply()}else if(SAVE.music&&MUS.want&&MUS.ch.some(c=>c.track===MUS.want&&c.el.paused))mApply()},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)MUS.ch.forEach(c=>{try{c.el.pause()}catch(e){}});else mApply()});
-function screenTrack(id){if(id==='s-game')return G&&G.cfg&&G.cfg.mode==='story'&&G.rule?'boss':'kampf';if(id==='s-dlg'||id==='s-story'||(id==='s-setup'&&SETUP.mode==='story'))return'story';return'menu'}
+function screenTrack(id){if(id==='s-game')return G&&G.cfg&&(G.cfg.mode==='story'||G.cfg.mode==='exp'||G.cfg.mode==='daily')&&G.rule?'boss':'kampf';if(id==='s-dlg'||id==='s-story'||(id==='s-setup'&&SETUP.mode==='story'))return'story';return'menu'}
 
 /* ---------- Spiel-Engine ---------- */
 let G=null,UID=0;
@@ -1036,12 +1176,12 @@ const keyOf=t=>t.isHero?'h'+t.idx:'m'+t.uid;
 const elOf=t=>document.querySelector(`[data-key="${keyOf(t)}"]`);
 function expand(c){const a=[];for(const[k,n]of Object.entries(c))for(let i=0;i<n;i++)a.push(k);return a}
 const mkCard=id=>({uid:++UID,id});
-function mkPlayer(idx,o){const hp=o.hp||30;return{idx,isHero:true,name:o.name,emo:o.emo,img:o.img,bio:o.bio,power:o.pow?POW[o.pow]:null,hp,maxHp:hp,armor:0,food:0,maxFood:0,deck:(o.fixed?o.deck.slice():shuffle(o.deck.slice())).map(mkCard),hand:[],board:[],powerUsed:false,fatigue:0,ai:!!o.ai,diff:o.diff||'normal'}}
+function mkPlayer(idx,o){const hp=o.hp||30;return{idx,isHero:true,name:o.name,emo:o.emo,img:o.img,bio:o.bio,power:o.pow?POW[o.pow]:null,hp:o.startHp||hp,maxHp:hp,armor:0,food:0,maxFood:0,deck:(o.fixed?o.deck.slice():shuffle(o.deck.slice())).map(mkCard),hand:[],board:[],powerUsed:false,fatigue:0,ai:!!o.ai,diff:o.diff||'normal'}}
 
 function fx(t,txt,k){FXQ.push({key:keyOf(t),txt,k})}
 function dmg(t,n,src){
  if(!t||n<=0)return 0;
- if(t.isHero){const a=Math.min(t.armor,n);t.armor-=a;t.hp-=n-a;fx(t,'−'+n,'dmg');if(n>=5)G.shake=true;return n}
+ if(t.isHero){const a=Math.min(t.armor,n);t.armor-=a;t.hp-=n-a;if(G&&t===G.p[1]&&n-a>0)qEvent('hdmg',n-a);fx(t,'−'+n,'dmg');if(n>=5)G.shake=true;return n}
  if(!alive(t))return 0;
  if(t.shield){t.shield=false;fx(t,'Panzer!','blk');sfx('shield');return 0}
  t.hp-=n;fx(t,'−'+n,'dmg');
@@ -1056,12 +1196,15 @@ function drawN(p,n){for(let i=0;i<n;i++){if(!p.deck.length){p.fatigue++;dmg(p,p.
 function summon(p,id){if(p.board.length>=6)return null;const d=C[id];
  const m={uid:++UID,id,owner:p.idx,atk:d.atk,hp:d.hp,maxHp:d.hp,kw:new Set(d.kw),shield:d.kw.includes('panzer'),stealth:d.kw.includes('tarnung'),fresh:true,attacks:0,frozen:0,born:true};
  if(G.season===0&&d.type==='tier'){m.hp++;m.maxHp++}
- p.board.push(m);return m}
+ if(G.rule==='panik'&&d.type==='tier')m.kw.add('flink');
+ if(d.kw.includes('herde')){const k=Math.min(2,p.board.filter(x=>x.kw.has('herde')).length);if(k){m.hp+=k;m.maxHp+=k}}
+ if(d.kw.includes('seil')&&p.board.some(x=>C[x.id].bio==='gebirge'&&C[x.id].type==='tier')){m.atk++;m.hp++;m.maxHp++;FXQ.push({key:'m'+m.uid,txt:'+1/+1',k:'buf'})}
+ p.board.push(m);if(p.idx===0&&p.board.filter(x=>C[x.id].type==='tier').length>=6&&trackable()&&!ST().full6)statEvent('full6');return m}
 function atkOf(m){const d=C[m.id];if(d.type==='pflanze')return 0;let a=m.atk;
  if(m.kw.has('rudel'))a+=G.p[m.owner].board.filter(o=>o!==m&&o.kw.has('rudel')&&alive(o)).length;
  if(G.season===1)a+=1;else if(G.season===3&&!m.kw.has('winterfell'))a-=1;
  return Math.max(0,a)}
-function costOf(p,c){const d=C[c.id];let k=d.cost;if(G&&d.type==='ereignis'&&G.season===2)k-=1;return Math.max(0,k)}
+function costOf(p,c){const d=C[c.id];let k=d.cost;if(G&&d.type==='ereignis'&&G.season===2)k-=1;if(G&&G.rule==='duenneluft'&&p.idx===0&&d.cost>=5)k+=1;return Math.max(0,k)}
 function canAttack(m){return m.owner===G.cur&&C[m.id].type==='tier'&&(!m.fresh||m.kw.has('flink'))&&m.attacks<1&&!m.frozen&&atkOf(m)>0&&alive(m)}
 function attackTargets(m){const op=G.p[1-m.owner];const mins=op.board.filter(x=>alive(x)&&!x.stealth);const ta=mins.filter(x=>x.kw.has('waechter'));if(ta.length&&!m.kw.has('flug'))return ta;return[...mins,op]}
 function validTargets(p,spec,tf){if(!spec)return[];const op=foe(p);const mins=allMins().filter(m=>alive(m)&&(m.owner===p.idx||!m.stealth));let r=[];
@@ -1072,7 +1215,7 @@ function powerUsable(p){const pw=p.power;if(!pw)return false;if(pw.t)return vali
 function findMin(uid){for(const p of G.p){const m=p.board.find(x=>x.uid===uid);if(m)return m}return null}
 
 async function playCard(p,c,t){
- const d=C[c.id];const fr=p.idx===0?handRect(c.uid):null;p.food-=costOf(p,c);p.hand=p.hand.filter(x=>x!==c);
+ const d=C[c.id];const fr=p.idx===0?handRect(c.uid):null;p.food-=costOf(p,c);p.hand=p.hand.filter(x=>x!==c);if(p.idx===0)qEvent('play',d);
  if(p.idx===0)netEmit({t:'show',id:c.id,tk:t?keyOf(t):null});
  if(p.idx!==0){await showcase(c,null);if(d.type!=='ereignis')await flyCard(d,SHOWR,$('#eBoard'));if(t){const el=elOf(t);if(el){el.classList.add('aim');await sleep(380)}}}
  else if(d.type!=='ereignis'&&fr){render();await flyCard(d,fr,$('#pBoard'))}
@@ -1086,8 +1229,8 @@ async function attack(a,t){
  const ae=elOf(a),te=elOf(t);netEmit({t:'lunge',a:keyOf(a),b:keyOf(t)});
  if(ae&&te&&!RM&&ae.animate)await lunge(ae,te);
  sfx('hit');
- const aa=atkOf(a),ta=t.isHero?0:atkOf(t);
- dmg(t,aa,a);
+ const aa=atkOf(a),ta=t.isHero?0:atkOf(t);const jb=!t.isHero&&a.kw.has('jaeger')&&ta<aa?1:0;
+ dmg(t,aa+jb,a);
  if(!t.isHero){const back=ta+(t.kw.has('dornen')?1:0);if(back>0)dmg(a,back,t)}
  await settle();
  if(G&&a.owner===0)tutEvent('attack')}
@@ -1107,7 +1250,7 @@ async function settle(){
   if(!dead.length)break;
   await animDeaths(dead);
   for(const m of dead){const p=G.p[m.owner];p.board=p.board.filter(x=>x!==m)}
-  for(const m of dead){const d=C[m.id];if(d.death)d.death(G.p[m.owner],m);
+  for(const m of dead){const d=C[m.id];if(m.owner===1&&d.type==='tier')qEvent('kill');if(d.death)d.death(G.p[m.owner],m);
    for(const p of G.p)for(const o of p.board)if(o.kw.has('aas')&&alive(o)){o.atk++;o.hp++;o.maxHp++;fx(o,'+1/+1','buf')}}
   render();await showFx()}
  checkEnd()}
@@ -1117,7 +1260,9 @@ async function startTurn(){
  const p=G.p[G.cur];G.gturn++;
  const ns=(Math.floor((G.gturn-1)/4)+(G.rule==='winter'?3:0))%4;
  if(ns!==G.season){G.season=ns;setSeasonBg();render();await seasonBanner();tutEvent('season')}
- p.maxFood=Math.min(10,p.maxFood+1);p.food=p.maxFood;p.powerUsed=false;
+ if(G.gturn%2===1&&G.gturn>=5&&SAVE.weather!==false&&!G.tut&&G.cfg.mode!=='tut'&&Math.random()<.3){const k=rnd(Object.keys(WEATHER));G.weather={k,until:G.gturn+1};const W=WEATHER[k];toast(`${W.ic} Wetter: ${W.n} – ${W.d}`);netEmit({t:'toast',txt:`${W.ic} Wetter: ${W.n} – ${W.d}`});if(W.f){W.f();render();await settle();if(!G||G.over)return}}
+ if(G.weather&&G.gturn>G.weather.until)G.weather=null;
+ p.maxFood=Math.min(10,p.maxFood+1);p.food=p.maxFood+(G.weather&&G.weather.k==='wind'?1:0);p.powerUsed=false;
  for(const m of p.board){m.fresh=false;m.attacks=0}
  for(const m of [...p.board]){const d=C[m.id];if(d.start&&alive(m))d.start(p,m)}
  if(p.ai&&G.rule&&RULES[G.rule].turn){RULES[G.rule].turn(p);render();await sleep(300);await settle();if(!G||G.over)return}
@@ -1236,7 +1381,7 @@ function render(){
 function renderMid(){const s=SEASONS[G.season];const left=4-((Math.max(1,G.gturn)-1)%4);const me=G.p[0];const myTurn=G.cur===0&&!G.busy&&!G.over;const moves=myTurn&&hasMoves(me);
  let hint='';if(UI.sel){if(UI.sel.kind==='atk')hint=UI.pv?'Nochmal tippen zum Angreifen':'Wähle ein Angriffsziel';else if(UI.sel.kind==='pow')hint='Ziel für '+me.power.n+' wählen';else{const c=me.hand.find(x=>x.uid===UI.sel.uid);const d=c&&C[c.id];hint=UI.sel.view?'Wischen zum Blättern':targetSet.size?(UI.sel.stage==='aim'?'Wähle ein Ziel':'Nochmal tippen, dann Ziel wählen'):(d&&d.type==='ereignis'?'Nochmal tippen zum Auslösen':'Nochmal tippen zum Ausspielen')}}
  const mid=$('#mid');mid.classList.toggle('selecting',!!hint);
- mid.innerHTML=`<button class="season" data-k="season" style="--sc:${s.c}"><span class="si">${ico(s.ic)}</span><span><b>${s.n}</b><small>${left===1?'wechselt nach diesem Zug':'noch '+left+' Züge'}</small></span></button><div class="selhint">${hint}</div><button id="endBtn" class="endbtn ${myTurn?(moves?'go':'done'):''}" data-k="end" ${myTurn?'':'disabled'}>${myTurn?'Zug beenden':(G.over?'Ende':'Gegner …')}</button>`}
+ mid.innerHTML=`<button class="season" data-k="season" style="--sc:${s.c}"><span class="si">${ico(s.ic)}</span><span><b>${s.n}</b><small>${left===1?'wechselt nach diesem Zug':'noch '+left+' Züge'}${G.weather?' · '+WEATHER[G.weather.k].ic+' '+WEATHER[G.weather.k].n:''}</small></span></button><div class="selhint">${hint}</div><button id="endBtn" class="endbtn ${myTurn?(moves?'go':'done'):''}" data-k="end" ${myTurn?'':'disabled'}>${myTurn?'Zug beenden':(G.over?'Ende':'Gegner …')}</button>`}
 function renderHand(){const me=G.p[0];const el=$('#pHand');const now=performance.now();if(!LASTHAND)LASTHAND=new Set(me.hand.map(c=>c.uid));me.hand.forEach(c=>{if(!LASTHAND.has(c.uid))DRAWN.set(c.uid,now)});LASTHAND=new Set(me.hand.map(c=>c.uid));const n=me.hand.length;const W=el.clientWidth||innerWidth;const cw=n>1?Math.max(LAY.cw*.5,Math.min(LAY.cw,(W-10)/(n+.12))):LAY.cw;el.style.setProperty('--cw',cw+'px');el.style.setProperty('--selS',LAY.S*LAY.cw/cw);el.style.setProperty('--lift',(cw*1.4-LAY.handH+10)+'px');
  const ov=n>1?Math.min(cw*.06,(W-8-cw*n)/(n-1)):0;const mid=(n-1)/2;const totalW=n*cw+Math.max(0,n-1)*ov;const startX=(W-totalW)/2;const elLeft=el.getBoundingClientRect().left;
  el.innerHTML=me.hand.map((c,i)=>{const d=C[c.id];const sel=UI.sel&&UI.sel.kind==='hand'&&UI.sel.uid===c.uid;const can=G.cur===0&&!G.busy&&!G.over&&canPlay(me,c)&&allowed('play:'+c.id);
@@ -1255,7 +1400,7 @@ async function showFx(){
  if(G&&G.shake){G.shake=false;const f=$('#field');f.classList.remove('bigshake');void f.offsetWidth;f.classList.add('bigshake')}
  if(any)await sleep(560)}
 async function animDeaths(dead){netEmit({t:'die',keys:dead.map(keyOf),bio:Object.fromEntries(dead.map(m=>[keyOf(m),C[m.id].bio]))});let any=false;for(const m of dead){const el=elOf(m);if(!el)continue;any=true;el.classList.add('dying');burst(el,C[m.id].bio,10)}if(any){sfx('die');await sleep(480)}}
-const BURSTC={wald:['#7fc85a','#3f8a3a','#c9a24a'],savanne:['#f2b24a','#c46a22','#e8d27a'],ozean:['#7fd3ea','#ffffff','#2f86b6'],arktis:['#ffffff','#bfe6ff','#8fc3e3'],wueste:['#e8b45c','#c97a3a','#fff0c8'],natur:['#dddddd','#9a9a9a','#ffffff']};
+const BURSTC={wald:['#7fc85a','#3f8a3a','#c9a24a'],savanne:['#f2b24a','#c46a22','#e8d27a'],ozean:['#7fd3ea','#ffffff','#2f86b6'],arktis:['#ffffff','#bfe6ff','#8fc3e3'],wueste:['#e8b45c','#c97a3a','#fff0c8'],gebirge:['#e6edf2','#8d9ba8','#5b6a76'],natur:['#dddddd','#9a9a9a','#ffffff']};
 function burst(el,bio,n){if(RM)return;const r=el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const cols=BURSTC[bio]||BURSTC.wald;
  for(let i=0;i<n;i++){const s=document.createElement('div');s.className='leafp';s.style.background=rnd(cols);s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.appendChild(s);
   const ang=Math.random()*Math.PI*2,dist=40+Math.random()*(n>20?220:70);
@@ -1328,7 +1473,7 @@ function loadPeer(){return new Promise((res,rej)=>{if(window.Peer)return res();c
 function bcConn(code,me){const bc=new BroadcastChannel('revier-mp-'+code);const h={data:[],close:[],open:[]};const c={send:x=>bc.postMessage({from:me,x}),on:(e,f)=>h[e].push(f),close:()=>{bc.postMessage({from:me,bye:1});bc.close()}};
  bc.onmessage=e=>{if(e.data.from===me)return;if(e.data.bye)return h.close.forEach(f=>f());h.data.forEach(f=>f(e.data.x))};setTimeout(()=>h.open.forEach(f=>f()),50);return c}
 function netWire(c){NET.conn=c;c.on('data',raw=>{let m;try{m=typeof raw==='string'?JSON.parse(raw,(k,v)=>v&&v.__set?new Set(v.__set):v):raw}catch(e){return}if(m&&typeof m==='object')netRecv(m)});
- c.on('close',()=>{if(!NET.role)return;const wasGame=G&&G.cfg&&G.cfg.mode==='net'&&!G.over;netClose();if(wasGame){G.over=true;msg(`<h2>Verbindung getrennt</h2><p>Die Verbindung zum anderen Handy ist abgebrochen.</p>`,[{t:'Zum Menü'}]).then(()=>{leaveGame();goTitle()})}else netStatus('Verbindung getrennt.')})}
+ c.on('close',()=>{if(!NET.role)return;if(TR.on){tradeClose(true);netClose();toast('Verbindung getrennt – Tausch beendet');openNet();return}const wasGame=G&&G.cfg&&G.cfg.mode==='net'&&!G.over;netClose();if(wasGame){G.over=true;msg(`<h2>Verbindung getrennt</h2><p>Die Verbindung zum anderen Handy ist abgebrochen.</p>`,[{t:'Zum Menü'}]).then(()=>{leaveGame();goTitle()})}else netStatus('Verbindung getrennt.')})}
 function myDeckCfg(){return buildMine(DECKS[NET.deck]?NET.deck:'wald')}
 async function netHost(){netClose();NET.role='host';const code=String(1000+Math.floor(Math.random()*9000));NET.code=code;
  netStatus(`<div class="netcode">${code}</div><p>Gib diesen Code auf dem anderen Handy unter „Beitreten“ ein.</p><p class="hintsm">Warte auf Mitspieler …</p>`);
@@ -1345,8 +1490,35 @@ async function netJoin(){const code=($('#netCode').value||'').replace(/\D/g,'');
  const peer=new Peer(undefined,{debug:0});NET.peer=peer;
  peer.on('open',()=>{const c=peer.connect('revier-mp-7f3a-'+code,{reliable:true});c.on('open',()=>{netWire(c);hello()})});
  peer.on('error',e=>{netStatus(e.type==='peer-unavailable'?'Kein Spiel mit diesem Code gefunden. Stimmt der Code?':'Fehler bei der Verbindung ('+esc(e.type||'?')+'). Versuch es nochmal.')})}
+/* ---------- Kartentausch ---------- */
+const TR={on:false,mine:null,theirs:null,okMe:false,okThem:false,q:''};
+function tradeOpen(){Object.assign(TR,{on:true,mine:null,theirs:null,okMe:false,okThem:false,q:''});renderTrade();$('#ov-trade').classList.add('on')}
+function tradeClose(silent){TR.on=false;$('#ov-trade').classList.remove('on');if(!silent){netSend({t:'tcancel'});setTimeout(()=>{netClose();openNet()},150)}}
+function tcard(id,who){if(!id)return `<div class="tslot empty">${who==='me'?'Tippe unten eine Karte an,<br>die du anbieten willst':'Dein Gegenüber wählt noch …'}</div>`;const d=C[id];return `<div class="tslot" style="--cw:120px">${cardHTML(d)}</div>`}
+function renderTrade(){const own=Object.entries(SAVE.coll).filter(([id,n])=>n>0&&C[id]&&!C[id].tok).map(([id,n])=>[C[id],n]).filter(([d])=>!TR.q||d.name.toLowerCase().includes(TR.q.toLowerCase())).sort((a,b)=>ORDER.indexOf(a[0].bio)-ORDER.indexOf(b[0].bio)||a[0].cost-b[0].cost||a[0].name.localeCompare(b[0].name)||a[0].rar-b[0].rar);
+ const both=TR.mine&&TR.theirs;
+ $('#tradeBody').innerHTML=`<h2>Karten tauschen</h2><div class="trow"><div><h3>Du gibst</h3>${tcard(TR.mine,'me')}</div><div class="tarrow">⇄</div><div><h3>Du bekommst</h3>${tcard(TR.theirs,'them')}</div></div>
+ <div class="tstat">${both?(TR.okMe&&TR.okThem?'Tausche …':TR.okMe?'Warte auf dein Gegenüber …':TR.okThem?'Dein Gegenüber ist einverstanden.':'Beide Karten gewählt.'):''}</div>
+ <div class="foot2"><button class="btn" data-tok="1" ${both&&!TR.okMe?'':'disabled'}>Tauschen</button><button class="btn ghost" data-tx="1">Beenden</button></div>
+ <input class="tq" id="trQ" type="search" placeholder="Eigene Karte suchen" value="${esc(TR.q)}"><div class="tlist">${own.map(([d,n])=>`<button class="dk-row b-${d.bio} t${d.rar} ${TR.mine===d.id?'sel':''}" data-toffer="${d.id}"><span class="c">${d.cost}</span>${pic(d.img,d.emo)}<span class="n">${d.name}${d.rar>1?`<small> · ${TIERN[d.rar]}</small>`:''}</span><span class="x">×${n}</span></button>`).join('')||'<div class="empty">Keine Karten.</div>'}</div>`}
+function tradeDo(){const give=TR.mine,get=TR.theirs;if(!give||!get||!owned(give)||!C[get]||C[get].tok)return;SAVE.coll[give]=owned(give)-1;if(!SAVE.coll[give])delete SAVE.coll[give];SAVE.coll[get]=owned(get)+1;markNew(get);
+ for(const k of SAVE.decks){if(!k.auto&&k.cards[give]>owned(give)){k.cards[give]=owned(give);if(!k.cards[give])delete k.cards[give]}}SAVE.decks.forEach(k=>{if(k.auto)autoFill(k)});save();sfx('win');
+ toast(`Getauscht: ${C[give].name} gegen ${C[get].name}${C[get].rar>1?' ('+TIERN[C[get].rar]+')':''}!`);Object.assign(TR,{mine:null,theirs:null,okMe:false,okThem:false});renderTrade()}
+function tradeRecv(m){if(m.t==='trade'){tradeOpen();return true}
+ if(!TR.on)return m.t==='offer'||m.t==='tok'||m.t==='tcancel';
+ if(m.t==='offer'){TR.theirs=m.id&&C[m.id]&&!C[m.id].tok?m.id:null;TR.okMe=false;TR.okThem=false;renderTrade();return true}
+ if(m.t==='tok'){TR.okThem=true;if(TR.okMe)tradeDo();else renderTrade();return true}
+ if(m.t==='tcancel'){tradeClose(true);msg('<h2>Tausch beendet</h2><p>Dein Gegenüber hat den Tausch beendet.</p>',[{t:'OK'}]).then(()=>{netClose();openNet()});return true}
+ return false}
+$('#ov-trade').addEventListener('click',e=>{const o=e.target.closest('[data-toffer]');if(o){TR.mine=o.dataset.toffer;TR.okMe=false;TR.okThem=false;netSend({t:'offer',id:TR.mine});sfx('click');return renderTrade()}
+ if(e.target.closest('[data-tok]')){if(!TR.mine||!TR.theirs)return;TR.okMe=true;netSend({t:'tok'});sfx('click');if(TR.okThem)tradeDo();else renderTrade();return}
+ if(e.target.closest('[data-tx]')){sfx('click');tradeClose(false)}});
+$('#ov-trade').addEventListener('input',e=>{if(e.target.id==='trQ'){TR.q=e.target.value;const pos=e.target.selectionStart;renderTrade();const q=$('#trQ');q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}});
+
 function netRecv(m){
+ if(tradeRecv(m))return;
  if(NET.role==='host'){
+  if(m.t==='hello'&&!NET.started&&NET.mode==='trade'){NET.started=true;netSend({t:'trade'});tradeOpen();return}
   if(m.t==='hello'&&!NET.started){NET.started=true;const o=m.deck||{};const id=DECKS[m.deckId]?m.deckId:(DECKS[o.bio]?o.bio:'wald');
    startBattle({mode:'net',net:true,auto:true,me:myDeckCfg(),op:Object.assign(buildMine(id),{hp:30})})}
   else if(m.t==='act')remoteAct(m.a);
@@ -1400,7 +1572,7 @@ function inspectCard(d,extra=''){const cw=Math.min(innerWidth*.6,innerHeight*.55
  $('#ov-insp').classList.add('on')}
 function inspectMinion(m,reason){const d=C[m.id];let st=`<div>Aktuell: <b>${atkOf(m)}</b> Angriff · <b>${m.hp}/${m.maxHp}</b> Leben${m.shield?' · Panzer aktiv':''}${m.stealth?' · getarnt':''}${m.frozen?' · erstarrt':''}</div>`;if(reason)st=`<div class="reason">${reason}</div>`+st;inspectCard(d,st)}
 function reasonNot(m){const d=C[m.id];if(G.cur!==0)return'';if(d.type==='pflanze')return'Pflanzen greifen nicht an.';if(m.frozen)return'Erstarrt – kann diesen Zug nicht angreifen.';if(m.attacks>0)return'Hat in diesem Zug schon angegriffen.';if(m.fresh&&!m.kw.has('flink'))return'Muss sich erst eingewöhnen – greift ab deinem nächsten Zug an.';if(atkOf(m)<=0)return'Hat gerade keinen Angriff.';return''}
-function seasonInfo(){const cur=G?G.season:0;msg(`<h2>Jahreszeiten</h2><p>Sie wechseln alle vier Züge (zwei Runden) und gelten für beide Seiten.</p><div class="slist">${SEASONS.map((s,i)=>`<div class="${i===cur?'cur':''}" style="--sc:${s.c}"><span class="si">${ico(s.ic)}</span><span><b>${s.n} – ${s.k}</b><br>${s.d}</span></div>`).join('')}</div>`,[{t:'Verstanden'}])}
+function seasonInfo(){const cur=G?G.season:0;msg(`<h2>Jahreszeiten</h2><p>Sie wechseln alle vier Züge (zwei Runden) und gelten für beide Seiten.</p><div class="slist">${SEASONS.map((s,i)=>`<div class="${i===cur?'cur':''}" style="--sc:${s.c}"><span class="si">${ico(s.ic)}</span><span><b>${s.n} – ${s.k}</b><br>${s.d}</span></div>`).join('')}</div>${SAVE.weather!==false?`<h2 style="margin-top:10px">Wetter</h2><p>Ab Runde 3 kann zu Beginn einer Runde ein Wetter auftreten (30 %).${G&&G.weather?` <b>Gerade: ${WEATHER[G.weather.k].ic} ${WEATHER[G.weather.k].n}.</b>`:''}</p><div class="slist">${Object.values(WEATHER).map(w=>`<div><span class="si" style="font-size:20px">${w.ic}</span><span><b>${w.n}</b><br>${w.d}</span></div>`).join('')}</div>`:''}`,[{t:'Verstanden'}])}
 function inspectPower(p){const pw=p.power;if(!pw)return;msg(`<h2>${pw.n}</h2><p>Instinkt von ${esc(p.name)} · ${pw.cost} Nahrung<br>${pw.txt}</p>`,[{t:'OK'}])}
 
 /* ---------- Eingabe im Spiel ---------- */
@@ -1500,19 +1672,30 @@ function leaveGame(){document.body.classList.remove('ingame');$('#tut').classLis
 function endGame(win){
  if(!G)return;G.busy=true;matchClear();const cfg=G.cfg;if(cfg.mode==='net'){netEmit({t:'end',hostWin:win});NET.ended=true}sfx(win?'win':'lose');$('#tut').classList.remove('on');render();
  if(win&&cfg.mode!=='net')SAVE.wins++;
+ if(win&&trackable())qEvent('win',{bio:G.p[0].bio,hp:G.p[0].hp,maxHp:G.p[0].maxHp});
  let txt='',btns='';
  if(cfg.mode==='story'){const ch=cfg.ch;
-  if(win){SAVE.story=Math.max(SAVE.story,ch.n);if(ch.reward&&!SAVE.unl[ch.reward]){SAVE.unl[ch.reward]=1;addDeckToColl(ch.reward)}if(ch.n===1)SAVE.tutDone=true;SAVE.amber+=40;txt=`${esc(cfg.op.name)} erkennt deine Stärke an. +40 Bernstein und 2 Kartenpakete.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
+  if(win){SAVE.story=Math.max(SAVE.story,ch.n);if(ch.reward&&!SAVE.unl[ch.reward]){SAVE.unl[ch.reward]=1;addDeckToColl(ch.reward)}if(ch.n===1)SAVE.tutDone=true;SAVE.amber+=ch.n===14?200:ch.act===2?60:40;txt=ch.n===14?'Das Feuer ist gelöscht! +200 Bernstein und 2 Kartenpakete.':`${esc(cfg.op.name)} erkennt deine Stärke an. +${ch.act===2?60:40} Bernstein und 2 Kartenpakete.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
   else{txt='Die Wildnis ist hart. Versuch es noch einmal – vielleicht mit einem anderen Deck?';btns=`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="map">Zur Karte</button>`}}
  else if(cfg.mode==='tut'){if(win)SAVE.tutDone=true;txt=win?'Du kennst jetzt alle Grundlagen. Als Belohnung gibt es ein Kartenpaket!':'Kein Problem – probier es gleich nochmal.';btns=win?`<button class="btn" data-e="fpack">Paket öffnen</button>`:`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="menu">Menü</button>`}
+ else if(cfg.mode==='daily'){const first=win&&SAVE.dailyDone!==today();if(first){SAVE.dailyDone=today();SAVE.amber+=30;ST().dailies++}txt=win?(first?'Herausforderung gemeistert! +30 Bernstein und ein Kartenpaket.':'Wieder geschafft! Die Belohnung gibt es einmal am Tag.'):'Die Herausforderung bleibt – versuch es nochmal.';btns=first?`<button class="btn" data-e="dpack">Paket öffnen</button>`:`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="modes">Spielmodi</button>`}
+ else if(cfg.mode==='arena'){const A=SAVE.arena;if(A){if(win)A.wins++;else A.losses++}const over=!A||A.wins>=7||A.losses>=3;txt=win?`Sieg Nummer ${A?A.wins:''}!`:`Niederlage. Noch ${A?Math.max(0,3-A.losses):0} Leben.`;btns=`<button class="btn" data-e="${over?'arenaend':'arena'}">${over?'Belohnung abholen':'Weiter'}</button>`}
+ else if(cfg.mode==='exp'){const X=SAVE.exp;if(X&&win){X.hp=Math.max(1,G.p[0].hp);X.stage++}const fin=!!(X&&win&&X.stage>=EXP_N);if(X&&win&&!fin)X.pend={k:'menu'};txt=win?(fin?'Der Boss ist besiegt!':`Kampf geschafft. Lebenskraft: ${X?X.hp+'/'+X.maxHp:''}`):'Deine Expedition endet hier.';btns=`<button class="btn" data-e="${!win?'explose':fin?'expwin':'exp'}">${win&&!fin?'Belohnung wählen':'Weiter'}</button>`}
  else if(cfg.mode==='net'){txt=win?'Du hast gewonnen!':'Diesmal war dein Gegenüber stärker.';btns=`<button class="btn" data-e="nmenu">Zum Menü</button>`}
  else{if(win)SAVE.amber+=10;txt=win?'Dein Revier hält stand. +10 Bernstein und ein Kartenpaket!':'Dein Revier ist gefallen.';btns=win?`<button class="btn" data-e="fpack">Paket öffnen</button>`:`<button class="btn" data-e="retry">Revanche</button><button class="btn ghost" data-e="menu">Menü</button>`}
- save();
+ checkAch();save();
  $('#endBody').innerHTML=`${win?pic(G.p[0].img,G.p[0].emo,'endemo'):pic(G.p[1].img,G.p[1].emo,'endemo')}<h2>${win?'Sieg!':'Niederlage'}</h2><p>${txt}</p><div class="btns">${btns}</div>`;
  $('#ov-end').classList.add('on');if(win)confetti()}
 $('#ov-end').addEventListener('click',async e=>{const b=e.target.closest('[data-e]');if(!b)return;sfx('click');const a=b.dataset.e;$('#ov-end').classList.remove('on');const cfg=lastCfg;leaveGame();
  if(a==='npack'||a==='nmenu'){netClose();if(a==='npack')await openPacks(1,'Belohnung');return goTitle()}
  if(a==='retry')return startBattle(cfg);
+ if(a==='dpack'){await openPacks(1,'Tagesbelohnung');return openModes()}
+ if(a==='modes')return openModes();
+ if(a==='arena')return openArena();
+ if(a==='arenaend')return arenaFinish();
+ if(a==='exp')return openExp();
+ if(a==='expwin')return expEnd(true);
+ if(a==='explose')return expEnd(false);
  if(a==='map'||a==='world')return openStory();
  if(a==='fpack'){await openPacks(1,'Belohnung');const i=await msg(`<h2>Wie geht es weiter?</h2>`,[{t:cfg.mode==='tut'?'Zur Story':'Revanche'},{t:'Menü',cls:'ghost'}]);if(i===1)return goTitle();return cfg.mode==='tut'?openStory():startBattle(cfg)}
  if(a==='story')return openStory();
@@ -1520,7 +1703,8 @@ $('#ov-end').addEventListener('click',async e=>{const b=e.target.closest('[data-
  if(a==='outro'){const ch=cfg.ch;playDialog(ch.outro,ch.bio,async()=>{
    await openPacks(2,'Belohnung');
    if(ch.reward){await msg(`${pic(LEAD[ch.reward].img,LEAD[ch.reward].emo,'endemo')}<h2>Belohnung</h2><p>${REWARD[ch.reward]}</p>`,[{t:'Super'}])}
-   if(ch.n===7){await msg(`<div class="endemo emo">🌧️</div><h2>Die Quelle sprudelt wieder</h2><p>Du hast die Story abgeschlossen. Im freien Spiel und in deinem eigenen Deck warten jetzt alle Karten auf dich.</p>`,[{t:'Zum Menü'}]);return goTitle()}
+   if(ch.n===7){await msg(`<div class="endemo emo">🌧️</div><h2>Akt 1 geschafft – die Quelle sprudelt wieder</h2><p>Doch über den Bergen steigt Rauch auf … <b>Akt 2</b> wartet in der Story.</p>`,[{t:'Weiter'}])}
+   if(ch.n===14){await msg(`<div class="endemo emo">❄️</div><h2>Das Feuer ist gelöscht</h2><p>Du hast die ganze Story geschafft. Neue Herausforderungen warten unter <b>Spielmodi</b>: Expedition, Arena und jeden Tag eine neue Herausforderung.</p>`,[{t:'Zum Menü'}]);return goTitle()}
    openStory()})}});
 function openGameMenu(){$('#gmSound').textContent='Ton: '+(SAVE.sound?'an':'aus');$('#gmFast').textContent='Animationen: '+(SAVE.fast?'schnell':'normal');$('#ov-menu').classList.add('on')}
 $('#ov-menu').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
@@ -1552,11 +1736,11 @@ $('#s-dlg').addEventListener('click',e=>{if(!DLG)return;if(e.target.closest('#dS
 /* ---------- Bildschirme ---------- */
 function show(id){if(id!=='s-deck'&&$('#s-deck').classList.contains('on')&&SAVE.newc&&Object.keys(SAVE.newc).length){SAVE.newc={};save()}$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));music(screenTrack(id));if(id!=='s-game'){document.body.classList.remove('ingame');FX.setMode('title')}}
 function goTitle(){renderTitle();show('s-title')}
-function renderTitle(){const nn=SAVE.newc?Object.keys(SAVE.newc).length:0;$('#goDeck').innerHTML=`Meine Decks${nn?` <span class="nwb">${nn} neu</span>`:''}`;$('#resumeBtn').style.display=matchHas()?'':'none';$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,7)} von 7${SAVE.story>=7?' – abgeschlossen':''}`:''}
+function renderTitle(){applyCos();const pb=progBadge();$('#goProg').innerHTML=`Fortschritt${pb?` <span class="nwb">${pb}</span>`:''}`;const nn=SAVE.newc?Object.keys(SAVE.newc).length:0;$('#goDeck').innerHTML=`Meine Decks${nn?` <span class="nwb">${nn} neu</span>`:''}`;$('#resumeBtn').style.display=matchHas()?'':'none';$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,CH.length)} von ${CH.length}${SAVE.story>=CH.length?' – abgeschlossen':''}`:''}
 function openStory(){renderStory();show('s-story')}
-function renderStory(){$('#storyProg').textContent=`${SAVE.story}/7`;
- $('#chList').innerHTML=CH.map(ch=>{const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
-  return `<button class="ch b-${ch.bio} ${done?'done':''} ${open?'':'locked'} ${next?'next':''}" data-ch="${ch.n}"><svg class="bgs"><use href="#bg-${ch.bio}"/></svg><div class="shade"></div>${pic(ch.foe.img,ch.foe.emo,"fe")}<div class="ct"><div class="k">Kapitel ${ch.n}</div><h3>${ch.title}</h3><div class="s">${ch.sub}</div></div><div class="st">${done?'Geschafft':open?'Bereit':'Gesperrt'}</div></button>`}).join('')}
+function renderStory(){$('#storyProg').textContent=`${SAVE.story}/${CH.length}`;
+ $('#chList').innerHTML=CH.map(ch=>{const head=ch.n===1?'<h3 class="act">Akt 1 · Die Reise zur Quelle</h3>':ch.n===8?`<h3 class="act">Akt 2 · Feuer über den Gipfeln${SAVE.story<7?' <small>– nach Kapitel 7</small>':''}</h3>`:'';const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
+  return head+`<button class="ch b-${ch.bio} ${done?'done':''} ${open?'':'locked'} ${next?'next':''}" data-ch="${ch.n}"><svg class="bgs"><use href="#bg-${ch.bio}"/></svg><div class="shade"></div>${pic(ch.foe.img,ch.foe.emo,"fe")}<div class="ct"><div class="k">Kapitel ${ch.n}</div><h3>${ch.title}</h3><div class="s">${ch.sub}</div></div><div class="st">${done?'Geschafft':open?'Bereit':'Gesperrt'}</div></button>`}).join('')}
 $('#chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const ch=CH[+b.dataset.ch-1];if(SAVE.story<ch.n-1){toast('Schließe zuerst das vorige Kapitel ab');return}sfx('click');
  if(ch.tutch)playDialog(ch.intro,ch.bio,()=>startBattle(tutCfg('story',ch,!SAVE.tutDone)),ch);
  else playDialog(ch.intro,ch.bio,()=>openSetup('story',ch),ch)});
@@ -1567,20 +1751,22 @@ function deckList(){const a=Object.keys(DECKS).filter(unl).map(b=>({id:b,name:DE
 function tileHTML(d,sel,kind){return `<button class="tile b-${d.bio} ${sel?'sel':''} ${d.ok===false?'off':''}" data-${kind}="${d.id}"><svg class="bgs"><use href="#bg-${d.bio}"/></svg><div class="shade"></div>${pic(d.lead.img,d.lead.emo,"fe")}<div class="tt"><b>${d.name}</b><small>${esc(d.lead.name)} · ${POW[d.lead.pow].n}</small>${d.note?`<small>${d.note}</small>`:''}</div></button>`}
 function openSetup(mode,ch){SETUP.mode=mode;SETUP.ch=ch||null;upgradeAll();if(SETUP.deck==='custom')SETUP.deck='custom0';if(!SETUP.picked){const i=SAVE.decks.findIndex(d=>d.auto&&customOk(d));const j=SAVE.decks.findIndex(d=>customOk(d));if(i>=0)SETUP.deck='custom'+i;else if(j>=0)SETUP.deck='custom'+j}if(!deckList().some(d=>d.id===SETUP.deck&&d.ok))SETUP.deck='wald';renderSetup();show('s-setup')}
 function renderSetup(){
- $('#setupTitle').textContent=SETUP.mode==='story'?`Kapitel ${SETUP.ch.n}: ${SETUP.ch.title}`:'Freies Spiel';
+ $('#setupTitle').textContent=SETUP.mode==='story'?`Kapitel ${SETUP.ch.n}: ${SETUP.ch.title}`:SETUP.mode==='daily'?'Tägliche Herausforderung':'Freies Spiel';
+ {const di=$('#setupInfo');if(SETUP.mode==='daily'){const d=dailyInfo();const L=LEAD[DECKS[d.bio].lead];di.style.display='';di.innerHTML=`${pic(L.img,L.emo,'mi2')}<div><b>Heute: ${esc(L.name)} (${BIO[d.bio]}) mit seltenen Karten</b><br>Sonderregel <b>${RULES[d.rule].n}</b>: ${RULES[d.rule].d}<br><small>${d.done?'✓ Heute schon geschafft – du kannst trotzdem nochmal spielen.':'Belohnung beim ersten Sieg heute: 30 Bernstein und ein Kartenpaket.'}</small></div>`}else di.style.display='none'}
  $('#myDecks').innerHTML=deckList().map(d=>tileHTML(d,SETUP.deck===d.id,'deck')).join('');
- $('#foeSec').style.display=SETUP.mode==='story'?'none':'';
- const foes=Object.keys(DECKS).filter(b=>b!=='wueste'||SAVE.unl.wueste);if(!foes.includes(SETUP.foe))SETUP.foe='savanne';
+ $('#foeSec').style.display=SETUP.mode==='story'||SETUP.mode==='daily'?'none':'';
+ const foes=Object.keys(DECKS).filter(b=>(b!=='wueste'||SAVE.unl.wueste)&&(b!=='gebirge'||SAVE.unl.gebirge));if(!foes.includes(SETUP.foe))SETUP.foe='savanne';
  $('#foeDecks').innerHTML=foes.map(b=>tileHTML({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b},SETUP.foe===b,'foe')).join('');
  $$('#diffSeg button').forEach(b=>b.classList.toggle('on',b.dataset.d===SETUP.diff))}
 $('#s-setup').addEventListener('click',e=>{const d=e.target.closest('[data-deck]'),f=e.target.closest('[data-foe]'),df=e.target.closest('[data-d]');
  if(d){const x=deckList().find(q=>q.id===d.dataset.deck);if(x&&!x.ok){toast('Dein Deck braucht genau 20 Karten');return}SETUP.deck=d.dataset.deck;SETUP.picked=true;sfx('click');renderSetup()}
  if(f){SETUP.foe=f.dataset.foe;sfx('click');renderSetup()}
  if(df){SETUP.diff=df.dataset.d;sfx('click');renderSetup()}});
-$('#setupBack').onclick=()=>{SETUP.mode==='story'?openStory():goTitle()};
+$('#setupBack').onclick=()=>{SETUP.mode==='story'?openStory():openModes()};
 function buildMine(id){if(String(id).startsWith('custom')){const dk=SAVE.decks[+id.slice(6)||0];if(!dk||!customOk(dk))return null;const L=LEAD[dk.lead]||LEAD.wald;return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(dk.cards)}}const D=DECKS[id];const L=LEAD[D.lead];return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(D.c)}}
 $('#setupGo').onclick=()=>{sfx('click');const mine=buildMine(SETUP.deck);if(!mine)return toast('Dein Deck braucht genau 20 gesammelte Karten');let op;
- if(SETUP.mode==='story'){const f=SETUP.ch.foe;op={name:f.name,emo:f.emo,img:f.img,bio:f.bio,pow:f.power,hp:f.hp,diff:f.diff,rule:f.rule,deck:expand(typeof f.deck==='string'?DECKS[f.deck].c:f.deck)}}
+ if(SETUP.mode==='daily')op=dailyOp();
+ else if(SETUP.mode==='story'){const f=SETUP.ch.foe;op={name:f.name,emo:f.emo,img:f.img,bio:f.bio,pow:f.power,hp:f.hp,diff:f.diff,rule:f.rule,deck:expand(typeof f.deck==='string'?DECKS[f.deck].c:f.deck)}}
  else{const L=LEAD[DECKS[SETUP.foe].lead];op={name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,hp:30,diff:SETUP.diff,deck:expand(DECKS[SETUP.foe].c)}}
  startBattle({mode:SETUP.mode,ch:SETUP.ch,me:mine,op})};
 
@@ -1683,8 +1869,8 @@ $('#ov-card').addEventListener('click',e=>{const ov=$('#ov-card');if(e.target===
  if(e.target.closest('[data-out]')){if(SAVE.custom.auto||!inDeck(v))return;SAVE.custom.cards[v]--;if(!SAVE.custom.cards[v])delete SAVE.custom.cards[v];sfx('click');save();renderSheet();return}
  if(e.target.closest('[data-sell]')){const hit=sellOne(v);SAVE.decks.forEach(k=>{if(k.auto)autoFill(k)});save();sfx('click');toast(`${d.name}${d.rar>1?' ('+TIERN[d.rar]+')':''} verkauft · +${SELL[d.rar]} Bernstein${hit?' – fehlt jetzt in einem Deck':''}`);renderSheet();return}
  if(e.target.closest('[data-up]')){const ts=tiersOf(baseOf(v));const prev=ts[ts.indexOf(v)-1];const cost=CRAFT[d.rar]-CRAFT[C[prev].rar];if(!owned(prev))return;if(SAVE.amber<cost)return toast(`Du brauchst ${cost} Bernstein (du hast ${SAVE.amber})`);
-  SAVE.amber-=cost;SAVE.coll[prev]=owned(prev)-1;if(!SAVE.coll[prev])delete SAVE.coll[prev];SAVE.coll[v]=owned(v)+1;markNew(v);save();upgradeAll();sfx('win');toast(`${d.name} auf ${TIERN[d.rar]} aufgewertet!`);renderSheet();return}
- if(e.target.closest('[data-craft]')){const cost=CRAFT[d.rar];if(SAVE.amber<cost)return toast(`Du brauchst ${cost} Bernstein (du hast ${SAVE.amber})`);SAVE.amber-=cost;SAVE.coll[v]=owned(v)+1;markNew(v);save();upgradeAll();sfx('win');toast(`${d.name} (${TIERN[d.rar]}) hergestellt!`);renderSheet();return}});
+  SAVE.amber-=cost;SAVE.coll[prev]=owned(prev)-1;if(!SAVE.coll[prev])delete SAVE.coll[prev];SAVE.coll[v]=owned(v)+1;markNew(v);save();upgradeAll();statEvent('ups');sfx('win');toast(`${d.name} auf ${TIERN[d.rar]} aufgewertet!`);renderSheet();return}
+ if(e.target.closest('[data-craft]')){const cost=CRAFT[d.rar];if(SAVE.amber<cost)return toast(`Du brauchst ${cost} Bernstein (du hast ${SAVE.amber})`);SAVE.amber-=cost;SAVE.coll[v]=owned(v)+1;markNew(v);save();upgradeAll();statEvent('crafts');sfx('win');toast(`${d.name} (${TIERN[d.rar]}) hergestellt!`);renderSheet();return}});
 /* Auswahl-Fenster (Deck, Anführer, Sammlung) */
 function openPick(html){$('#pickBody').innerHTML=`<button class="xclose" data-close="1" aria-label="Schließen">✕</button>`+html;$('#ov-pick').classList.add('on')}
 function closePick(){$('#ov-pick').classList.remove('on');renderDeck()}
@@ -1731,10 +1917,178 @@ $('#dkAuto').onclick=()=>{const dk=SAVE.custom;const pool=Object.values(C).filte
  if(customCount()<20)toast('Nicht genug Karten gesammelt – gewinne Kämpfe für neue Pakete');else if(added)toast(`${added} Karten ergänzt – deine stärksten, die noch fehlten`);
  sfx('buff');save();renderDeck()};
 
+/* ---------- Fortschritt: Aufgaben, Erfolge, Album, Aussehen ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function ST(){if(!SAVE.st)SAVE.st={wins:0,packs:0,crafts:0,ups:0,quests:0,dailies:0,expWins:0,arenaBest:0,bios:{},flaw:false,full6:false};return SAVE.st}
+const collTotal=()=>Object.entries(SAVE.coll).reduce((a,[id,n])=>a+(C[id]&&!C[id].tok?n:0),0);
+const trackable=()=>G&&G.cfg&&G.cfg.mode!=='net'&&!G.p[0].ai;
+const QKW=['flug','panzer','rudel','tarnung','gift','flink','waechter'];
+const QDEF={
+ win:{n:q=>`Gewinne ${q.g} Kämpfe`,g:[2,3],r:40},
+ winbio:{n:q=>`Gewinne ${q.g}× mit einem Anführer aus ${BIO[q.bio]}`,g:[1,2],r:45},
+ play_tier:{n:q=>`Spiele ${q.g} Tiere aus`,g:[12,18],r:30},
+ play_pflanze:{n:q=>`Spiele ${q.g} Pflanzen aus`,g:[4,6],r:35},
+ play_ereignis:{n:q=>`Spiele ${q.g} Ereignisse aus`,g:[6,9],r:35},
+ kill:{n:q=>`Besiege ${q.g} gegnerische Tiere`,g:[12,20],r:35},
+ hdmg:{n:q=>`Füge gegnerischen Revieren ${q.g} Schaden zu`,g:[40,60],r:30},
+ kw:{n:q=>`Spiele ${q.g} Tiere mit ${KW[q.kw].n}`,g:[5,8],r:35}};
+function newQuest(){const have=new Set((SAVE.q||[]).map(q=>q.k+(q.bio||'')+(q.kw||'')));for(let t=0;t<30;t++){const k=rnd(Object.keys(QDEF));const D=QDEF[k];const q={k,g:rnd(D.g),p:0,r:D.r};
+  if(k==='winbio')q.bio=rnd(Object.keys(LEAD).filter(unl));if(k==='kw')q.kw=rnd(QKW);if(!have.has(q.k+(q.bio||'')+(q.kw||'')))return q}return{k:'win',g:2,p:0,r:40}}
+function questsRefresh(){if(!SAVE.q)SAVE.q=[];if(SAVE.qday!==today()){SAVE.qday=today();SAVE.qrr=false;while(SAVE.q.length<3)SAVE.q.push(newQuest());save()}}
+function qEvent(type,x){if(!trackable())return;const s=ST();let ch=false;
+ for(const q of SAVE.q||[]){if(q.p>=q.g)continue;let add=0;
+  if(type==='win'&&(q.k==='win'||(q.k==='winbio'&&x.bio===q.bio)))add=1;
+  if(type==='play'&&q.k==='play_'+x.type)add=1;
+  if(type==='play'&&q.k==='kw'&&x.type==='tier'&&x.kw.includes(q.kw))add=1;
+  if(type==='kill'&&q.k==='kill')add=1;
+  if(type==='hdmg'&&q.k==='hdmg')add=x;
+  if(add){q.p=Math.min(q.g,q.p+add);ch=true;if(q.p>=q.g)toast(`Aufgabe geschafft: ${QDEF[q.k].n(q)} – im Fortschritt abholen`)}}
+ if(type==='win'){s.wins++;s.bios[x.bio]=1;if(x.hp>=x.maxHp)s.flaw=true;ch=true}
+ if(ch)save();checkAch()}
+function statEvent(k,n=1){const s=ST();if(k==='full6')s.full6=true;else s[k]=(s[k]||0)+n;save();checkAch()}
+const ACH=[
+ {id:'win1',n:'Erster Sieg',d:'Gewinne einen Kampf.',r:25,c:s=>s.wins>=1},
+ {id:'win10',n:'Revierkenner',d:'Gewinne 10 Kämpfe.',r:50,c:s=>s.wins>=10,back:'rinde'},
+ {id:'win50',n:'Revierlegende',d:'Gewinne 50 Kämpfe.',r:150,c:s=>s.wins>=50,board:'nacht'},
+ {id:'akt1',n:'Die Quelle lebt',d:'Schließe Akt 1 der Story ab.',r:100,c:()=>SAVE.story>=7,back:'quelle'},
+ {id:'akt2',n:'Feuer gelöscht',d:'Schließe Akt 2 der Story ab.',r:200,c:()=>SAVE.story>=14,back:'gold',board:'glut'},
+ {id:'allbio',n:'Weltenbummler',d:'Gewinne mit Anführern aus 6 Biomen.',r:100,c:s=>Object.keys(s.bios||{}).length>=6,board:'polar'},
+ {id:'flaw',n:'Unberührt',d:'Gewinne, ohne Lebenskraft zu verlieren.',r:75,c:s=>s.flaw},
+ {id:'full',n:'Volles Revier',d:'Habe 6 Tiere gleichzeitig auf dem Feld.',r:40,c:s=>s.full6},
+ {id:'leg1',n:'Erste Legende',d:'Besitze eine legendäre Karte.',r:50,c:()=>Object.keys(SAVE.coll).some(id=>C[id]&&C[id].rar===4&&SAVE.coll[id]>0),back:'eis'},
+ {id:'coll50',n:'Sammler',d:'Besitze 50 Karten.',r:50,c:()=>collTotal()>=50},
+ {id:'coll150',n:'Großsammler',d:'Besitze 150 Karten.',r:120,c:()=>collTotal()>=150,back:'savanne'},
+ {id:'pack20',n:'Paketjäger',d:'Öffne 20 Kartenpakete.',r:60,c:s=>s.packs>=20},
+ {id:'craft5',n:'Handwerker',d:'Stelle 5 Karten her.',r:40,c:s=>s.crafts>=5},
+ {id:'up5',n:'Aufsteiger',d:'Werte 5 Karten auf.',r:40,c:s=>s.ups>=5},
+ {id:'quest10',n:'Fleißig',d:'Schließe 10 Aufgaben ab.',r:80,c:s=>s.quests>=10,board:'herbst'},
+ {id:'daily5',n:'Jeden Tag ein Abenteuer',d:'Meistere 5 tägliche Herausforderungen.',r:80,c:s=>s.dailies>=5},
+ {id:'exp1',n:'Expeditionsleiter',d:'Schließe eine Expedition siegreich ab.',r:120,c:s=>s.expWins>=1,back:'nacht'},
+ {id:'arena5',n:'Arena-Champion',d:'Erreiche 5 Siege in einem Arena-Lauf.',r:100,c:s=>(s.arenaBest||0)>=5,board:'morgen'}];
+function checkAch(){if(!SAVE.ach)SAVE.ach={};const s=ST();let got=[];for(const a of ACH){if(SAVE.ach[a.id])continue;let ok=false;try{ok=a.c(s)}catch(e){}if(ok){SAVE.ach[a.id]=today();SAVE.amber+=a.r;got.push(a)}}
+ if(got.length){save();got.forEach((a,i)=>setTimeout(()=>{toast(`🏅 Erfolg: ${a.n} · +${a.r} Bernstein${a.back||a.board?' · neues Aussehen':''}`);sfx('win')},i*1600))}}
+const COS_BACK={std:{n:'Waldgrün',a:'#3b5e3a',b:'#2c4a2d',e:'#a87a22'},rinde:{n:'Eichenrinde',a:'#6b4a2e',b:'#523621',e:'#c9a25a'},eis:{n:'Gletschereis',a:'#7fb6d6',b:'#5a93b8',e:'#e8f6ff'},quelle:{n:'Quellwasser',a:'#2f86b6',b:'#226a94',e:'#9fe3ff'},savanne:{n:'Savannengold',a:'#c98a3a',b:'#a96c26',e:'#ffe08a'},nacht:{n:'Sternennacht',a:'#1e2a4a',b:'#141d36',e:'#d8c66a'},gold:{n:'Goldene Glut',a:'#d9a12a',b:'#b37b12',e:'#fff1b0'}};
+const COS_BOARD={std:{n:'Jahreszeiten',t:'transparent'},morgen:{n:'Morgenrot',t:'linear-gradient(#ff9a5a33,#ffd27a22)'},nacht:{n:'Mondnacht',t:'linear-gradient(#0b1638aa,#1b2a5a77)'},herbst:{n:'Goldener Herbst',t:'linear-gradient(#c96a2244,#f2b24a33)'},polar:{n:'Polarlicht',t:'linear-gradient(160deg,#1ec98a33,#7a5cff33,#0b163855)'},glut:{n:'Glutnest',t:'linear-gradient(#3a0a0055,#ff5a1a33)'}};
+const cosUnl=(kind,id)=>id==='std'||ACH.some(a=>a[kind]===id&&SAVE.ach&&SAVE.ach[a.id]);
+function applyCos(){const c=SAVE.cos||{};const b=COS_BACK[c.back]||COS_BACK.std;const r=document.documentElement.style;r.setProperty('--bk-a',b.a);r.setProperty('--bk-b',b.b);r.setProperty('--bk-e',b.e);r.setProperty('--board-tint',(COS_BOARD[c.board]||COS_BOARD.std).t)}
+const PRG={tab:'q'};
+function openProg(tab){questsRefresh();checkAch();if(tab)PRG.tab=tab;renderProg();show('s-prog')}
+function progBadge(){questsRefresh();return(SAVE.q||[]).filter(q=>q.p>=q.g).length}
+function renderProg(){const t=PRG.tab;$('#prgTabs').innerHTML=[['q','Aufgaben'],['a','Erfolge'],['al','Album'],['c','Aussehen']].map(([k,n])=>`<button class="${t===k?'on':''}" data-ptab="${k}">${n}${k==='q'&&progBadge()?` <span class="nwb">${progBadge()}</span>`:''}</button>`).join('');
+ const el=$('#prgBody');
+ if(t==='q'){el.innerHTML=`<p class="lead">Jeden Tag kommen neue Aufgaben dazu (bis zu 3). Sie zählen in Story, freiem Spiel, Expedition, Arena und der täglichen Herausforderung.</p>`+(SAVE.q||[]).map((q,i)=>{const done=q.p>=q.g;return `<div class="qcard ${done?'done':''}"><div class="qt">${QDEF[q.k].n(q)}</div><div class="qbar"><i style="width:${Math.round(q.p/q.g*100)}%"></i><span>${q.p}/${q.g}</span></div><div class="qr">${ico('amber')} ${q.r}${done?`<button class="btn sm" data-qclaim="${i}">Abholen</button>`:SAVE.qrr?'':`<button class="btn sm ghost" data-qre="${i}">Andere Aufgabe</button>`}</div></div>`}).join('')+((SAVE.q||[]).length?'':'<div class="empty">Alle Aufgaben erledigt – morgen gibt es neue.</div>')}
+ else if(t==='a'){const n=ACH.filter(a=>SAVE.ach&&SAVE.ach[a.id]).length;el.innerHTML=`<p class="lead">${n} von ${ACH.length} Erfolgen. Manche schalten neue Kartenrücken oder Spielbretter frei.</p><div class="achs">`+ACH.map(a=>{const ok=SAVE.ach&&SAVE.ach[a.id];return `<div class="ach ${ok?'ok':''}"><span class="am">${ok?'🏅':'🔒'}</span><div><b>${a.n}</b><small>${a.d}</small><small class="rw">${ico('amber')} ${a.r}${a.back?' · Kartenrücken „'+COS_BACK[a.back].n+'“':''}${a.board?' · Spielbrett „'+COS_BOARD[a.board].n+'“':''}</small></div></div>`}).join('')+'</div>'}
+ else if(t==='al'){const rows=ORDER.map(b=>{const all=Object.values(C).filter(d=>!d.tok&&!d.base&&d.bio===b);const got=all.filter(d=>bestOwned(d.id)).length;const tiers=all.reduce((a,d)=>a+tiersOf(d.id).length,0);const gotT=all.reduce((a,d)=>a+tiersOf(d.id).filter(v=>owned(v)).length,0);
+   return `<button class="albrow b-${b}" data-alb="${b}"><svg class="bgs"><use href="#bg-${b==='natur'?'natur':b}"/></svg><div class="shade"></div><div class="at"><b>${BIO[b]}</b><small>${unl(b)?`${got}/${all.length} Karten · ${gotT}/${tiers} Stufen`:'Noch gesperrt – Kapitel '+LOCKCH[b]}</small><div class="qbar"><i style="width:${Math.round(got/all.length*100)}%"></i></div></div></button>`}).join('');
+  el.innerHTML=`<p class="lead">Dein Sammelalbum: wie viele Karten und Stufen du pro Biom schon hast. Antippen zeigt alle Karten des Bioms – auch die fehlenden.</p>${rows}<div class="sumbig" style="margin-top:10px">Gesamt: <b>${collTotal()}</b> Karten</div>`}
+ else{const c=SAVE.cos||{};el.innerHTML=`<h3>Kartenrücken</h3><div class="cosg">${Object.entries(COS_BACK).map(([k,v])=>{const u=cosUnl('back',k);return `<button class="cos ${(c.back||'std')===k?'on':''} ${u?'':'lock'}" data-cback="${k}"><i class="cbkp" style="--bk-a:${v.a};--bk-b:${v.b};--bk-e:${v.e}"></i><small>${u?v.n:'🔒 '+v.n}</small></button>`}).join('')}</div>
+  <h3>Spielbrett</h3><div class="cosg">${Object.entries(COS_BOARD).map(([k,v])=>{const u=cosUnl('board',k);return `<button class="cos ${(c.board||'std')===k?'on':''} ${u?'':'lock'}" data-cboard="${k}"><i class="bdp" style="--tint:${v.t}"></i><small>${u?v.n:'🔒 '+v.n}</small></button>`}).join('')}</div><p class="hintsm">Gesperrtes Aussehen schaltest du über Erfolge frei.</p>`}}
+$('#s-prog').addEventListener('click',e=>{const tb=e.target.closest('[data-ptab]');if(tb){PRG.tab=tb.dataset.ptab;sfx('click');return renderProg()}
+ const cl=e.target.closest('[data-qclaim]');if(cl){const q=SAVE.q[+cl.dataset.qclaim];if(!q||q.p<q.g)return;SAVE.amber+=q.r;SAVE.q.splice(+cl.dataset.qclaim,1);ST().quests++;save();sfx('win');toast(`+${q.r} Bernstein`);checkAch();return renderProg()}
+ const re=e.target.closest('[data-qre]');if(re){if(SAVE.qrr)return;const i=+re.dataset.qre;SAVE.q[i]=newQuest();SAVE.qrr=true;save();sfx('click');return renderProg()}
+ const al=e.target.closest('[data-alb]');if(al){const b=al.dataset.alb;if(!unl(b))return toast(`Wird in Kapitel ${LOCKCH[b]} freigeschaltet`);DK.tab=b;DK.own=false;DK.view='grid';renderDeck();show('s-deck');return}
+ const cb=e.target.closest('[data-cback]');if(cb){if(!cosUnl('back',cb.dataset.cback))return toast('Noch gesperrt – schalte es über einen Erfolg frei');SAVE.cos=Object.assign(SAVE.cos||{},{back:cb.dataset.cback});save();applyCos();sfx('click');return renderProg()}
+ const bd=e.target.closest('[data-cboard]');if(bd){if(!cosUnl('board',bd.dataset.cboard))return toast('Noch gesperrt – schalte es über einen Erfolg frei');SAVE.cos=Object.assign(SAVE.cos||{},{board:bd.dataset.cboard});save();applyCos();sfx('click');return renderProg()}});
+
+/* ---------- Spielmodi: Tägliche Herausforderung, Arena, Expedition ---------- */
+function srng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+const CHAL_RULES=['hitze','arme','winter','duerre','walgesang','panik','funkenflug','duenneluft'];
+const upMap=lvl=>lvl<=0?{}:lvl===1?{1:2}:lvl===2?{1:2,2:3}:{1:3,2:3,3:4};
+function foeCfg(bio,lvl,o={}){const D=DECKS[bio];const L=LEAD[D.lead];return Object.assign({name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,hp:30,diff:'normal',deck:expand(upT(D.c,upMap(lvl)))},o)}
+/* Tägliche Herausforderung */
+function dailyInfo(){const r=srng(hashStr('revier-'+today()));const bios=Object.keys(DECKS);const bio=bios[Math.floor(r()*bios.length)];const rule=CHAL_RULES[Math.floor(r()*CHAL_RULES.length)];return{bio,rule,done:SAVE.dailyDone===today()}}
+function dailyOp(){const d=dailyInfo();return foeCfg(d.bio,1,{hp:32,rule:d.rule,diff:'normal'})}
+function openDaily(){openSetup('daily')}
+/* Kartenangebot (Arena/Expedition) */
+function offerCards(tierW,prefer,n=3,avoid=()=>false){const pool=Object.values(C).filter(d=>!d.tok&&!d.base&&(unl(d.bio)||d.bio===prefer));const tier=rollRar(tierW);const res=[];const used=new Set();
+ for(let t=0;t<60&&res.length<n;t++){let cand=pool.filter(d=>d.rar<=tier&&!used.has(d.id)&&!avoid(d));if(prefer&&Math.random()<.45){const pc=cand.filter(d=>d.bio===prefer);if(pc.length)cand=pc}if(!cand.length)break;const b=rnd(cand);used.add(b.id);res.push(b.rar===tier?b.id:b.id+'@'+tier)}return res}
+const upOne=id=>{const b=baseOf(id);const ts=tiersOf(b);const i=ts.indexOf(id);return i>=0&&i<ts.length-1?ts[i+1]:null};
+function pickLeaders(){const L=Object.keys(LEAD).filter(unl);return shuffle(L).slice(0,3)}
+function miniList(ids){const cnt={};ids.forEach(i=>cnt[i]=(cnt[i]||0)+1);return Object.entries(cnt).map(([i,n])=>[C[i],n]).sort((a,b)=>a[0].cost-b[0].cost).map(([d,n])=>`<div class="dk-row b-${d.bio} t${d.rar}"><span class="c">${d.cost}</span>${pic(d.img,d.emo)}<span class="n">${d.name}${d.rar>1?`<small> · ${TIERN[d.rar]}</small>`:''}</span><span class="x">×${n}</span></div>`).join('')}
+function offerHTML(ids,attr){const cw=Math.min(innerWidth<560?(innerWidth-50)/3:170,170);return `<div class="offer" style="--cw:${cw}px">${ids.map(id=>`<button class="ofc" data-${attr}="${id}">${cardHTML(C[id])}</button>`).join('')}</div><p class="hintsm">Halte eine Karte gedrückt, um sie genauer anzusehen.</p>`}
+function leadPickHTML2(ls,attr){return `<div class="leadpick">${ls.map(b=>`<button class="lp b-${b}" data-${attr}="${b}"><svg class="bgs"><use href="#bg-${b}"/></svg><div class="shade"></div>${pic(LEAD[b].img,LEAD[b].emo,'fe')}<div class="ct"><b>${esc(LEAD[b].name)}</b><small>${BIO[b]} · ${POW[LEAD[b].pow].n}</small></div></button>`).join('')}</div>`}
+/* Arena */
+const ARENA_W=[62,26,9,3];
+function openArena(){renderArena();show('s-arena')}
+function renderArena(){const A=SAVE.arena;const el=$('#arenaBody');const best=ST().arenaBest||0;
+ if(!A){el.innerHTML=`<p class="lead">Baue ein Deck aus zufälligen Karten: Du wählst 20-mal eine von drei Karten. Dann kämpfst du, bis du <b>7 Siege</b> oder <b>3 Niederlagen</b> hast. Deine Sammlung zählt hier nicht – alle starten gleich.</p>
+  <div class="modeinfo"><b>Belohnung</b><br>20 Bernstein + 15 je Sieg · ab 3 Siegen ein Kartenpaket, ab 6 Siegen noch eins · 7 Siege: +100 Bernstein</div>
+  <p class="hintsm">Bester Lauf bisher: ${best} Siege</p><div class="foot2"><button class="btn" data-ar="new">Neuen Lauf starten</button></div>`;return}
+ if(!A.lead){el.innerHTML=`<h3 class="sec">Wähle deinen Anführer</h3>${leadPickHTML2(A.leads,'arlead')}`;return}
+ if(A.picks.length<20){if(!A.cur||!A.cur.length){A.cur=offerCards(ARENA_W,A.lead,3,d=>A.picks.filter(x=>baseOf(x)===d.id).length>=(d.rar===4?1:2));save()}
+  el.innerHTML=`<h3 class="sec">Karte ${A.picks.length+1} von 20</h3>${offerHTML(A.cur,'arpick')}<details class="dkpeek"><summary>Dein Deck bisher (${A.picks.length})</summary>${miniList(A.picks)}</details>`;return}
+ const st=deckStatsIds(A.picks);
+ el.innerHTML=`<div class="arscore"><div><b>${A.wins}</b><small>Siege</small></div><div class="hearts"><span class="hrow">${[0,1,2].map(i=>`<i class="${i<A.losses?'lost':''}">♥</i>`).join('')}</span><small>Leben</small></div></div>
+  <p class="lead">Nächster Gegner: ein zufälliges Biom-Deck, ${A.wins>=4?'mit seltenen und epischen Karten':A.wins>=2?'mit seltenen Karten':'mit Grundkarten'}.</p>
+  <div class="foot2"><button class="btn" data-ar="fight">Kämpfen</button><button class="btn ghost" data-ar="quit">Lauf beenden</button></div>
+  <details class="dkpeek"><summary>Dein Arena-Deck · ${LEAD[A.lead].name} · Ø ${st.avg.toFixed(1)} Nahrung</summary>${miniList(A.picks)}</details>`}
+function deckStatsIds(ids){const cards={};ids.forEach(i=>cards[i]=(cards[i]||0)+1);return deckStats({cards})}
+function arenaFight(){const A=SAVE.arena;const L=LEAD[A.lead];const bio=rnd(Object.keys(DECKS));const lvl=A.wins>=6?3:A.wins>=4?2:A.wins>=2?1:0;
+ startBattle({mode:'arena',me:{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:A.picks.slice()},op:foeCfg(bio,lvl,{diff:A.wins>=5?'hard':'normal'})})}
+async function arenaFinish(){const A=SAVE.arena;if(!A)return;const w=A.wins;let am=20+w*15+(w>=7?100:0);const packs=(w>=3?1:0)+(w>=6?1:0);SAVE.amber+=am;const s=ST();s.arenaBest=Math.max(s.arenaBest||0,w);SAVE.arena=null;save();checkAch();
+ await msg(`<div class="endemo emo">🏟️</div><h2>Arena-Lauf beendet</h2><p><b>${w} Siege.</b> +${am} Bernstein${packs?` und ${packs} Kartenpaket${packs>1?'e':''}`:''}.</p>`,[{t:'Weiter'}]);if(packs)await openPacks(packs,'Arena-Belohnung');openArena()}
+$('#s-arena').addEventListener('click',async e=>{const A=SAVE.arena;const b=e.target.closest('[data-ar]');
+ if(b){sfx('click');const a=b.dataset.ar;if(a==='new'){SAVE.arena={lead:null,leads:pickLeaders(),picks:[],cur:null,wins:0,losses:0};save();return renderArena()}
+  if(a==='fight')return arenaFight();
+  if(a==='quit'){const i=await msg('<h2>Lauf beenden?</h2><p>Du bekommst die Belohnung für deine bisherigen Siege.</p>',[{t:'Beenden'},{t:'Weiterspielen',cls:'ghost'}]);if(i===0)arenaFinish();return}}
+ const l=e.target.closest('[data-arlead]');if(l&&A){A.lead=l.dataset.arlead;save();sfx('click');return renderArena()}
+ const p=e.target.closest('[data-arpick]');if(p&&A&&!suppressOf){A.picks.push(p.dataset.arpick);A.cur=null;save();sfx('card');return renderArena()}});
+/* Expedition */
+const EXP_N=7;const EXP_NODE=['⚔️','⚔️','⚔️','💀','⚔️','⚔️','👑'];
+function openExp(){renderExp();show('s-exp')}
+function renderExp(){const X=SAVE.exp;const el=$('#expBody');
+ if(!X){el.innerHTML=`<p class="lead">Eine Reise durch ${EXP_N} Kämpfe. Deine <b>Lebenskraft bleibt</b> von Kampf zu Kampf erhalten. Nach jedem Sieg wählst du eine Belohnung: eine neue Karte, eine Aufwertung, eine Rast oder du sortierst eine Karte aus. Am Ende wartet ein Boss.</p>
+  <div class="modeinfo"><b>Belohnung</b><br>20 Bernstein je geschafftem Kampf · ab Kampf 4 ein Kartenpaket · Expedition geschafft: +150 Bernstein und 2 Kartenpakete</div><div class="foot2"><button class="btn" data-ex="new">Expedition starten</button></div>`;return}
+ if(!X.lead){el.innerHTML=`<h3 class="sec">Wer führt die Expedition?</h3><p class="hintsm">Du startest mit dem fertigen Deck des Bioms (20 Grundkarten).</p>${leadPickHTML2(X.leads,'exlead')}`;return}
+ const path=`<div class="exmap">${EXP_NODE.map((n,i)=>`<div class="exn ${i<X.stage?'done':i===X.stage?'cur':''}">${i<X.stage?'✓':n}</div>`).join('<i></i>')}</div>
+  <div class="exhp"><span>❤️ ${X.hp}/${X.maxHp}</span><span>🃏 ${X.deck.length} Karten</span><span>${esc(LEAD[X.lead].name)}</span></div>`;
+ if(X.pend){const P=X.pend;let inner='';
+  if(P.k==='menu')inner=`<h3 class="sec">Sieg! Wähle deine Belohnung</h3><div class="exch"><button data-exr="card">🃏<b>Neue Karte</b><small>1 von 3 wählen</small></button><button data-exr="up">⬆️<b>Aufwerten</b><small>Eine Karte eine Stufe höher</small></button><button data-exr="rest">🔥<b>Rast</b><small>+10 Lebenskraft</small></button><button data-exr="rm">✂️<b>Aussortieren</b><small>Eine Karte entfernen</small></button></div>`;
+  if(P.k==='card')inner=`<h3 class="sec">Neue Karte wählen</h3>${offerHTML(P.ids,'expick')}<div class="foot2"><button class="btn ghost" data-exr="menu">Zurück</button></div>`;
+  if(P.k==='up'||P.k==='rm'){const cnt={};X.deck.forEach(i=>cnt[i]=(cnt[i]||0)+1);const rows=Object.entries(cnt).map(([i,n])=>[C[i],n]).filter(([d])=>P.k==='rm'||upOne(d.id)).sort((a,b)=>a[0].cost-b[0].cost);
+   inner=`<h3 class="sec">${P.k==='up'?'Welche Karte aufwerten?':'Welche Karte aussortieren?'}</h3><div class="exlist">${rows.map(([d,n])=>`<button class="dk-row b-${d.bio} t${d.rar}" data-ex${P.k}="${d.id}"><span class="c">${d.cost}</span>${pic(d.img,d.emo)}<span class="n">${d.name}${d.rar>1?`<small> · ${TIERN[d.rar]}</small>`:''}${P.k==='up'?` → <small class="tn t${C[upOne(d.id)].rar}">${TIERN[C[upOne(d.id)].rar]}</small>`:''}</span><span class="x">×${n}</span></button>`).join('')||'<div class="empty">Keine Karte möglich.</div>'}</div><div class="foot2"><button class="btn ghost" data-exr="menu">Zurück</button></div>`}
+  el.innerHTML=path+inner;return}
+ el.innerHTML=path+`<p class="lead">${X.stage===EXP_N-1?'<b>Der Boss wartet.</b> Er hat mehr Lebenskraft und eine Sonderregel.':X.stage===3?'<b>Elite-Kampf:</b> Der Gegner hat eine Sonderregel.':`Kampf ${X.stage+1} von ${EXP_N}.`}</p><div class="foot2"><button class="btn" data-ex="fight">Weiter</button><button class="btn ghost" data-ex="quit">Aufgeben</button></div><details class="dkpeek"><summary>Dein Expeditionsdeck (${X.deck.length})</summary>${miniList(X.deck)}</details>`}
+function expFight(){const X=SAVE.exp;const L=LEAD[X.lead];const st=X.stage;const bio=X.foes[st];const lvl=st>=5?2:st>=2?1:0;const o={diff:st>=4?'hard':'normal'};
+ if(st===3)Object.assign(o,{rule:X.rules[0]});if(st===EXP_N-1)Object.assign(o,{rule:X.rules[1],hp:36,diff:'hard'});
+ startBattle({mode:'exp',me:{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,hp:X.maxHp,startHp:X.hp,deck:X.deck.slice()},op:foeCfg(bio,st===EXP_N-1?3:lvl,o)})}
+async function expEnd(won){const X=SAVE.exp;if(!X)return;const done=won?EXP_N:X.stage;let am=20*done+(won?150:0);const packs=won?2:done>=4?1:0;SAVE.amber+=am;if(won)ST().expWins=(ST().expWins||0)+1;SAVE.exp=null;save();checkAch();
+ await msg(`<div class="endemo emo">${won?'🏔️':'🥾'}</div><h2>${won?'Expedition geschafft!':'Expedition beendet'}</h2><p>${done} von ${EXP_N} Kämpfen geschafft. +${am} Bernstein${packs?` und ${packs} Kartenpaket${packs>1?'e':''}`:''}.</p>`,[{t:'Weiter'}]);if(packs)await openPacks(packs,'Expeditions-Beute');openExp()}
+$('#s-exp').addEventListener('click',async e=>{const X=SAVE.exp;const b=e.target.closest('[data-ex]');
+ if(b){sfx('click');const a=b.dataset.ex;if(a==='new'){const bios=Object.keys(DECKS);SAVE.exp={lead:null,leads:pickLeaders(),deck:[],hp:30,maxHp:30,stage:0,pend:null,foes:Array.from({length:EXP_N},()=>rnd(bios)),rules:shuffle(CHAL_RULES.slice()).slice(0,2)};save();return renderExp()}
+  if(a==='fight')return expFight();
+  if(a==='quit'){const i=await msg('<h2>Expedition aufgeben?</h2><p>Du bekommst die Belohnung für die bisher geschafften Kämpfe.</p>',[{t:'Aufgeben'},{t:'Weiter reisen',cls:'ghost'}]);if(i===0)expEnd(false);return}}
+ if(!X)return;
+ const l=e.target.closest('[data-exlead]');if(l){X.lead=l.dataset.exlead;X.deck=expand(DECKS[X.lead].c);save();sfx('click');return renderExp()}
+ const r=e.target.closest('[data-exr]');if(r&&X.pend){sfx('click');const k=r.dataset.exr;
+  if(k==='menu')X.pend={k:'menu'};if(k==='card')X.pend={k:'card',ids:X.pend.ids||offerCards(X.stage>=4?[30,40,22,8]:[55,32,10,3],X.lead)};if(k==='up')X.pend={k:'up'};if(k==='rm')X.pend={k:'rm'};
+  if(k==='rest'){X.hp=Math.min(X.maxHp,X.hp+10);X.pend=null;toast('+10 Lebenskraft')}save();return renderExp()}
+ const pk=e.target.closest('[data-expick]');if(pk&&X.pend){X.deck.push(pk.dataset.expick);X.pend=null;save();sfx('card');toast(`${C[pk.dataset.expick].name} kommt ins Deck`);return renderExp()}
+ const up=e.target.closest('[data-exup]');if(up&&X.pend){const id=up.dataset.exup;const nx=upOne(id);if(!nx)return;X.deck[X.deck.indexOf(id)]=nx;X.pend=null;save();sfx('win');toast(`${C[nx].name} ist jetzt ${TIERN[C[nx].rar]}`);return renderExp()}
+ const rm=e.target.closest('[data-exrm]');if(rm&&X.pend){if(X.deck.length<=10)return toast('Mindestens 10 Karten müssen bleiben');X.deck.splice(X.deck.indexOf(rm.dataset.exrm),1);X.pend=null;save();sfx('click');return renderExp()}});
+/* Lange drücken auf Angebotskarten = ansehen */
+let suppressOf=false,ofT=null;
+['s-arena','s-exp'].forEach(id=>{const sc=$('#'+id);sc.addEventListener('pointerdown',e=>{const c=e.target.closest('.ofc');suppressOf=false;if(!c)return;clearTimeout(ofT);ofT=setTimeout(()=>{suppressOf=true;const v=c.dataset.arpick||c.dataset.expick;if(v)inspectCard(C[v])},450)});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>sc.addEventListener(t,()=>clearTimeout(ofT)));sc.addEventListener('click',()=>{setTimeout(()=>{suppressOf=false},0)},true)});
+/* Modus-Auswahl */
+function openModes(){renderModes();show('s-modes')}
+function renderModes(){const d=dailyInfo();const A=SAVE.arena,X=SAVE.exp;
+ const tile=(k,ic,t,s,extra='')=>`<button class="mtile" data-mode="${k}"><span class="mi">${ic}</span><span class="mt"><b>${t}</b><small>${s}</small></span>${extra}</button>`;
+ $('#modeList').innerHTML=tile('free','⚔️','Freies Spiel','Gegner und Schwierigkeit frei wählen')
+  +tile('daily','📅','Tägliche Herausforderung',`Heute: ${esc(LEAD[DECKS[d.bio].lead].name)} · ${RULES[d.rule].n}`,d.done?'<span class="mbadge ok">✓</span>':'<span class="mbadge">Neu</span>')
+  +tile('exp','🏔️','Expedition',X&&X.lead?`Unterwegs: Kampf ${X.stage+1}/${EXP_N} · ❤️ ${X.hp}`:'7 Kämpfe am Stück, Belohnungen unterwegs')
+  +tile('arena','🏟️','Arena',A?(A.picks.length<20?`Deckbau: ${A.picks.length}/20 Karten`:`${A.wins} Siege · ${3-A.losses} Leben übrig`):'Zufallsdeck bauen, bis 7 Siege')
+  +tile('net','📱','2 Spieler','Zwei Handys gegeneinander – oder Karten tauschen')
+  +tile('tut','🎓','Tutorial','Die Grundlagen noch einmal')}
+$('#modeList').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;sfx('click');const m=b.dataset.mode;
+ if(m==='free')openSetup('free');if(m==='daily')openDaily();if(m==='exp')openExp();if(m==='arena')openArena();if(m==='net')openNet();if(m==='tut')startBattle(tutCfg('tut',null,true))});
+
 /* ---------- Optionen ---------- */
 function encode(){return'REVIER1-'+btoa(unescape(encodeURIComponent(JSON.stringify(SAVE))))}
-function renderOpts(){$('#optMusic').classList.toggle('on',SAVE.music);$('#optSound').classList.toggle('on',SAVE.sound);$('#optFast').classList.toggle('on',SAVE.fast);$('#codeOut').value=encode();$('#resetBtn').textContent='Fortschritt löschen';delete $('#resetBtn').dataset.c}
+function renderOpts(){$('#optMusic').classList.toggle('on',SAVE.music);$('#optWeather').classList.toggle('on',SAVE.weather!==false);$('#optSound').classList.toggle('on',SAVE.sound);$('#optFast').classList.toggle('on',SAVE.fast);$('#codeOut').value=encode();$('#resetBtn').textContent='Fortschritt löschen';delete $('#resetBtn').dataset.c}
 $('#optSound').onclick=()=>{SAVE.sound=!SAVE.sound;save();renderOpts();sfx('click')};
+$('#optWeather').onclick=()=>{SAVE.weather=SAVE.weather===false;save();renderOpts();sfx('click')};
 $('#optMusic').onclick=()=>{SAVE.music=!SAVE.music;save();renderOpts();sfx('click');mApply()};
 $('#optFast').onclick=()=>{SAVE.fast=!SAVE.fast;save();renderOpts()};
 $('#codeCopy').onclick=async()=>{const t=$('#codeOut');try{await navigator.clipboard.writeText(t.value);toast('Code kopiert')}catch(e){t.focus();t.select();try{document.execCommand('copy');toast('Code kopiert')}catch(x){toast('Bitte den Code markieren und kopieren')}}};
@@ -1799,7 +2153,7 @@ function packOverlay(res,title){return new Promise(done=>{const ov=$('#ov-pack')
  draw();ov.classList.add('on');
  $('#packRow').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(open.has(i))return inspectCard(res[i].d);open.add(i);sfx(res[i].d.rar>=3?'win':'card');draw()};
  $('#packGo').onclick=()=>{if(open.size<res.length){res.forEach((_,i)=>open.add(i));sfx('card');draw();return}ov.classList.remove('on');done()}})}
-async function openPacks(n,title){for(let i=0;i<n;i++)await packOverlay(rollPack(),n>1?`${title} (${i+1}/${n})`:title);upNote(upgradeAll())}
+async function openPacks(n,title){for(let i=0;i<n;i++){await packOverlay(rollPack(),n>1?`${title} (${i+1}/${n})`:title);statEvent('packs')}upNote(upgradeAll())}
 
 /* ---------- Laufende Partie sichern ---------- */
 const MKEY='revier_match_v1';
@@ -1819,6 +2173,10 @@ const RULES={
  kolonie:{n:'Kolonie',d:'Mila startet mit einem Hering auf dem Feld.',start:p=>{for(let i=0;i<1;i++){const m=summon(p,'t_hering');if(m)m.fresh=false}}},
  arme:{n:'Acht Arme',d:'Zu Beginn jedes seiner Züge erstarrt dein stärkstes Tier.',turn:p=>{const t=maxBy(foe(p).board.filter(alive),atkOf);if(t)freeze(t)}},
  winter:{n:'Langer Winter',d:'Der Kampf beginnt mitten im Winter. Tiere ohne Winterfell haben dann −1 Angriff.'},
+ duenneluft:{n:'Dünne Luft',d:'Deine Karten mit 5 oder mehr Kosten kosten 1 Nahrung mehr.'},
+ walgesang:{n:'Walgesang',d:'Zu Beginn jedes ihrer Züge erhalten Tavas Tiere +1 Leben.',turn:p=>p.board.forEach(m=>{if(C[m.id].type==='tier')buff(m,0,1)})},
+ panik:{n:'Panik',d:'Alle Tiere – deine und seine – sind Flink.'},
+ funkenflug:{n:'Funkenflug',d:'Zu Beginn jedes seiner Züge erleidet ein zufälliges Tier (egal auf welcher Seite) 2 Schaden.',turn:p=>{const t=rnd(allMins().filter(m=>alive(m)&&C[m.id].type!=='pflanze'));if(t)dmg(t,2)}},
  duerre:{n:'Ausdörren',d:'Zu Beginn jedes ihrer Züge verlieren alle deine Tiere 1 Leben.',turn:p=>{foe(p).board.forEach(m=>dmg(m,1))}}
 };
 function ruleInfo(){const R=G&&G.rule&&RULES[G.rule];if(R)msg(`<h2>${R.n}</h2><p>${R.d}</p>`,[{t:'Verstanden'}])}
@@ -1838,17 +2196,21 @@ if(!SAVE.coll){SAVE.coll={};Object.keys(DECKS).filter(unl).forEach(addDeckToColl
 let swX=null;$('#pHand').addEventListener('pointerdown',e=>{swX=e.clientX});$('#pHand').addEventListener('pointerup',e=>{if(swX===null||!G)return;const dx=e.clientX-swX;swX=null;if(Math.abs(dx)<40||!UI.sel||UI.sel.kind!=='hand'||G.cur!==0||G.busy)return;const h=G.p[0].hand;let i=h.findIndex(c=>c.uid===UI.sel.uid);if(i<0)return;i=clamp(i+(dx<0?1:-1),0,h.length-1);suppress=true;setTimeout(()=>{suppress=false},350);selectHand(h[i])});
 $('#menuBtn').innerHTML=ico('menu');
 $$('.bk[data-back]').forEach(b=>b.addEventListener('click',()=>{sfx('click');goTitle()}));
+$$('.bk[data-tomodes]').forEach(b=>b.addEventListener('click',()=>{sfx('click');openModes()}));
 $('#s-title').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;sfx('click');const g=b.dataset.go;
  if(g==='story')openStory();
  if(g==='resume')matchResume();
  if(g==='tut')startBattle(tutCfg('tut',null,true));
  if(g==='free')openSetup('free');
+ if(g==='modes')openModes();
+ if(g==='prog')openProg();
  if(g==='net')openNet();
  if(g==='deck'){DK.from=null;renderDeck();show('s-deck')}
  if(g==='rules')show('s-rules');
  if(g==='opts'){renderOpts();show('s-opts')}});
 $('#netBack').onclick=()=>{sfx('click');netClose();goTitle()};
-$('#netHost').onclick=()=>{sfx('click');if(!myDeckCfg())return toast('Wähle ein spielbares Deck');netHost()};
+$('#netTrade').onclick=()=>{sfx('click');netHost().then(()=>{NET.mode='trade'});NET.mode='trade'};
+$('#netHost').onclick=()=>{sfx('click');NET.mode='play';if(!myDeckCfg())return toast('Wähle ein spielbares Deck');netHost()};
 $('#netJoin').onclick=()=>{sfx('click');netJoin()};
 $('#netCode').addEventListener('keydown',e=>{if(e.key==='Enter')netJoin()});
 $('#netCode').addEventListener('blur',()=>setTimeout(()=>{window.scrollTo(0,0);layout()},120));
