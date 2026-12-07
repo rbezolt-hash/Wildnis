@@ -1291,7 +1291,7 @@ function noise(d,v=.1,fc=1200){const a=ac();if(!a)return;const n=Math.floor(a.sa
 const SFX={rare:()=>{tone(880,.18,'sine',.06);tone(1318,.26,'sine',.05,1,.08)},epic:()=>{[523,784,1046,1568].forEach((f,i)=>tone(f,.4,'triangle',.05,1,i*.06));noise(.3,.06,3000)},legend:()=>{tone(65,.9,'sine',.3,.6);noise(.5,.1,300);[392,523,659,784,1046].forEach((f,i)=>tone(f,1.1,'triangle',.06,1,.12+i*.07));[1568,2093].forEach((f,i)=>tone(f,.8,'sine',.03,1,.5+i*.1))},card:()=>{noise(.16,.12,1800);tone(520,.12,'triangle',.04,1.4)},hit:()=>{tone(150,.2,'sine',.25,.5);noise(.1,.12,500)},die:()=>tone(320,.38,'triangle',.1,.4),buff:()=>tone(660,.16,'sine',.07,1.5),season:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.55,'sine',.06,1,i*.09)),win:()=>[523,659,784,1046,1318].forEach((f,i)=>tone(f,.6,'triangle',.08,1,i*.12)),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.6,'sine',.08,1,i*.16)),click:()=>tone(880,.05,'sine',.035),shield:()=>tone(1200,.22,'sine',.07,.7),turn:()=>{tone(392,.25,'triangle',.07);tone(587,.35,'triangle',.06,1,.12)},power:()=>tone(300,.3,'sawtooth',.04,2)};
 function sfx(n){try{SFX[n]&&SFX[n]()}catch(e){}}
 /* ---------- Musik ---------- */
-const MTR={menu:'music/menu.mp3',kampf:'music/kampf.mp3',boss:'music/boss.mp3',story:'music/story.mp3'};const MVOL=.6;
+const MTR={menu:'music/menu.mp3',story:'music/story.mp3',boss:'music/boss.mp3',finale:'music/finale.mp3',sieg:'music/sieg.mp3',niederlage:'music/niederlage.mp3',k_wald:'music/k_wald.mp3',k_savanne:'music/k_savanne.mp3',k_ozean:'music/k_ozean.mp3',k_arktis:'music/k_arktis.mp3',k_gebirge:'music/k_gebirge.mp3',k_wueste:'music/k_wueste.mp3'};const MONCE=new Set(['sieg','niederlage']);const MVOL=.6;
 const MUS={want:'menu',unlocked:false,ctx:null,ch:[],fail:false};
 function mInit(){if(MUS.ctx||MUS.fail)return!!MUS.ctx;try{const C2=new(window.AudioContext||window.webkitAudioContext)();for(let i=0;i<2;i++){const el=new Audio();el.loop=true;el.preload='auto';el.setAttribute('playsinline','');const src=C2.createMediaElementSource(el);const g=C2.createGain();g.gain.value=0;src.connect(g);g.connect(C2.destination);MUS.ch.push({el,g,track:null,t:0})}MUS.ctx=C2;return true}catch(e){MUS.fail=true;return false}}
 function mFade(c,to,dur){const t=MUS.ctx.currentTime;try{c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(to,t+dur)}catch(e){c.g.gain.value=to}}
@@ -1300,12 +1300,16 @@ function mApply(){if(!MUS.unlocked)return;const want=SAVE.music&&!document.hidde
  if(!want){MUS.ch.forEach(c=>{if(MUS.ctx&&!c.el.paused){mFade(c,0,document.hidden?.05:.8);clearTimeout(c.t);c.t=setTimeout(()=>{if(!(SAVE.music&&!document.hidden&&MUS.want===c.track))c.el.pause()},document.hidden?60:850)}});return}
  if(!mInit())return;if(MUS.ctx.state!=='running')MUS.ctx.resume().catch(()=>{});
  let cur=MUS.ch.find(c=>c.track===want);
- if(!cur){cur=MUS.ch.find(c=>c.el.paused)||MUS.ch.reduce((a,b)=>a.g.gain.value<b.g.gain.value?a:b);clearTimeout(cur.t);cur.track=want;cur.el.src=MTR[want];cur.g.gain.value=0;try{cur.el.currentTime=0}catch(e){}}
+ if(!cur){cur=MUS.ch.find(c=>c.el.paused)||MUS.ch.reduce((a,b)=>a.g.gain.value<b.g.gain.value?a:b);clearTimeout(cur.t);cur.track=want;cur.el.loop=!MONCE.has(want);cur.el.src=MTR[want];cur.g.gain.value=0;try{cur.el.currentTime=0}catch(e){}}
  clearTimeout(cur.t);if(cur.el.paused){const pr=cur.el.play();if(pr&&pr.catch)pr.catch(()=>{})}mFade(cur,MVOL,1.4);
  MUS.ch.forEach(c=>{if(c!==cur&&!c.el.paused){mFade(c,0,1.2);clearTimeout(c.t);c.t=setTimeout(()=>{if(c.track!==MUS.want||!SAVE.music)c.el.pause()},1300)}})}
 ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!MUS.unlocked){MUS.unlocked=true;mApply()}else if(SAVE.music&&MUS.want&&MUS.ch.some(c=>c.track===MUS.want&&c.el.paused))mApply()},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)MUS.ch.forEach(c=>{try{c.el.pause()}catch(e){}});else mApply()});
-function screenTrack(id){if(id==='s-game')return G&&G.cfg&&(G.cfg.mode==='story'||G.cfg.mode==='exp'||G.cfg.mode==='daily')&&G.rule?'boss':'kampf';if(id==='s-dlg'||id==='s-story'||(id==='s-setup'&&SETUP.mode==='story'))return'story';return'menu'}
+function battleTrack(){if(!G||!G.cfg)return'k_wald';const cfg=G.cfg,ob=G.p&&G.p[1]&&G.p[1].bio;
+ if(cfg.mode==='story'&&cfg.ch){const ch=cfg.ch;if(ch.n>=CH.length-1||ob==='natur')return'finale';if(ch.reward)return'boss'}
+ else if(ob==='natur')return'finale';else if((cfg.mode==='exp'||cfg.mode==='daily')&&G.rule)return'boss';
+ const k='k_'+(ob||'wald');return MTR[k]?k:'k_wald'}
+function screenTrack(id){if(id==='s-game')return G&&G.over&&G.endTrack?G.endTrack:battleTrack();if(id==='s-dlg'||id==='s-story'||(id==='s-setup'&&SETUP.mode==='story'))return'story';return'menu'}
 
 /* ---------- Spiel-Engine ---------- */
 let G=null,UID=0;
@@ -1839,7 +1843,7 @@ async function startBattle(cfg){
 function tutCfg(mode,ch,hints){const L=LEAD.wald;return{mode,ch,tut:hints,me:{name:L.name,emo:L.emo,img:L.img,bio:'wald',pow:'lockruf',deck:TUT_ME,fixed:true},op:{name:'Frischlings-Rotte',emo:'🐗',img:'t_frischling',bio:'wald',pow:null,hp:20,diff:'tut',deck:TUT_OP,fixed:true}}}
 function leaveGame(){document.body.classList.remove('ingame');$('#tut').classList.remove('on');FX.setMode('title');clearSel()}
 function endGame(win){
- if(!G)return;G.busy=true;matchClear();const cfg=G.cfg;if(cfg.mode==='net'){netEmit({t:'end',hostWin:win});NET.ended=true}sfx(win?'win':'lose');$('#tut').classList.remove('on');render();
+ if(!G)return;G.busy=true;matchClear();const cfg=G.cfg;G.endTrack=win?'sieg':'niederlage';music(G.endTrack);if(cfg.mode==='net'){netEmit({t:'end',hostWin:win});NET.ended=true}sfx(win?'win':'lose');$('#tut').classList.remove('on');render();
  if(win&&cfg.mode!=='net')SAVE.wins++;
  if(win&&trackable())qEvent('win',{bio:G.p[0].bio,hp:G.p[0].hp,maxHp:G.p[0].maxHp});
  let txt='',btns='';
