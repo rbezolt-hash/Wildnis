@@ -62,6 +62,67 @@ html:has(body.ingame){background:#1f3d27}
 .menu{position:relative;display:grid;gap:12px;width:min(340px,86vw);margin-bottom:clamp(6px,3vh,36px)}
 .prog{position:relative;font-size:14px;color:#fff2d0cc;margin-top:4px}
 @media (orientation:landscape) and (max-height:560px){.menu{grid-template-columns:1fr 1fr 1fr;width:min(640px,86vw)}.logo{font-size:clamp(50px,15vh,96px)}.btn{min-height:44px}}
+/* ---- Hauptmenü ---- */
+#s-title{justify-content:flex-start;gap:0;padding-bottom:calc(var(--sab) + 16px)}
+#s-title::before{background:linear-gradient(#0000 40%,#0d1a13d9 72%,#0b1510 100%)}
+.tbar{position:relative;z-index:2;display:flex;align-items:center;width:min(560px,100%);padding:0 14px;gap:8px}
+.tbar .sp{flex:1}
+.chip.amb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 8px;border-radius:999px;background:#0d1a13aa;box-shadow:inset 0 0 0 1px #f0c86a55,0 4px 12px #0006;color:#ffe3a1;font:800 16px/1 "Alegreya Sans",sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.chip.amb svg{width:22px;height:22px}
+.ibtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0d1a13aa;box-shadow:inset 0 0 0 1px #ffffff30,0 4px 12px #0006;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ibtn svg{width:22px;height:22px;fill:#fff2d0}
+.logo-wrap{margin-top:clamp(4px,2.5vh,40px);z-index:1}
+.crest{display:block;width:clamp(90px,24vw,150px);margin:0 auto -.15em;filter:drop-shadow(0 2px 4px #000a);opacity:.95}
+.logo{position:relative;font-size:clamp(62px,17vw,150px)}
+.logo span{position:relative;display:inline-block}
+.logo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fffbe8cc 50%,transparent 60%) no-repeat;background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:logoshine 7s ease-in-out infinite 1.5s;pointer-events:none}
+.logo::after{content:"Revier"}
+@keyframes logoshine{0%,70%{background-position:130% 0}100%{background-position:-30% 0}}
+.tag{letter-spacing:.04em}
+.thero{position:relative;flex:1;min-height:120px;width:min(440px,96vw);margin-top:4px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.thero .halo{position:absolute;left:50%;bottom:6%;width:78%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#ffd98a55,#ffd98a14 45%,transparent 70%);animation:halo 6s ease-in-out infinite}
+@keyframes halo{50%{transform:translateX(-50%) scale(1.08);opacity:.8}}
+.thero .h-deer{position:relative;z-index:2;height:min(94%,340px);max-width:74%;margin-left:14%;object-fit:contain;margin-bottom:5%;filter:drop-shadow(0 10px 18px #000b) drop-shadow(0 0 22px #ffd98a33);transform-origin:50% 100%;animation:breathe 5s ease-in-out infinite}
+.thero .h-owl{position:absolute;z-index:3;left:0;bottom:4%;height:min(34%,130px);object-fit:contain;filter:drop-shadow(0 8px 12px #000b);transform-origin:50% 100%;animation:breathe 4s ease-in-out infinite .8s}
+@keyframes breathe{50%{transform:scale(1.015,1.025)}}
+.thero .hill{position:absolute;z-index:1;left:-10%;right:-10%;bottom:0;width:120%;height:22%}
+.menu2{position:relative;z-index:2;display:grid;gap:12px;width:min(440px,92vw);margin-top:6px}
+.menu2 .btn svg{width:20px;height:20px;fill:currentColor}
+.stc{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:104px;padding:14px 16px 24px 18px;border-radius:20px;text-align:left;overflow:hidden;color:#2a1b04;background:linear-gradient(135deg,#ffe8a6,#f0c86a 45%,#c98a26);box-shadow:inset 0 1px 0 #fffa,inset 0 -3px 0 #0002,0 5px 0 #6e4a10,0 12px 26px #000a;transition:transform .12s}
+.stc:active{transform:translateY(3px)}
+.stc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 50%,#fff6,transparent 55%);pointer-events:none}
+.stc .k{font:800 12px/1 "Alegreya Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.stc .t{font:800 clamp(21px,5.6vw,26px)/1.05 "Alegreya SC",Georgia,serif;margin:5px 0 2px}
+.stc .s{font:500 14px/1.2 "Alegreya Sans",sans-serif;opacity:.8}
+.stc .sbar{position:absolute;left:18px;right:18px;bottom:9px;height:5px;border-radius:9px;background:#5a3a0a33;overflow:hidden}
+.stc .sbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#6e4a10,#3f7a3f)}
+.stc .fo{position:relative;width:84px;height:84px;margin:-6px -4px -10px 0}
+.stc .fo::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,#fff8,#fff0 70%)}
+.stc .fo .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #0007)}
+.stc .fo .emo{font-size:52px;line-height:84px;display:block;text-align:center}
+.stc .sgo{position:absolute;right:12px;top:10px;width:26px;height:26px;border-radius:50%;background:#2a1b04;display:grid;place-items:center;box-shadow:0 2px 6px #0005}
+.stc .sgo svg{width:14px;height:14px;fill:#ffe3a1;margin-left:2px}
+.ttiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ttile{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;min-height:66px;padding:10px 12px;border-radius:16px;background:linear-gradient(#ffffff1c,#ffffff0d);box-shadow:inset 0 0 0 1px #ffffff2e,0 6px 16px #0007;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--parch);transition:transform .12s,background .2s}
+.ttile:active{transform:scale(.97);background:#ffffff26}
+.ttile svg{grid-row:1/3;width:34px;height:34px;padding:6px;border-radius:11px;fill:#ffe3a1;background:linear-gradient(#3f6e45,#244a2c);box-shadow:inset 0 1px 0 #fff3,0 2px 6px #0006}
+.ttile b{font:800 16px/1.1 "Alegreya SC",Georgia,serif;align-self:end}
+.ttile small{font:500 12px/1.2 "Alegreya Sans",sans-serif;opacity:.72;align-self:start;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttile .nwb{position:absolute;top:-7px;right:-5px;margin:0;box-shadow:0 2px 6px #0007}
+@media (prefers-reduced-motion:reduce){.logo::after,.thero .halo,.thero .h-deer,.thero .h-owl{animation:none}}
+@media (min-width:760px) and (orientation:landscape){
+ #s-title.on{display:grid;grid-template-columns:1fr minmax(380px,440px);grid-template-rows:auto auto 1fr;column-gap:5vw;justify-items:center;padding-left:5vw;padding-right:5vw}
+ .tbar{grid-column:1/3;grid-row:1;width:100%}
+ .logo-wrap{grid-column:1;grid-row:2;margin-top:1vh}
+ .thero{grid-column:1;grid-row:3;align-self:stretch;flex:none;width:min(560px,46vw);min-height:0}
+ .menu2{grid-column:2;grid-row:2/4;align-self:center;width:100%}
+}
+@media (orientation:landscape) and (max-height:560px){
+ #s-title.on{display:flex;flex-direction:column}
+ .thero,.crest{display:none}.logo{font-size:clamp(44px,13vh,80px)}.tag{display:none}
+ .menu2{width:min(720px,94vw);grid-template-columns:1.2fr 1fr}.stc{min-height:80px}.ttiles{gap:8px}.ttile{min-height:52px}
+}
+
 .birds{animation:fly 40s linear infinite}
 @keyframes fly{from{transform:translate(-300px,330px)}to{transform:translate(1900px,170px)}}
 
@@ -705,15 +766,18 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 <canvas id="fx"></canvas>
 
 <section id="s-title" class="scr on">
- <div class="logo-wrap"><h1 class="logo">Revier</h1><p class="tag">Das Kartenspiel der Wildnis</p><div class="prog" id="titleProg"></div></div>
- <div class="menu">
-  <button class="btn" data-go="resume" id="resumeBtn" style="display:none">Partie fortsetzen</button>
-  <button class="btn" data-go="story">Story</button>
-  <button class="btn alt" data-go="modes">Spielmodi</button>
-  <button class="btn ghost" data-go="deck" id="goDeck">Meine Decks</button>
-  <button class="btn ghost" data-go="prog" id="goProg">Fortschritt</button>
-  <button class="btn ghost" data-go="rules">Anleitung</button>
-  <button class="btn ghost" data-go="opts">Optionen</button>
+ <div class="tbar"><button class="chip amb" data-go="deck" aria-label="Bernstein"><svg viewBox="0 0 24 24"><path d="M12 2c3.6 3.6 6 7.1 6 10.6A6 6 0 0 1 6 12.6C6 9.1 8.4 5.6 12 2z" fill="url(#amg)"/><path d="M10 9.5c-.9 1.4-1.4 2.6-1.4 3.6" stroke="#fff8" stroke-width="1.4" fill="none" stroke-linecap="round"/><defs><linearGradient id="amg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#c46d12"/></linearGradient></defs></svg><b id="tAmber">0</b></button><span class="sp"></span><button class="ibtn" data-go="opts" aria-label="Optionen"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.4 5.1 1.6 1.2-2 3.4-1.9-.7a8 8 0 0 1-1.9 1.1L16 20.6h-4l-.3-2a8 8 0 0 1-1.9-1.1l-1.9.7-2-3.4 1.6-1.2a8 8 0 0 1 0-2.2L5.9 10.2l2-3.4 1.9.7a8 8 0 0 1 1.9-1.1l.3-2h4l.3 2a8 8 0 0 1 1.9 1.1l1.9-.7 2 3.4-1.6 1.2a8 8 0 0 1 0 2.2z" transform="translate(-2 -.6)"/></svg></button></div>
+ <div class="logo-wrap"><svg class="crest" viewBox="0 0 120 40"><path d="M60 34c-3-6-3-12 0-18 3 6 3 12 0 18z" fill="#f0c86a"/><path d="M57 20c-6-2-11-7-13-14m3 6c-3 0-6-1-8-3m5 8c-4 1-8 0-11-2M63 20c6-2 11-7 13-14m-3 6c3 0 6-1 8-3m-5 8c4 1 8 0 11-2" stroke="#f0c86a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 30h36M76 30h36" stroke="#f0c86a88" stroke-width="1.5" stroke-linecap="round"/></svg><h1 class="logo"><span>Revier</span></h1><p class="tag">Das Kartenspiel der Wildnis</p></div>
+ <div class="thero" aria-hidden="true"><div class="halo"></div><img class="h-owl" src="img/w_uhu.webp" alt=""><img class="h-deer" src="img/w_hirsch.webp" alt=""><svg class="hill" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60C60 30 120 18 200 16s150 16 200 44z" fill="#0f1f16"/></svg></div>
+ <div class="menu2">
+  <button class="btn" data-go="resume" id="resumeBtn" style="display:none"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Partie fortsetzen</button>
+  <button class="stc" data-go="story" id="storyCard"></button>
+  <div class="ttiles">
+   <button class="ttile" data-go="modes"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm3.9 4.1-5.2 2.6-2.6 5.2 5.2-2.6 2.6-5.2zM12 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg><b>Spielmodi</b><small>Arena &amp; mehr</small></button>
+   <button class="ttile" data-go="deck" id="goDeck"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="11" height="15" rx="2" transform="rotate(-10 9 12.5)" opacity=".55"/><rect x="9" y="3.5" width="11" height="15" rx="2" transform="rotate(8 14.5 11)"/></svg><b>Meine Decks</b><small id="tDeckSub">Deckbau</small></button>
+   <button class="ttile" data-go="prog" id="goProg"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.8V17h3v3H8v-3h3v-2.2A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3V3zm-1 4v1a2 2 0 0 0 1.4 1.9A5 5 0 0 1 7 8V7H6zm12 0h-1v1c0 .7-.1 1.3-.4 1.9A2 2 0 0 0 18 8V7z"/></svg><b>Fortschritt</b><small id="tProgSub">Aufgaben · Erfolge</small></button>
+   <button class="ttile" data-go="rules"><svg viewBox="0 0 24 24"><path d="M4 4.5C6.5 3.2 9.3 3.3 12 5c2.7-1.7 5.5-1.8 8-.5V19c-2.5-1.2-5.3-1.1-8 .6-2.7-1.7-5.5-1.8-8-.6V4.5zm2 1.4v10.3c1.7-.4 3.4-.2 5 .6V6.6c-1.6-.9-3.3-1.1-5-.7zm12 0c-1.7-.4-3.4-.2-5 .7v10.2c1.6-.8 3.3-1 5-.6V5.9z"/></svg><b>Anleitung</b><small>Regeln</small></button>
+  </div>
  </div>
 </section>
 
@@ -1840,7 +1904,16 @@ $('#s-dlg').addEventListener('click',e=>{if(!DLG)return;if(e.target.closest('#dS
 /* ---------- Bildschirme ---------- */
 function show(id){if(id!=='s-deck'&&$('#s-deck').classList.contains('on')&&SAVE.newc&&Object.keys(SAVE.newc).length){SAVE.newc={};save()}$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));music(screenTrack(id));if(id!=='s-game'){document.body.classList.remove('ingame');FX.setMode('title')}}
 function goTitle(){renderTitle();show('s-title')}
-function renderTitle(){applyCos();const pb=progBadge();$('#goProg').innerHTML=`Fortschritt${pb?` <span class="nwb">${pb}</span>`:''}`;const nn=SAVE.newc?Object.keys(SAVE.newc).length:0;$('#goDeck').innerHTML=`Meine Decks${nn?` <span class="nwb">${nn} neu</span>`:''}`;$('#resumeBtn').style.display=matchHas()?'':'none';$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,CH.length)} von ${CH.length}${SAVE.story>=CH.length?' – abgeschlossen':''}`:''}
+function renderTitle(){applyCos();const pb=progBadge();
+ const nn=SAVE.newc?Object.keys(SAVE.newc).length:0;const tot=Object.values(SAVE.coll||{}).reduce((a,b)=>a+b,0);
+ $('#tAmber').textContent=SAVE.amber||0;
+ $('#goDeck').querySelector('small').textContent=`${tot} Karten`;
+ $('#goDeck').querySelectorAll('.nwb').forEach(x=>x.remove());if(nn)$('#goDeck').insertAdjacentHTML('beforeend',`<span class="nwb">${nn} neu</span>`);
+ $('#goProg').querySelectorAll('.nwb').forEach(x=>x.remove());if(pb)$('#goProg').insertAdjacentHTML('beforeend',`<span class="nwb">${pb}</span>`);
+ $('#goProg').querySelector('small').textContent=pb?`${pb} bereit`:'Aufgaben';
+ $('#resumeBtn').style.display=matchHas()?'':'none';
+ const done=SAVE.story>=CH.length,ch=CH[Math.min(SAVE.story,CH.length-1)],f=ch.foe;const pct=Math.round(Math.min(SAVE.story,CH.length)/CH.length*100);
+ $('#storyCard').innerHTML=`<div><div class="k">${done?'Story abgeschlossen':SAVE.story?'Story · weiterspielen':'Story · los geht’s'}</div><div class="t">${done?'Die Reise zur Quelle':esc(ch.title)}</div><div class="s">${done?'Alle 18 Kapitel geschafft – spiel sie nochmal!':`Kapitel ${ch.n} von ${CH.length} · ${esc(f.name)}`}</div></div><div class="fo">${pic(done?'w_hirsch':f.img,f.emo)}</div><span class="sgo">${'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</span><div class="sbar"><i style="width:${Math.max(3,pct)}%"></i></div>`}
 function openStory(){renderStory();show('s-story')}
 function renderStory(){$('#storyProg').textContent=`${SAVE.story}/${CH.length}`;
  $('#chList').innerHTML=CH.map(ch=>{const head=(ch.n===1||CH[ch.n-2].part!==ch.part)?`<h3 class="act">${ch.part}</h3>`:'';const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
@@ -2337,7 +2410,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov.on').forEach(o=>{if(
 ART.forEach(a=>{const i=new Image();i.src=`img/${a}.webp`});
 buildTitle();buildRules();renderTitle();layout();fxResize();
 if(window.requestAnimationFrame)requestAnimationFrame(fxLoop);
-window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},MUS,rollPack,doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,entrance,legendIntro,eventScene,_t:{summon:(p,id)=>summon(p,id),playCard:(p,c,t)=>playCard(p,c,t),settle:()=>settle(),dmg:(m,n)=>dmg(m,n),allMins:()=>allMins(),attack:(a,t)=>attack(a,t),endTurn:()=>endTurn()},canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
+window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},MUS,rollPack,doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,renderTitle:()=>renderTitle(),entrance,legendIntro,eventScene,_t:{summon:(p,id)=>summon(p,id),playCard:(p,c,t)=>playCard(p,c,t),settle:()=>settle(),dmg:(m,n)=>dmg(m,n),allMins:()=>allMins(),attack:(a,t)=>attack(a,t),endTurn:()=>endTurn()},canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
 }
 </script>
 <script>
