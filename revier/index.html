@@ -80,7 +80,7 @@ html:has(body.ingame){background:#1f3d27}
 .ch{position:relative;height:166px;border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 6px 18px #0009,inset 0 0 0 2px #ffffff22}
 .ch .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0d1a13f0 0%,#0d1a1399 55%,#0d1a1320)}
 .ch .fe{position:absolute;right:14px;bottom:10px;font-size:82px;filter:drop-shadow(0 6px 8px #0009)}
-.ch .ct{position:absolute;left:18px;top:14px;right:112px}
+.ch .ct{position:absolute;left:18px;top:14px;right:112px}.ch .dif{font-size:10px;letter-spacing:2px;color:#ffd27a;margin-left:8px;text-shadow:0 1px 2px #000;vertical-align:1px}
 .ch .k{font-size:14px;color:var(--gold);font-weight:800}
 .ch h3{font-size:23px;margin:.12em 0 .1em}
 .ch .s{opacity:.85;font-size:15px}
@@ -785,7 +785,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
   <h3>Jahreszeiten</h3><p>Alle zwei Runden (vier Züge) wechselt die Jahreszeit. Sie gilt für beide Seiten.</p><div class="gl" id="rulesSeasons"></div>
   <h3>Schlüsselwörter</h3><div class="gl" id="rulesKw"></div>
   <h3>Bedienung</h3><ul><li><b>Karte ausspielen:</b> Karte antippen (sie wird groß), dann nochmal tippen. Braucht sie ein Ziel, leuchten die Ziele rot – Ziel antippen.</li><li><b>Angreifen:</b> Grün leuchtendes Tier antippen, dann ein rot leuchtendes Ziel. Die <b>Kampfvorschau</b> zeigt einen Totenkopf bei jedem Tier, das sterben würde, sonst das restliche Leben. Nochmal tippen greift an.</li><li><b>Handkarten lesen:</b> Karte antippen, sie wird groß und du kannst den Effekt lesen. Nach links oder rechts wischen blättert durch die Hand. Nochmal tippen spielt sie aus; braucht sie ein Ziel, wird sie kleiner und die Ziele leuchten rot.</li><li><b>Details:</b> Karte oder Tier gedrückt halten. Gegnerische Tiere einfach antippen.</li></ul>
-  <h3>Story</h3><p>Sieben Kapitel führen dich durch Wald, Savanne, Küste, Eis und Wüste. Jeder Sieg über einen Anführer bringt 40 Bernstein und 2 Kartenpakete, manche schalten zusätzlich ein neues Deck frei.</p>
+  <h3>Story</h3><p>18 Kapitel führen dich durch Wald, Savanne, Küste, Eis, Berge und Wüste – und zurück in dein Tal. Jeder Gegner ist etwas stärker als der vorige: mehr Leben, klügeres Spiel, bessere Karten. Jeder Sieg bringt Bernstein und 2 Kartenpakete, manche schalten zusätzlich ein neues Biom frei. Kapitel lassen sich jederzeit wiederholen – auch für weitere Belohnungen.</p>
   <h3>Sammlung, Pakete und Bernstein</h3><p>Jeder Sieg bringt <b>Kartenpakete</b> mit 3 Karten (die dritte ist mindestens selten). Neue Karten landen in deiner Sammlung, und nur gesammelte Karten kannst du in deine eigenen Decks einbauen. Bessere Stufen sind seltener: In etwa jedem 4.–5. Paket steckt eine epische Karte, eine legendäre nur in etwa jedem 30. Paket. Ziehst du eine Karte, die du in genau dieser Stufe schon 2× hast (legendäre 1×), bekommst du stattdessen <b>Bernstein</b> (Gewöhnlich 5, Selten 12, Episch 30, Legendär 80). Karten, die du nicht brauchst – z. B. schwächere Stufen –, kannst du im Deckbau (Karte gedrückt halten) <b>verkaufen</b> und bekommst die Hälfte (3, 6, 15, 40 Bernstein). Mit Bernstein stellst du gezielt Karten her: Der Preis steht im Deckbau oben an jeder Karte, die dir noch fehlt oder die du aufwerten kannst. Fehlende Karte antippen oder Karte gedrückt halten → „Herstellen“ (gewöhnlich 30, selten 80, episch 200, legendär 500).</p>
   <h3>Stufen</h3><p>Jede Karte gibt es in mehreren <b>Stufen</b>: Gewöhnlich (weiß), <b style="color:#7cc6ff">Selten</b> (blau), <b style="color:#cfa1ff">Episch</b> (lila) und <b style="color:#ffe57a">Legendär</b> (gold). Eine Karte startet in ihrer Grundstufe und kann nur höher vorkommen. Jede Stufe darüber macht sie stärker:</p><ul><li><b>Tiere:</b> +0/+1, dann +1/+1, dann +2/+2</li><li><b>Pflanzen:</b> +1, +2 oder +3 Leben</li><li><b>Ereignisse:</b> zusätzlich 2 Leben für dein Revier, dann 1 Nahrung billiger, dann 1 billiger und du ziehst eine Karte</li></ul><p>Du hast <b>drei eigene Decks</b>. Schaltest du bei einem <b>Automatisch</b> ein, stellt es sich selbst aus deinen besten Karten zusammen und aktualisiert sich bei jeder neuen Karte – Deck 1 ist anfangs automatisch. Vor jedem Kampf wählst du, welches Deck mitspielt. Pro Deck höchstens 2 gleiche Karten, egal welche Stufe – legendäre nur 1. <b>Auffüllen</b> ergänzt einmalig die fehlenden Plätze mit deinen stärksten Karten, die noch nicht im Deck sind – danach bleibt das Deck so, bis du es änderst. Im Deckbau siehst du jede Stufe als eigene Karte und wählst selbst, welche ins Deck kommt. Bekommst du eine bessere Stufe aus einem Paket oder durch Herstellen, wird sie automatisch gegen eine schwächere im Deck getauscht.</p><p><b>Aufwerten:</b> Karte im Deckbau gedrückt halten (oder eine fehlende antippen). Dort kannst du jede Stufe herstellen oder eine vorhandene Karte gegen Bernstein eine Stufe höher bringen (Gewöhnlich→Selten 50, Selten→Episch 120, Episch→Legendär 300).</p>
   <h3>Spielmodi</h3><ul><li><b>Freies Spiel:</b> Gegner und Schwierigkeit frei wählen.</li><li><b>Tägliche Herausforderung:</b> Jeden Tag ein anderer Gegner mit Sonderregel. Beim ersten Sieg des Tages: 30 Bernstein und ein Kartenpaket.</li><li><b>Expedition:</b> 7 Kämpfe am Stück, deine Lebenskraft bleibt erhalten. Nach jedem Sieg wählst du: neue Karte, Aufwertung, Rast (+10 Leben) oder eine Karte aussortieren. Am Ende wartet ein Boss.</li><li><b>Arena:</b> Du wählst 20-mal 1 von 3 zufälligen Karten und kämpfst, bis du 7 Siege oder 3 Niederlagen hast. Belohnung nach Siegen.</li></ul>
@@ -965,18 +965,18 @@ T('w_eichhorn','Eichhörnchen','🐿️','wald',1,1,2,'',{txt:'<b>Vorrat:</b> St
 T('w_igel','Igel','🦔','wald',2,1,3,'panzer dornen');
 T('w_fuchs','Rotfuchs','🦊','wald',2,3,2,'tarnung');
 T('w_dachs','Dachs','🦡','wald',2,2,4,'waechter');
-T('w_specht','Buntspecht','🐦','wald',2,2,1,'',{txt:'<b>Auftauchen:</b> 1 Schaden an ein Ziel.',bc:{t:'any',ai:'dmg',v:1,f:(p,t,s)=>dmg(t,1,s)}});
-T('w_wolf','Grauwolf','🐺','wald',3,3,3,'rudel');
-T('w_keiler','Keiler','🐗','wald',3,3,3,'flink');
+T('w_specht','Buntspecht','🐦','wald',2,2,2,'',{txt:'<b>Auftauchen:</b> 1 Schaden an ein Ziel.',bc:{t:'any',ai:'dmg',v:1,f:(p,t,s)=>dmg(t,1,s)}});
+T('w_wolf','Grauwolf','🐺','wald',3,3,4,'rudel');
+T('w_keiler','Keiler','🐗','wald',3,4,3,'flink');
 T('w_uhu','Uhu','🦉','wald',3,3,4,'flug',{},2);
-T('w_hirsch','Rothirsch','🦌','wald',4,4,5,'waechter',{},2);
-T('w_leitwolf','Leitwolf','🐺','wald',5,4,4,'rudel',{txt:'<b>Auftauchen:</b> Rufe zwei 2/2 Jungwölfe mit Rudel herbei.',bc:{f:p=>{summon(p,'t_jungwolf');summon(p,'t_jungwolf')}}},3);
+T('w_hirsch','Rothirsch','🦌','wald',4,4,6,'waechter',{},2);
+T('w_leitwolf','Leitwolf','🐺','wald',5,4,5,'rudel',{txt:'<b>Auftauchen:</b> Rufe zwei 2/2 Jungwölfe mit Rudel herbei.',bc:{f:p=>{summon(p,'t_jungwolf');summon(p,'t_jungwolf')}}},3);
 T('w_ursa','Bärin Ursa','🐻','wald',7,6,8,'waechter',{txt:'<b>Auftauchen:</b> Dein Revier erhält 5 Leben zurück.',bc:{f:p=>heal(p,5)}},4);
 P('w_eiche','Alte Eiche','🌳','wald',2,5,'waechter',{txt:'<b>Zugbeginn:</b> Erhält +1 Leben.',start:(p,m)=>buff(m,0,1)},2);
 P('w_beere','Heidelbeerstrauch','🫐','wald',2,3,'',{txt:'<b>Zugbeginn:</b> Dein Revier erhält 2 Leben zurück.',start:p=>heal(p,2)});
 P('w_pilz','Fliegenpilz','🍄','wald',2,2,'waechter',{txt:'<b>Sporen:</b> Stirbt er, erleiden alle gegnerischen Tiere 1 Schaden.',death:p=>foe(p).board.forEach(m=>dmg(m,1))});
 // Herbeigerufene Tiere
-T('t_hase','Feldhase','🐇','wald',1,1,1,'flink',{tok:1});
+T('t_hase','Feldhase','🐇','wald',1,1,2,'flink',{tok:1});
 T('t_funke','Funkenflug','🔥','natur',1,1,1,'flink',{tok:1,txt:'Ein Funke, der überall Feuer fängt.'});
 T('t_glut','Glutnest','🔥','natur',3,3,3,'',{tok:1,txt:'<b>Stirbt es:</b> 1 Schaden an dein Revier.',death:p=>dmg(foe(p),1)});
 T('t_flamme','Flammenwand','🔥','natur',5,4,6,'waechter',{tok:1});
@@ -996,7 +996,7 @@ T('s_geier','Geier','🦅','savanne',3,2,3,'flug aas',{},2);
 T('s_krokodil','Nilkrokodil','🐊','savanne',5,5,5,'tarnung');
 T('s_giraffe','Giraffe','🦒','savanne',4,3,5,'',{txt:'<b>Weitblick:</b> Beim Auftauchen ziehst du eine Karte.',bc:{f:p=>drawN(p,1)}});
 T('s_loewe','Löwe','🦁','savanne',5,5,5,'',{txt:'<b>Auftauchen:</b> Alle anderen eigenen Tiere erhalten +1 Angriff.',bc:{f:(p,t,s)=>p.board.forEach(m=>{if(m!==s)buff(m,1,0)})}},3);
-T('s_nashorn','Spitzmaulnashorn','🦏','savanne',6,5,6,'panzer flink',{},3);
+T('s_nashorn','Spitzmaulnashorn','🦏','savanne',6,5,6,'flink',{},3);
 T('s_elefant','Elefantin Amani','🐘','savanne',8,7,8,'waechter',{txt:'<b>Auftauchen:</b> 2 Schaden an alle gegnerischen Tiere.',bc:{f:p=>foe(p).board.forEach(m=>dmg(m,2))}},4);
 P('s_palme','Oasenpalme','🌴','savanne',3,4,'',{txt:'<b>Zugbeginn:</b> Alle eigenen Charaktere erhalten 1 Leben zurück.',start:p=>{heal(p,1);p.board.forEach(m=>heal(m,1))}},2);
 // Ozean
@@ -1006,20 +1006,20 @@ T('o_qualle','Feuerqualle','🪼','ozean',2,1,3,'gift');
 T('o_kugelfisch','Kugelfisch','🐡','ozean',2,1,3,'waechter dornen');
 T('o_otter','Seeotter','🦦','ozean',2,2,2,'',{txt:'<b>Auftauchen:</b> Ein Ziel erhält 3 Leben zurück.',bc:{t:'any',ai:'heal',f:(p,t)=>heal(t,3)}});
 T('o_kalmar','Kalmar','🦑','ozean',3,3,3,'tarnung');
-T('o_seehund','Seehund','🦭','ozean',3,2,4,'',{txt:'<b>Auftauchen:</b> Ein anderes eigenes Tier erhält Panzer.',bc:{t:'friendlyMinion',ai:'shield',f:(p,t)=>{t.shield=true;fx(t,'Panzer','blk')}}});
-T('o_delfin','Delfin','🐬','ozean',3,2,3,'rudel',{txt:'<b>Auftauchen:</b> Ziehe eine Karte.',bc:{f:p=>drawN(p,1)}},2);
+T('o_seehund','Seehund','🦭','ozean',3,3,4,'',{txt:'<b>Auftauchen:</b> Ein anderes eigenes Tier erhält Panzer.',bc:{t:'friendlyMinion',ai:'shield',f:(p,t)=>{t.shield=true;fx(t,'Panzer','blk')}}});
+T('o_delfin','Delfin','🐬','ozean',3,3,3,'rudel',{txt:'<b>Auftauchen:</b> Ziehe eine Karte.',bc:{f:p=>drawN(p,1)}},2);
 T('o_schildkroete','Meeresschildkröte','🐢','ozean',4,2,6,'waechter panzer',{},2);
 T('o_krake','Riesenkrake','🐙','ozean',5,4,5,'',{txt:'<b>Umklammern:</b> Beim Auftauchen erstarrt ein gegnerisches Tier einen Zug lang.',bc:{t:'enemyMinion',ai:'freeze',f:(p,t)=>freeze(t)}},3);
 T('o_hai','Weißer Hai','🦈','ozean',6,6,5,'flink',{},3);
 T('o_wal','Blauwal Okeanos','🐋','ozean',9,8,10,'waechter',{txt:'<b>Auftauchen:</b> Alle anderen eigenen Tiere erhalten +2/+2.',bc:{f:(p,t,s)=>p.board.forEach(m=>{if(m!==s)buff(m,2,2)})}},4);
-P('o_koralle','Korallenriff','🪸','ozean',3,4,'',{txt:'<b>Zugbeginn:</b> Rufe einen 1/1 Hering mit Rudel herbei.',start:p=>summon(p,'t_hering')},2);
+P('o_koralle','Korallenriff','🪸','ozean',3,5,'',{txt:'<b>Zugbeginn:</b> Rufe einen 1/1 Hering mit Rudel herbei.',start:p=>summon(p,'t_hering')},2);
 // Arktis
 T('a_pinguin','Kaiserpinguin','🐧','arktis',1,1,3,'winterfell rudel');
 T('a_hase','Schneehase','🐇','arktis',1,2,1,'winterfell tarnung');
 T('a_polarfuchs','Polarfuchs','🦊','arktis',2,3,1,'winterfell flink');
 T('a_vielfrass','Vielfraß','🦡','arktis',2,2,2,'winterfell aas');
 T('a_polarwolf','Polarwolf','🐺','arktis',3,3,3,'winterfell rudel');
-T('a_schneeeule','Schneeeule','🦉','arktis',3,3,3,'winterfell flug');
+T('a_schneeeule','Schneeeule','🦉','arktis',3,3,4,'winterfell flug');
 T('a_rentier','Rentier','🦌','arktis',3,3,4,'winterfell',{txt:'<b>Auftauchen:</b> Ist Winter, ziehst du eine Karte.',bc:{f:p=>{if(G.season===3)drawN(p,1)}}});
 T('a_walross','Walross','🦭','arktis',4,3,6,'winterfell waechter',{},2);
 T('a_moschus','Moschusochse','🐂','arktis',5,4,6,'winterfell waechter panzer',{},2);
@@ -1030,9 +1030,9 @@ P('a_flechte','Rentierflechte','🌿','arktis',1,3,'winterfell',{txt:'<b>Zugbegi
 T('d_maus','Wüstenspringmaus','🐁','wueste',1,1,1,'tarnung',{txt:'<b>Vorrat:</b> Stirbt sie, ziehst du eine Karte.',death:p=>drawN(p,1)});
 T('d_fennek','Fennek','🦊','wueste',2,2,2,'tarnung');
 T('d_kaefer','Skarabäus','🪲','wueste',2,2,3,'panzer');
-T('d_kamel','Dromedar','🐫','wueste',4,3,7,'waechter',{},2);
+T('d_kamel','Dromedar','🐫','wueste',4,3,6,'waechter',{},2);
 T('d_waran','Komodowaran','🦎','wueste',6,5,6,'gift',{},4);
-P('d_kaktus','Saguaro-Kaktus','🌵','wueste',2,5,'waechter dornen');
+P('d_kaktus','Saguaro-Kaktus','🌵','wueste',2,4,'waechter dornen');
 T('g_dohle','Alpendohle','🐦‍⬛','gebirge',1,1,1,'flug seil');
 T('g_murmel','Murmeltier','🦫','gebirge',1,1,2,'seil',{txt:'<b>Warnpfiff:</b> Auftauchen: Ein anderes eigenes Tier erhält Panzer.',bc:{t:'friendlyMinion',ai:'buff',f:(p,t)=>{t.shield=true}}});
 T('g_salamander','Alpensalamander','🦎','gebirge',2,1,2,'gift');
@@ -1081,11 +1081,11 @@ E('e_treibsand','Treibsand','⏳','wueste',3,'Vernichte ein Tier mit 3 oder weni
 E('e_oase','Oase','🏝️','wueste',3,'Dein Revier erhält 6 Leben zurück.',{ai:'healself',f:p=>heal(p,6)});
 
 const DECKS={
- wald:{n:'Waldbund',lead:'wald',c:{w_eichhorn:2,e_vorrat:1,w_fuchs:2,w_dachs:2,w_specht:2,w_wolf:2,w_keiler:2,w_uhu:2,w_hirsch:1,w_leitwolf:1,w_ursa:1,w_eiche:1,e_stein:1}},
+ wald:{n:'Waldbund',lead:'wald',c:{e_brunft:2,w_fuchs:2,w_dachs:2,w_specht:2,w_wolf:2,w_keiler:2,w_uhu:2,w_hirsch:1,w_leitwolf:1,w_ursa:1,w_eiche:1,e_stein:2}},
  savanne:{n:'Savannenherde',lead:'savanne',c:{s_ameise:2,s_skorpion:2,s_zebra:1,s_pavian:2,s_gepard:2,s_mamba:1,s_geier:2,s_krokodil:2,s_giraffe:1,s_loewe:1,s_nashorn:1,s_elefant:1,e_bienen:1,e_herde:1}},
  ozean:{n:'Gezeitenschwarm',lead:'ozean',c:{o_krabbe:2,o_hering:1,o_koralle:1,o_qualle:2,o_kugelfisch:1,o_otter:2,o_kalmar:2,o_seehund:2,o_delfin:2,o_schildkroete:1,o_krake:1,o_hai:1,o_wal:1,e_flut:1}},
  arktis:{n:'Nordwind',lead:'arktis',c:{a_pinguin:2,a_hase:2,a_polarfuchs:2,a_vielfrass:1,a_polarwolf:2,a_schneeeule:2,a_rentier:2,a_walross:1,a_flechte:1,a_moschus:1,a_orca:1,a_nanuq:1,e_boe:1,e_schneesturm:1}},
- wueste:{n:'Staubsturm',lead:'wueste',c:{d_maus:2,s_skorpion:2,d_fennek:2,d_kaefer:2,d_kaktus:2,d_kamel:2,s_geier:2,d_waran:1,s_mamba:1,e_sand:2,e_hitze:1,e_stein:1}},
+ wueste:{n:'Staubsturm',lead:'wueste',c:{d_maus:2,s_skorpion:2,d_fennek:2,d_kaefer:2,d_kaktus:2,d_kamel:2,s_geier:2,d_waran:1,s_mamba:1,e_sand:1,e_hitze:1,e_stein:1,e_oase:1}},
  gebirge:{n:'Bergwacht',lead:'gebirge',c:{g_dohle:2,g_murmel:2,g_gams:2,g_salamander:1,g_schneehuhn:1,g_steinbock:2,g_edelweiss:2,g_luchs:1,g_adler:1,g_bartgeier:1,g_leopard:1,g_ardo:1,g_latsche:1,e_felssturz:1,e_gipfelsturm:1}}
 };
 const WOLF={w_wolf:2,w_leitwolf:1,w_fuchs:2,w_dachs:2,w_eichhorn:2,w_keiler:2,w_uhu:1,w_specht:2,w_igel:2,w_hirsch:1,w_pilz:1,e_vorrat:1,e_stein:1};
@@ -1095,7 +1095,7 @@ const TUT_ME=['w_eichhorn','w_dachs','w_specht','w_wolf','w_keiler','w_uhu','w_i
 const TUT_OP=['t_frischling','w_igel','w_keiler','t_frischling','w_eichhorn','t_frischling','w_dachs','w_keiler','w_pilz','t_frischling','w_fuchs','w_wolf','w_eichhorn','w_dachs','w_uhu','w_keiler','w_wolf','t_frischling','w_igel','w_hirsch'];
 
 const POW={
- lockruf:{n:'Lockruf',cost:2,t:null,txt:'Rufe einen 1/1 Feldhasen mit Flink herbei.',i:'paw',f:p=>summon(p,'t_hase')},
+ lockruf:{n:'Lockruf',cost:2,t:null,txt:'Rufe einen 1/2 Feldhasen mit Flink herbei.',i:'paw',f:p=>summon(p,'t_hase')},
  heulen:{n:'Heulen',cost:2,t:null,txt:'Rufe einen 1/1 Wolfswelpen mit Rudel herbei.',i:'paw',f:p=>summon(p,'t_welpe')},
  glut:{n:'Sonnenglut',cost:2,t:'any',ai:'dmg',v:1,txt:'Füge einem Ziel 1 Schaden zu.',i:'sun',f:(p,t)=>dmg(t,1)},
  stroemung:{n:'Strömung',cost:2,t:'friendlyMinion',ai:'buff',txt:'Ein eigenes Tier erhält +1/+1.',i:'wave',f:(p,t)=>buff(t,1,1)},
@@ -1128,59 +1128,78 @@ const baseOf=id=>id.split('@')[0];
 const tiersOf=bid=>{const b=C[bid];const a=[];for(let t=b.rar;t<=4;t++)a.push(t===b.rar?bid:bid+'@'+t);return a};
 Object.assign(LEAD.wald,{img:'w_hirsch'});Object.assign(LEAD.savanne,{img:'L_asha'});Object.assign(LEAD.ozean,{img:'L_tava'});Object.assign(LEAD.arktis,{img:'a_nanuq'});Object.assign(LEAD.wueste,{img:'L_duerre'});Object.assign(LEAD.gebirge,{img:'g_ardo'});
 const unl=b=>b==='wald'||b==='natur'||!!SAVE.unl[b];
-const LOCKCH={savanne:3,ozean:5,arktis:6,wueste:7,gebirge:8};
+const LOCKCH={savanne:5,ozean:8,arktis:10,gebirge:12,wueste:16};
 
 const SPK={otti:{n:'Ottilie',t:'Uhu',e:'🦉'},eiko:{n:'Eiko',t:'Rothirsch',e:'🦌'},rotte:{n:'Frischling',e:'🐗'},grau:{n:'Graumähne',t:'Leitwolf',e:'🐺'},asha:{n:'Asha',t:'Löwin',e:'🦁'},mila:{n:'Mila',t:'Seehund',e:'🦭'},krake:{n:'Der Alte Krake',e:'🐙'},nanuq:{n:'Nanuq',t:'Eisbärin',e:'🐻‍❄️'},duerre:{n:'Die Große Dürre',e:'🏜️'}};
 const LEFTSPK=['eiko','otti'];
-Object.assign(SPK,{ardo:{n:'Ardo',t:'Steinbock-König',e:'🐐'},tava:{n:'Tava',t:'Buckelwal',e:'🐋'},herde:{n:'Zara',t:'Leitstute',e:'🦓'},feuer:{n:'Der Waldbrand',e:'🔥'}});
-Object.entries({ardo:'g_ardo',tava:'L_tava',herde:'s_zebra',feuer:'L_feuer',otti:'w_uhu',eiko:'w_hirsch',rotte:'t_frischling',grau:'w_leitwolf',asha:'L_asha',mila:'o_seehund',krake:'o_krake',nanuq:'a_nanuq',duerre:'L_duerre'}).forEach(([k,v])=>SPK[k].img=v);
+const storyAmber=ch=>ch.n===CH.length?250:30+ch.n*5;
+Object.assign(SPK,{ardo:{n:'Ardo',t:'Steinbock-König',e:'🐐'},tava:{n:'Tava',t:'Buckelwalin',e:'🐋'},herde:{n:'Zara',t:'Leitstute',e:'🦓'},feuer:{n:'Das Feuer',e:'🔥'},borst:{n:'Borstenbart',t:'Keiler',e:'🐗'},sturm:{n:'Sturmfang',t:'Polarwolf',e:'🐺'},gams:{n:'Firn',t:'Gämse',e:'🐐'},waran:{n:'Der alte Waran',e:'🦎'}});
+Object.entries({borst:'w_keiler',sturm:'a_polarwolf',gams:'g_gams',waran:'d_waran',ardo:'g_ardo',tava:'L_tava',herde:'s_zebra',feuer:'L_feuer',otti:'w_uhu',eiko:'w_hirsch',rotte:'t_frischling',grau:'w_leitwolf',asha:'L_asha',mila:'o_seehund',krake:'o_krake',nanuq:'a_nanuq',duerre:'L_duerre'}).forEach(([k,v])=>SPK[k].img=v);
+const WELPEN={w_wolf:2,w_fuchs:2,w_dachs:2,w_eichhorn:2,w_keiler:2,w_specht:2,w_igel:2,t_welpe:4,w_pilz:1,e_stein:1};
+const BOAR={w_keiler:2,t_frischling:4,w_dachs:2,w_igel:2,w_eichhorn:2,w_beere:1,w_eiche:1,w_specht:2,w_pilz:1,e_stein:1,e_moos:2};
+const HERD={s_zebra:2,s_ameise:2,s_pavian:2,s_giraffe:1,s_geier:2,s_skorpion:2,t_gnu:2,s_palme:1,s_gepard:1,s_krokodil:1,e_wasserloch:2,e_herde:1,e_bienen:1};
+const POLAR={a_polarwolf:3,a_polarfuchs:2,a_hase:2,a_vielfrass:2,a_pinguin:2,a_schneeeule:2,a_rentier:2,a_walross:1,a_flechte:1,a_orca:1,e_boe:2};
+const GRAT={g_gams:3,g_leopard:1,g_bartgeier:1,g_murmel:2,g_salamander:2,g_schneehuhn:2,g_steinbock:2,g_edelweiss:2,g_luchs:1,g_adler:1,g_latsche:1,e_felssturz:1,e_bergnebel:1};
+const PANIK={s_zebra:2,s_giraffe:1,a_rentier:2,w_hirsch:2,s_pavian:2,g_gams:2,w_keiler:2,a_moschus:1,s_nashorn:1,w_fuchs:2,s_gepard:1,e_herde:1,e_hetzjagd:1};
+const RAND={d_waran:2,d_kaefer:2,d_fennek:2,d_maus:2,s_skorpion:2,d_kaktus:2,d_kamel:2,s_geier:2,s_mamba:1,s_krokodil:1,e_hitze:1,e_treibsand:1};
+const GLUT={t_funke:2,t_glut:6,t_flamme:5,e_feuer:2,e_blitz:2,e_hitze:3};
+const BRAND={t_funke:2,t_glut:6,t_flamme:6,e_feuer:2,e_blitz:2,e_hitze:2};
 const CH=[
-{n:1,title:'Erste Spuren',sub:'Die Frischlings-Rotte',bio:'wald',tutch:true,foe:{name:'Frischlings-Rotte',emo:'🐗'},
- intro:[['otti','Eiko, wach auf. Spürst du es? Die Quelle am Grund unseres Tals wird mit jedem Tag schwächer.'],['eiko','Das Wasser ist warm geworden. Und die Kraniche ziehen viel früher als sonst.'],['otti','Von Süden kriecht die Große Dürre heran. Kein Revier kann ihr allein standhalten.'],['otti','Nur wenn die großen Anführer der Wildnis zusammenstehen, haben wir eine Chance. Aber Respekt verdient man sich hier nur auf eine Art: im Revierkampf.'],['otti','Fang klein an. Eine Rotte Frischlinge wühlt gerade dein Unterholz um. Zeig ihnen, wer hier wacht!']],
- outro:[['rotte','Schon gut, schon gut! Wir graben woanders!'],['otti','Nicht schlecht für den Anfang. Aber im Norden des Waldes herrscht Graumähne – und sein Rudel hört auf niemanden.']]},
-{n:2,title:'Graumähnes Rudel',sub:'Der alte Leitwolf',bio:'wald',foe:{name:'Graumähne',emo:'🐺',bio:'wald',power:'heulen',hp:28,diff:'easy',rule:'meute',deck:WOLF},
+{n:1,part:'Das Tal',title:'Erste Spuren',sub:'Die Frischlings-Rotte',bio:'wald',tutch:true,foe:{name:'Frischlings-Rotte',emo:'🐗',img:'t_frischling'},
+ intro:[['otti','Eiko, wach auf. Spürst du es? Die Quelle am Grund unseres Tals wird mit jedem Tag schwächer.'],['eiko','Das Wasser ist warm geworden. Und die Kraniche ziehen viel früher als sonst.'],['otti','Von Süden kriecht die Große Dürre heran. Kein Revier kann ihr allein standhalten.'],['otti','Nur wenn die Anführer der Wildnis zusammenstehen, haben wir eine Chance. Aber Respekt verdient man sich hier nur auf eine Art: im Revierkampf.'],['otti','Fang klein an. Eine Rotte Frischlinge wühlt gerade dein Unterholz um. Zeig ihnen, wer hier wacht!']],
+ outro:[['rotte','Schon gut, schon gut! Wir graben woanders!'],['rotte','Aber … Papa wird das gar nicht gefallen.'],['otti','Papa? Oh nein. Borstenbart.']]},
+{n:2,part:'Das Tal',title:'Der Zorn des Keilers',sub:'Borstenbart verteidigt seine Rotte',bio:'wald',foe:{name:'Borstenbart',emo:'🐗',img:'w_keiler',bio:'wald',power:'lockruf',hp:18,diff:'easy',deck:BOAR},
+ intro:[['borst','WER hat meine Frischlinge verjagt?!'],['eiko','Sie haben die letzten Wurzeln am Bach ausgegraben, Borstenbart. Das Tal hat kaum noch Wasser.'],['borst','Wasser, Wasser … Meine Kleinen haben Hunger! Und wer meinen Kleinen etwas tut, bekommt meine Hauer zu spüren!'],['otti','Er meint es nicht böse, Eiko. Er hat nur Angst um seine Familie. Wie wir alle.']],
+ outro:[['borst','Uff. Du hast einen harten Schädel, Hirsch.'],['borst','Wenn die Dürre wirklich kommt … dann graben meine Rotte und ich dir die tiefsten Wasserlöcher im ganzen Tal. Versprochen.'],['otti','Ein Verbündeter. Klein, laut, schlecht gelaunt – aber ehrlich. Jetzt brauchen wir die Wölfe im Norden.']]},
+{n:3,part:'Das Tal',title:'Graumähnes Rudel',sub:'Der alte Leitwolf',bio:'wald',foe:{name:'Graumähne',emo:'🐺',img:'w_leitwolf',bio:'wald',power:'heulen',hp:18,diff:'easy',rule:'meute',deck:WELPEN},
  intro:[['grau','Ein Hirsch, der freiwillig zu Wölfen kommt? Mutig. Oder dumm.'],['eiko','Wenn die Quelle versiegt, gibt es bald weder Hirsche noch Wölfe in diesem Wald.'],['grau','… Kluge Worte. Aber das Rudel folgt keinen Worten. Es folgt Stärke.']],
- outro:[['grau','Du hast Mut, Hirsch. Wenn die Dürre kommt, wird mein Rudel an deiner Seite heulen.'],['grau','Geh nach Süden, in die Savanne. Asha wird dich weniger freundlich empfangen als ich.'],['otti','Weniger freundlich als ein Wolfsrudel … na wunderbar.']]},
-{n:3,title:'Die Löwin der Savanne',sub:'Asha und ihre Herden',bio:'savanne',reward:'savanne',foe:{name:'Asha',emo:'🦁',bio:'savanne',power:'glut',hp:30,diff:'normal',rule:'hitze',deck:'savanne'},
- intro:[['otti','Die Savanne. Sieh nur – die Wasserlöcher sind schon zu Schlamm geworden.'],['asha','Waldtiere. Ihr kommt spät. Meine Herden wandern seit Monden nach Norden, dem Wasser hinterher.'],['eiko','Dann lass uns gemeinsam gegen die Dürre stehen, Asha.'],['asha','Die Savanne folgt nur der Stärksten. Beweise, dass du es wert bist.']],
- outro:[['asha','Du kämpfst mit dem Herzen einer Löwin, Hirsch. Meine Herden werden dir folgen.'],['asha','Aber Stärke allein bringt keinen Regen. Den bringt nur das Meer.'],['otti','Sie hat recht. Wir müssen zur Küste.']]},
-{n:4,title:'Die Gezeitenküste',sub:'Mila und die Kolonie',bio:'ozean',foe:{name:'Mila',emo:'🦭',bio:'ozean',power:'stroemung',hp:20,diff:'easy',rule:'kolonie',deck:MILA},
- intro:[['otti','Riechst du das Salz? Über dem Meer ballen sich Wolken – genug Regen für das ganze Tal.'],['mila','Halt, halt, halt! Die Küste gehört der Kolonie. Hier wird nicht gedrängelt!'],['eiko','Wir wollen nur zum Alten Kraken.'],['mila','Zum Kraken? Ha! Erst kommst du an uns vorbei.']],
- outro:[['mila','Na gut, na gut. Du darfst durch.'],['mila','Der Krake lebt da unten, wo kein Licht mehr hinkommt. Er lenkt die Strömungen. Viel Glück – du wirst es brauchen.']]},
-{n:5,title:'Der Krake der Tiefe',sub:'Herr der Strömungen',bio:'ozean',reward:'ozean',foe:{name:'Der Alte Krake',emo:'🐙',bio:'ozean',power:'stroemung',hp:30,diff:'normal',rule:'arme',deck:'ozean'},
- intro:[['krake','Acht Arme, drei Herzen – und ein Landtier, das meine Ruhe stört.'],['eiko','Die Strömungen tragen die Wolken. Ohne dich erreicht kein Regen unser Tal.'],['krake','Was kümmert mich euer Tal? … Ringe mit mir. Dann sehen wir weiter.']],
- outro:[['krake','Du hast mich losgelassen, bevor ich fiel. Das ehrt dich.'],['krake','Ich drehe die Strömung. Die Wolken ziehen landeinwärts – aber die Hitze wird sie auflösen, bevor sie regnen.'],['otti','Dann brauchen wir Kälte. Und die gibt es nur ganz im Norden.']]},
-{n:6,title:'Herrin des Eises',sub:'Nanuq, die Eisbärin',bio:'arktis',reward:'arktis',foe:{name:'Nanuq',emo:'🐻‍❄️',bio:'arktis',power:'eisdecke',hp:28,diff:'normal',rule:'winter',deck:'arktis'},
- intro:[['otti','Das ewige Eis. Hier oben ist sogar mein Gefieder zu dünn.'],['nanuq','Mein Eis schmilzt jedes Jahr ein Stück mehr. Und jetzt kommt ein Hirsch und will etwas von mir?'],['eiko','Wir haben denselben Feind, Nanuq. Die Hitze nimmt dir dein Eis und uns unser Wasser.'],['nanuq','Im Eis überlebt nur, wer standhält. Zeig mir, dass du standhältst.']],
- outro:[['nanuq','Standhaft wie ein Gletscher. Gut.'],['nanuq','Wenn die Dürre kommt, bringe ich den Nordwind. Dann werden die Wolken schwer.'],['otti','Eiko … ich glaube, es ist so weit. Die Dürre hat das Tal erreicht.']]},
-{n:7,title:'Die Große Dürre',sub:'Der letzte Revierkampf',bio:'wueste',reward:'wueste',foe:{name:'Die Große Dürre',emo:'🏜️',bio:'wueste',power:'flimmern',hp:36,diff:'hard',rule:'duerre',deck:'wueste'},
- intro:[['otti','Sieh nur. Der Himmel ist weiß vor Hitze, die Quelle nur noch ein Rinnsal.'],['duerre','Ich bin kein Tier, kleiner Hirsch. Ich bin Staub. Ich bin Durst. Ich nehme mir, was übrig bleibt.'],['eiko','Dann wirst du heute nichts bekommen. Wir sind nicht mehr allein.'],['otti','Halte stand, Eiko! Die Wolken sind schon unterwegs!']],
- outro:[['otti','Hörst du das?'],['eiko','… Regen.'],['asha','Die Wasserlöcher füllen sich. Meine Herden kehren heim.'],['grau','Das Rudel hat gut gekämpft. Für einen Hirsch warst du gar nicht übel.'],['otti','Die Wildnis kennt keine Herrscher, Eiko. Nur Gleichgewicht. Und heute hast du es zurückgebracht.']]}
+ outro:[['grau','Du hast Mut, Hirsch. Wenn die Dürre kommt, wird mein Rudel an deiner Seite heulen.'],['grau','Aber eines solltest du wissen: Meine Späher waren im Süden. Die Savanne ist schon halb verdorrt. Die Herden wandern – direkt auf unser Tal zu.'],['otti','Dann gehen wir ihnen entgegen. Bevor aus durstigen Herden eine Stampede wird.']]},
+{n:4,part:'Die Savanne',title:'Die durstige Herde',sub:'Zara, die Leitstute',bio:'savanne',foe:{name:'Zara',emo:'🦓',img:'s_zebra',bio:'savanne',power:'lockruf',hp:26,diff:'easy',deck:HERD},
+ intro:[['otti','Die Savanne. Sieh nur – die Wasserlöcher sind schon zu Schlamm geworden.'],['herde','Aus dem Weg, Fremder! Meine Herde hat seit drei Tagen nicht getrunken!'],['eiko','Im Norden gibt es noch Wasser, Zara. Aber wenn ihr alle gleichzeitig kommt, trampelt ihr unser Tal nieder.'],['herde','Dann halte uns doch auf!']],
+ outro:[['herde','Du … hast recht. Wir laufen dem Wasser hinterher und machen alles kaputt, was wir finden.'],['herde','Ich halte die Herde zusammen. Aber nur Asha kann entscheiden, wohin wir ziehen. Sie ist die Königin der Steppe.'],['otti','Und Königinnen hören selten auf Hirsche. Halte dich bereit.']]},
+{n:5,part:'Die Savanne',title:'Die Löwin der Savanne',sub:'Asha und ihre Jäger',bio:'savanne',reward:'savanne',foe:{name:'Asha',emo:'🦁',img:'L_asha',bio:'savanne',power:'glut',hp:26,diff:'normal',rule:'hitze',deck:'savanne'},
+ intro:[['asha','Ein Hirsch, der meine Zebras herumkommandiert. Du hast Nerven.'],['eiko','Ich will niemanden kommandieren, Asha. Die Dürre frisst dein Land und meins. Lass uns zusammen gegen sie stehen.'],['asha','Die Savanne folgt nur der Stärksten. Und hier, unter dieser Sonne, bin das ich.']],
+ outro:[['asha','Du kämpfst mit dem Herzen einer Löwin, Hirsch. Meine Herden ziehen langsam nach Norden – geordnet. Mein Wort darauf.'],['asha','Aber Stärke allein bringt keinen Regen. Den bringt nur das Meer.'],['otti','Sie hat recht. Über dem Meer bilden sich die Wolken. Wir müssen zur Küste.']]},
+{n:6,part:'Die Küste',title:'Die Gezeitenküste',sub:'Mila und die Kolonie',bio:'ozean',foe:{name:'Mila',emo:'🦭',img:'o_seehund',bio:'ozean',power:'stroemung',hp:22,diff:'normal',rule:'kolonie',deck:MILA},
+ intro:[['otti','Riechst du das Salz? Über dem Meer ballen sich Wolken – genug Regen für das ganze Tal. Aber sie ziehen nicht zu uns.'],['mila','Halt, halt, halt! Die Küste gehört der Kolonie. Hier wird nicht gedrängelt!'],['eiko','Wir wollen nur wissen, warum die Wolken auf dem Meer bleiben.'],['mila','Das weiß nur der Alte Krake. Und zu dem kommst du nur an uns vorbei!']],
+ outro:[['mila','Na gut, na gut. Du darfst durch.'],['mila','Der Krake lebt da unten, wo kein Licht mehr hinkommt. Er lenkt die Strömungen – und die Strömungen lenken die Wolken. Viel Glück. Er ist … launisch.']]},
+{n:7,part:'Die Küste',title:'Der Krake der Tiefe',sub:'Herr der Strömungen',bio:'ozean',foe:{name:'Der Alte Krake',emo:'🐙',img:'o_krake',bio:'ozean',power:'stroemung',hp:28,diff:'hard',rule:'arme',deck:'ozean'},
+ intro:[['krake','Acht Arme, drei Herzen – und ein Landtier, das meine Ruhe stört.'],['eiko','Die Strömungen tragen die Wolken. Ohne dich erreicht kein Regen unser Tal.'],['krake','Was kümmert mich euer Tal? Seit Jahren wird das Wasser wärmer, und keiner von euch Landtieren hat es bemerkt.'],['krake','Ringe mit mir. Dann sehen wir weiter.']],
+ outro:[['krake','Du hast mich losgelassen, bevor ich fiel. Das ehrt dich.'],['krake','Ich kann die Strömung drehen. Aber die Wolken folgen nicht mir – sie folgen dem Lied der Wale.'],['otti','Tava. Die Buckelwalin. Man hört sie über das halbe Meer singen.']]},
+{n:8,part:'Die Küste',title:'Der Gesang der Tiefe',sub:'Tava, die Buckelwalin',bio:'ozean',reward:'ozean',foe:{name:'Tava',emo:'🐋',img:'L_tava',bio:'ozean',power:'stroemung',hp:23,diff:'normal',rule:'walgesang',deck:'ozean'},
+ intro:[['tava','Ich habe dich schon gehört, als du noch am Strand warst, kleiner Hirsch. Dein Herz schlägt sehr laut.'],['eiko','Sing die Wolken ins Land, Tava. Bitte. Unser Tal verdurstet.'],['tava','Ein Lied, das Wolken bewegt, braucht Kraft. Zeig mir, dass deine reicht.']],
+ outro:[['tava','Du hast den Takt gehalten. Ich singe – und die Wolken werden folgen.'],['tava','Aber hör gut zu: Die Luft über dem Land ist zu heiß. Meine Wolken werden sich auflösen, bevor sie regnen. Sie brauchen Kälte.'],['otti','Kälte … die gibt es nur ganz im Norden. Im ewigen Eis.']]},
+{n:9,part:'Das Eis',title:'Wölfe im Schnee',sub:'Sturmfangs Rudel',bio:'arktis',foe:{name:'Sturmfang',emo:'🐺',img:'a_polarwolf',bio:'arktis',power:'heulen',hp:35,diff:'hard',rule:'winter',deck:POLAR},
+ intro:[['otti','Das ewige Eis. Hier oben ist sogar mein Gefieder zu dünn.'],['sturm','Ein Hirsch im Schnee. Das Rudel hat lange keine so leichte Beute gesehen.'],['eiko','Ich bin keine Beute. Ich suche Nanuq.'],['sturm','Nanuq redet nicht mit Fremden. Und wer zu ihr will, muss erst an Sturmfang vorbei.']],
+ outro:[['sturm','Hm. Du läufst durch Schnee, als wärst du hier geboren.'],['sturm','Nanuqs Eis schmilzt jeden Sommer ein Stück mehr. Sie ist wütend, Hirsch. Sehr wütend. Pass auf, was du sagst.']]},
+{n:10,part:'Das Eis',title:'Herrin des Eises',sub:'Nanuq, die Eisbärin',bio:'arktis',reward:'arktis',foe:{name:'Nanuq',emo:'🐻‍❄️',img:'a_nanuq',bio:'arktis',power:'eisdecke',hp:32,diff:'hard',rule:'winter',deck:upT(DECKS.arktis.c,{1:2})},
+ intro:[['nanuq','Mein Eis schmilzt. Meine Jungen finden keine Robben mehr. Und jetzt kommt ein Hirsch und will etwas von mir?'],['eiko','Wir haben denselben Feind, Nanuq. Die Hitze nimmt dir dein Eis und uns unser Wasser.'],['nanuq','… Denselben Feind. Vielleicht. Aber im Eis überlebt nur, wer standhält. Zeig mir, dass du standhältst.']],
+ outro:[['nanuq','Standhaft wie ein Gletscher. Gut.'],['nanuq','Wenn die Wolken über die Berge ziehen, schicke ich ihnen den Nordwind hinterher. Dann werden sie schwer und kalt.'],['otti','Die Berge … Eiko, die Wolken müssen über die Gipfel. Und dort oben herrscht Ardo.']]},
+{n:11,part:'Die Berge',title:'Der schmale Grat',sub:'Firn und die Gämsen',bio:'gebirge',foe:{name:'Firn',emo:'🐐',img:'g_gams',bio:'gebirge',power:'seil',hp:34,diff:'hard',rule:'duenneluft',deck:upT(GRAT,{1:2})},
+ intro:[['gams','Halt! Dieser Grat ist nur für Trittsichere. Ein falscher Schritt, und du landest im Tal – schneller als dir lieb ist.'],['eiko','Ich muss zu Ardo. Es geht um das Wasser für alle Täler.'],['gams','Das sagen sie alle. Zeig erst, dass du hier oben atmen kannst.']],
+ outro:[['gams','Nicht schlecht für einen Flachlandhirsch. Gar nicht schlecht.'],['gams','Ardo steht ganz oben am Gipfel. Er hat den Rauch im Süden gesehen und seitdem kein Wort mehr gesprochen.'],['otti','Rauch? … Es ist schlimmer, als ich dachte.']]},
+{n:12,part:'Die Berge',title:'Der Steinbock-König',sub:'Ardo auf dem Gipfel',bio:'gebirge',reward:'gebirge',foe:{name:'Ardo',emo:'🐐',img:'g_ardo',bio:'gebirge',power:'seil',hp:28,diff:'hard',rule:'duenneluft',deck:upT(DECKS.gebirge.c,{1:2})},
+ intro:[['ardo','Ein Hirsch auf meinem Gipfel. Die Welt steht wirklich kopf.'],['eiko','Die Wolken müssen über deine Berge, Ardo. Hilf uns, ihnen den Weg zu zeigen.'],['ardo','Ich sehe von hier oben, was du nicht siehst: Die Dürre ist schon in deinem Tal. Der Wald ist trocken wie Zunder.'],['ardo','Wer gegen so etwas kämpfen will, muss sicher stehen. Zeig es mir.']],
+ outro:[['ardo','Trittsicher wie eine Gämse. Meine Seilschaft hält zu dir.'],['ardo','Ich führe die Wolken über den Pass. Aber du musst zurück, Eiko. Sofort. In deinem Tal brennt die Angst schon heller als jedes Feuer.'],['otti','Nach Hause. Endlich – und doch zu früh.']]},
+{n:13,part:'Die Dürre',title:'Heimkehr in den Staub',sub:'Graumähnes Rudel in Panik',bio:'wald',foe:{name:'Graumähne',emo:'🐺',img:'w_leitwolf',bio:'wald',power:'heulen',hp:34,diff:'hard',rule:'meute',deck:upT(WOLF,{1:2,2:3})},
+ intro:[['otti','Eiko … das ist nicht mehr unser Tal. Die Bäche sind leer, das Moos ist braun.'],['grau','Bleib weg, Hirsch! Die Quelle reicht nur noch für ein Rudel. Für MEIN Rudel!'],['eiko','Graumähne, du hast mir dein Wort gegeben. Wenn wir uns jetzt gegenseitig zerfleischen, hat die Dürre schon gewonnen.'],['grau','Worte trinken sich nicht! Das Rudel hört nur auf einen, der stärker ist als der Durst!']],
+ outro:[['grau','… Du hast recht. Ich habe mich vom Durst führen lassen. Verzeih mir.'],['borst','Graumähne! Eiko! Wir haben gegraben – da unten unter der alten Eiche ist noch Wasser!'],['grau','Der Keiler … ausgerechnet. Gut. Das Rudel teilt.'],['otti','Aber sieh nur nach Süden. Die Herden kommen. Und sie laufen nicht – sie rennen.']]},
+{n:14,part:'Die Dürre',title:'Die Stampede',sub:'Eine Herde in Panik',bio:'savanne',foe:{name:'Zara',emo:'🦓',img:'s_zebra',bio:'savanne',power:'lockruf',hp:38,diff:'hard',rule:'panik',deck:upT(PANIK,{1:2,2:3})},
+ intro:[['herde','Lauf! Lauf! Hinter uns ist nur noch Staub!'],['eiko','Zara! Ihr rennt direkt in die Schlucht – da gibt es keinen Ausweg!'],['herde','Asha ist zurückgeblieben, die Wasserlöcher sind fort! Aus dem Weg, oder wir trampeln dich nieder!']],
+ outro:[['herde','… Du hast uns aufgehalten. Wir wären alle in die Schlucht gestürzt.'],['asha','Zara! Gut, dass du auf ihn gehört hast. Diesmal hat der Hirsch die Herde gerettet, nicht ich.'],['asha','Die Dürre selbst ist hinter uns, Eiko. Am Rand der Wüste wartet ihr ältester Diener auf dich.']]},
+{n:15,part:'Die Dürre',title:'Am Rand der Wüste',sub:'Der alte Waran',bio:'wueste',foe:{name:'Der alte Waran',emo:'🦎',img:'d_waran',bio:'wueste',power:'flimmern',hp:31,diff:'hard',rule:'hitze',deck:upT(RAND,{1:2,2:3})},
+ intro:[['waran','Ssso. Der kleine Hirsch, der Regen machen will.'],['eiko','Lass uns vorbei. Die Dürre muss aufgehalten werden.'],['waran','Aufgehalten? Ich lebe von ihr, Hirsch. Wo es trocken ist, bin ich König. Jeder Tropfen Regen ist mein Feind.']],
+ outro:[['waran','Ssstark … stärker als gedacht.'],['waran','Geh nur. Geh zu ihr. Sie wartet schon lange auf jemanden wie dich.'],['otti','Eiko. Am Horizont. Siehst du die Wolken? Tava, Ardo, Nanuq – sie kommen! Wir müssen nur noch durchhalten.']]},
+{n:16,part:'Die Dürre',title:'Die Große Dürre',sub:'Das Herz der Hitze',bio:'wueste',reward:'wueste',foe:{name:'Die Große Dürre',emo:'🏜️',img:'L_duerre',bio:'wueste',power:'flimmern',hp:38,diff:'hard',rule:'duerre',deck:upT(DECKS.wueste.c,{1:2,2:3})},
+ intro:[['duerre','Ich bin kein Tier, kleiner Hirsch. Ich bin Staub. Ich bin Durst. Ich nehme mir, was übrig bleibt.'],['eiko','Dann wirst du heute nichts bekommen. Wir sind nicht mehr allein.'],['otti','Halte stand, Eiko! Die Wolken sind fast da!']],
+ outro:[['duerre','Dann … nimm deinen Regen. Aber die Hitze, die ich zurücklasse, gehört mir.'],['otti','Die Wolken sind da! Hörst du den Donner?'],['eiko','Donner, ja. Aber … warum regnet es nicht?'],['otti','Ein trockenes Gewitter. Eiko – der Blitz! Er hat in den Wald eingeschlagen!']]},
+{n:17,part:'Das Feuer',title:'Funkenflug',sub:'Die ersten Flammen',bio:'wald',foe:{name:'Die Glut',emo:'🔥',img:'L_feuer',bio:'natur',power:'flimmern',hp:40,diff:'hard',rule:'funkenflug',deck:GLUT},
+ intro:[['feuer','Knisternd. Hungrig. Dein trockener Wald schmeckt köstlich, kleiner Hirsch.'],['eiko','Borstenbart, Graumähne! Wir schlagen eine Schneise am Bach – nichts Brennbares darf übrig bleiben!'],['borst','Graben kann ich! Rotte, mir nach!'],['grau','Das Rudel treibt alle Tiere hinter den Bach. Halt du die Funken auf!']],
+ outro:[['feuer','Du hast meine Funken erstickt … aber ich bin nicht nur Funken.'],['otti','Eiko, hinter dem Hügel! Das ganze Nordtal steht in Flammen. Die Schneise ist unsere letzte Chance – und der Regen ist noch nicht da!']]},
+{n:18,part:'Das Feuer',title:'Der Waldbrand',sub:'Der letzte Revierkampf',bio:'wald',foe:{name:'Der Waldbrand',emo:'🔥',img:'L_feuer',bio:'natur',power:'flimmern',hp:40,diff:'hard',rule:'funkenflug',deck:BRAND},
+ intro:[['feuer','Ich bin kein Feind, kleiner Hirsch. Ich bin nur Hunger. Und ich bin sehr, sehr hungrig.'],['eiko','Dann wirst du heute hungrig bleiben.'],['asha','Die Herden stehen hinter dem Fluss. Kein Tier bleibt zurück!'],['ardo','Der Wind dreht! Die Wolken kommen über den Pass!'],['otti','Halte die Schneise, Eiko! Nur noch ein bisschen!']],
+ outro:[['otti','Hörst du das Zischen? Regen auf Glut.'],['tava','Ich habe gesungen, so laut ich konnte. Und Nanuqs Nordwind hat die Wolken schwer gemacht.'],['nanuq','Hmpf. Gern geschehen.'],['grau','Selbst die Welpen sind zurück. Alle.'],['borst','Und die Quelle! Sie sprudelt! Meine Kleinen planschen schon drin!'],['asha','Die Wasserlöcher füllen sich. Meine Herden kehren heim.'],['otti','Die Wildnis kennt keine Herrscher, Eiko. Nur Gleichgewicht. Feuer und Dürre gehören dazu – aber heute hast du dafür gesorgt, dass noch jemand da ist, der den neuen Wald wachsen sieht.']]}
 ];
-CH.push(
-{n:8,act:2,title:'Über den Wolken',sub:'Ardo, der Steinbock-König',bio:'gebirge',reward:'gebirge',foe:{name:'Ardo',emo:'🐐',bio:'gebirge',power:'seil',hp:28,diff:'easy',rule:'duenneluft',deck:'gebirge'},
- intro:[['otti','Eiko! Rauch über den Bergen. Ein Blitz hat in den ausgedörrten Hängen ein Feuer entfacht.'],['eiko','Wenn es ins Tal kommt, war alles umsonst. Wir müssen hinauf und die Tiere warnen.'],['ardo','Ein Hirsch, der Felsen klettern will? Hier oben ist die Luft dünn und der Weg schmal.'],['eiko','Das Feuer frisst sich zu dir hinauf, Ardo. Hilf uns, eine Schneise zu schlagen.'],['ardo','In den Bergen zählt nur, wer sicher steht. Zeig es mir.']],
- outro:[['ardo','Trittsicher wie eine Gämse. Gut. Meine Seilschaft hält zu dir.'],['ardo','Aber das Feuer treibt alle Tiere in Panik. Auch deine alten Freunde. Graumähnes Rudel jagt im Rauch alles, was sich bewegt.'],['otti','Dann müssen wir sie zur Vernunft bringen – bevor sie sich gegenseitig zerfleischen.']]},
-{n:9,act:2,title:'Wölfe im Rauch',sub:'Graumähne in Panik',bio:'wald',foe:{name:'Graumähne',emo:'🐺',bio:'wald',power:'heulen',hp:32,diff:'normal',rule:'meute',deck:upT(WOLF,{1:2})},
- intro:[['grau','Bleib weg, Hirsch! Der Rauch frisst unsere Fährten, die Welpen finden nicht zurück!'],['eiko','Graumähne, ich bin es. Wenn ihr kopflos rennt, rennt ihr direkt ins Feuer.'],['grau','Das Rudel hört nur auf einen, der stärker ist als die Angst!']],
- outro:[['grau','… Du hast recht. Rennen bringt nichts. Wir halten die Nordflanke.'],['otti','Die Funken fliegen schon bis in die Savanne. Asha wird ihre Herden niemals kampflos zurücklassen.']]},
-{n:10,act:2,title:'Die brennende Steppe',sub:'Asha verteidigt ihr Land',bio:'savanne',foe:{name:'Asha',emo:'🦁',bio:'savanne',power:'glut',hp:30,diff:'easy',rule:'hitze',deck:'savanne'},
- intro:[['asha','Die Steppe brennt, und du kommst schon wieder mit Ratschlägen, Hirsch?'],['eiko','Das Gras trägt das Feuer schneller als jeder Gepard rennt. Führe die Herden zum Fluss!'],['asha','Eine Königin flieht nicht. Bezwinge mich – dann höre ich dir zu.']],
- outro:[['asha','Zum Fluss also. Meine Herden folgen dir, nicht mir. Seltsame Zeiten.'],['otti','Wir brauchen Wasser, viel Wasser. Und niemand singt die Wolken so herbei wie Tava.']]},
-{n:11,act:2,title:'Der Gesang der Tiefe',sub:'Tava, die Buckelwalin',bio:'ozean',foe:{name:'Tava',emo:'🐋',bio:'ozean',power:'stroemung',hp:32,diff:'normal',rule:'walgesang',deck:upT(DECKS.ozean.c,{1:2})},
- intro:[['tava','Ich höre das Feuer bis unter die Wellen. Es ist laut, kleiner Hirsch. Und du bist es auch.'],['eiko','Sing die Regenwolken über die Berge, Tava. Bitte.'],['tava','Ein Lied braucht Kraft. Zeig mir, dass deine reicht.']],
- outro:[['tava','Du hast den Takt gehalten. Ich singe – aber Regen allein löscht dieses Feuer nicht.'],['otti','Nanuq! Wenn der Nordwind den Regen zu Schnee macht, ersticken die Flammen.']]},
-{n:12,act:2,title:'Der lange Winter',sub:'Nanuqs Prüfung',bio:'arktis',foe:{name:'Nanuq',emo:'🐻‍❄️',bio:'arktis',power:'eisdecke',hp:30,diff:'normal',rule:'winter',deck:'arktis'},
- intro:[['nanuq','Schon wieder du. Und wieder willst du meinen Wind.'],['eiko','Diesmal brennt der Wald, Nanuq. Ohne Schnee verlieren wir alles.'],['nanuq','Der Nordwind gehorcht nur dem, der den längsten Winter übersteht.']],
- outro:[['nanuq','Hart wie Packeis. Der Nordwind ist dein.'],['otti','Aber sieh nur – das Feuer hat eine riesige Herde vor sich hergetrieben. Sie rennen direkt auf uns zu!']]},
-{n:13,act:2,title:'Die Flucht',sub:'Eine Herde in Panik',bio:'savanne',foe:{name:'Zara',emo:'🦓',bio:'savanne',power:'lockruf',hp:30,diff:'normal',rule:'panik',deck:{s_zebra:2,s_giraffe:1,a_rentier:2,w_hirsch:2,s_pavian:2,g_gams:2,w_keiler:2,a_hase:2,w_fuchs:2,s_gepard:1,e_herde:1,e_hetzjagd:1}},
- intro:[['herde','Lauf! Lauf! Hinter uns ist nur noch Feuer!'],['eiko','Halt, Zara! Ihr rennt in die Schlucht – da gibt es keinen Ausweg!'],['herde','Aus dem Weg, oder wir trampeln dich nieder!']],
- outro:[['herde','… Du hast uns aufgehalten. Wir wären alle in die Schlucht gestürzt.'],['eiko','Bleibt hinter dem Fluss. Den Rest erledigen wir.'],['otti','Alle sind bereit, Eiko. Ardo am Grat, Graumähne im Norden, Asha am Fluss, Tava singt, Nanuq bläst. Jetzt gilt es.']]},
-{n:14,act:2,title:'Das Feuer',sub:'Der letzte Revierkampf',bio:'gebirge',foe:{name:'Der Waldbrand',emo:'🔥',bio:'natur',power:'flimmern',hp:32,diff:'easy',rule:'funkenflug',deck:{t_funke:5,t_glut:3,t_flamme:2,e_feuer:2,e_blitz:2,e_hitze:2,e_stein:2,e_sand:2}},
- intro:[['feuer','Knisternd. Hungrig. Ich bin kein Feind, kleiner Hirsch. Ich bin nur Hunger.'],['eiko','Dann wirst du heute hungrig bleiben.'],['otti','Halte die Schneise, Eiko! Der Schnee kommt!']],
- outro:[['otti','Hörst du das Zischen? Schnee auf Glut.'],['ardo','Die Schneise hat gehalten. Die Gipfel sind sicher.'],['tava','Und der Regen kommt hinterher. Die Erde wird es danken.'],['grau','Selbst die Welpen sind zurück. Alle.'],['otti','Feuer gehört zur Wildnis, Eiko. Aus der Asche wächst neuer Wald. Aber heute hast du dafür gesorgt, dass noch jemand da ist, der ihn sieht.']]}
-);
-['t_frischling','w_leitwolf','L_asha','o_seehund','o_krake','a_nanuq','L_duerre','g_ardo','w_leitwolf','L_asha','L_tava','s_zebra','L_feuer'].forEach((v,i)=>{if(CH[i])CH[i].foe.img=v});
 const REWARD={gebirge:'Neues Deck: <b>Bergwacht</b> mit Steinbock-König Ardo. Alle Gebirgskarten mit <b>Seilschaft</b> sind freigeschaltet.',savanne:'Neues Deck: <b>Savannenherde</b> mit Asha als Anführerin. Alle Savannenkarten stehen jetzt auch für dein eigenes Deck bereit.',ozean:'Neues Deck: <b>Gezeitenschwarm</b> mit Buckelwal Tava. Alle Meereskarten sind freigeschaltet.',arktis:'Neues Deck: <b>Nordwind</b> mit Eisbärin Nanuq. Alle Arktiskarten sind freigeschaltet.',wueste:'Die Wüstenkarten und das Deck <b>Staubsturm</b> sind freigeschaltet.'};
 
 const TUT=[
@@ -1761,7 +1780,7 @@ function endGame(win){
  if(win&&trackable())qEvent('win',{bio:G.p[0].bio,hp:G.p[0].hp,maxHp:G.p[0].maxHp});
  let txt='',btns='';
  if(cfg.mode==='story'){const ch=cfg.ch;
-  if(win){SAVE.story=Math.max(SAVE.story,ch.n);if(ch.reward&&!SAVE.unl[ch.reward]){SAVE.unl[ch.reward]=1;addDeckToColl(ch.reward)}if(ch.n===1)SAVE.tutDone=true;SAVE.amber+=ch.n===14?200:ch.act===2?60:40;txt=ch.n===14?'Das Feuer ist gelöscht! +200 Bernstein und 2 Kartenpakete.':`${esc(cfg.op.name)} erkennt deine Stärke an. +${ch.act===2?60:40} Bernstein und 2 Kartenpakete.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
+  if(win){SAVE.story=Math.max(SAVE.story,ch.n);if(ch.reward&&!SAVE.unl[ch.reward]){SAVE.unl[ch.reward]=1;addDeckToColl(ch.reward)}if(ch.n===1)SAVE.tutDone=true;const last=ch.n===CH.length,am=storyAmber(ch);SAVE.amber+=am;txt=last?`Das Feuer ist gelöscht! +${am} Bernstein und 3 Kartenpakete.`:`${esc(cfg.op.name)} erkennt deine Stärke an. +${am} Bernstein und 2 Kartenpakete.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
   else{txt='Die Wildnis ist hart. Versuch es noch einmal – vielleicht mit einem anderen Deck?';btns=`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="map">Zur Karte</button>`}}
  else if(cfg.mode==='tut'){if(win)SAVE.tutDone=true;txt=win?'Du kennst jetzt alle Grundlagen. Als Belohnung gibt es ein Kartenpaket!':'Kein Problem – probier es gleich nochmal.';btns=win?`<button class="btn" data-e="fpack">Paket öffnen</button>`:`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="menu">Menü</button>`}
  else if(cfg.mode==='daily'){const first=win&&SAVE.dailyDone!==today();if(first){SAVE.dailyDone=today();SAVE.amber+=30;ST().dailies++}txt=win?(first?'Herausforderung gemeistert! +30 Bernstein und ein Kartenpaket.':'Wieder geschafft! Die Belohnung gibt es einmal am Tag.'):'Die Herausforderung bleibt – versuch es nochmal.';btns=first?`<button class="btn" data-e="dpack">Paket öffnen</button>`:`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="modes">Spielmodi</button>`}
@@ -1787,10 +1806,9 @@ $('#ov-end').addEventListener('click',async e=>{const b=e.target.closest('[data-
  if(a==='story')return openStory();
  if(a==='menu')return goTitle();
  if(a==='outro'){const ch=cfg.ch;playDialog(ch.outro,ch.bio,async()=>{
-   await openPacks(2,'Belohnung');
+   await openPacks(ch.n===CH.length?3:2,'Belohnung');
    if(ch.reward){await msg(`${pic(LEAD[ch.reward].img,LEAD[ch.reward].emo,'endemo')}<h2>Belohnung</h2><p>${REWARD[ch.reward]}</p>`,[{t:'Super'}])}
-   if(ch.n===7){await msg(`<div class="endemo emo">🌧️</div><h2>Akt 1 geschafft – die Quelle sprudelt wieder</h2><p>Doch über den Bergen steigt Rauch auf … <b>Akt 2</b> wartet in der Story.</p>`,[{t:'Weiter'}])}
-   if(ch.n===14){await msg(`<div class="endemo emo">❄️</div><h2>Das Feuer ist gelöscht</h2><p>Du hast die ganze Story geschafft. Neue Herausforderungen warten unter <b>Spielmodi</b>: Expedition, Arena und jeden Tag eine neue Herausforderung.</p>`,[{t:'Zum Menü'}]);return goTitle()}
+   if(ch.n===CH.length){await msg(`<div class="endemo emo">🌧️</div><h2>Das Tal ist gerettet</h2><p>Du hast die ganze Story geschafft. Neue Herausforderungen warten unter <b>Spielmodi</b>: Expedition, Arena und jeden Tag eine neue Herausforderung.</p>`,[{t:'Zum Menü'}]);return goTitle()}
    openStory()})}});
 function openGameMenu(){$('#gmSound').textContent='Ton: '+(SAVE.sound?'an':'aus');$('#gmFast').textContent='Animationen: '+(SAVE.fast?'schnell':'normal');$('#ov-menu').classList.add('on')}
 $('#ov-menu').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
@@ -1825,8 +1843,8 @@ function goTitle(){renderTitle();show('s-title')}
 function renderTitle(){applyCos();const pb=progBadge();$('#goProg').innerHTML=`Fortschritt${pb?` <span class="nwb">${pb}</span>`:''}`;const nn=SAVE.newc?Object.keys(SAVE.newc).length:0;$('#goDeck').innerHTML=`Meine Decks${nn?` <span class="nwb">${nn} neu</span>`:''}`;$('#resumeBtn').style.display=matchHas()?'':'none';$('#titleProg').textContent=SAVE.story>0?`Story: Kapitel ${Math.min(SAVE.story+1,CH.length)} von ${CH.length}${SAVE.story>=CH.length?' – abgeschlossen':''}`:''}
 function openStory(){renderStory();show('s-story')}
 function renderStory(){$('#storyProg').textContent=`${SAVE.story}/${CH.length}`;
- $('#chList').innerHTML=CH.map(ch=>{const head=ch.n===1?'<h3 class="act">Akt 1 · Die Reise zur Quelle</h3>':ch.n===8?`<h3 class="act">Akt 2 · Feuer über den Gipfeln${SAVE.story<7?' <small>– nach Kapitel 7</small>':''}</h3>`:'';const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
-  return head+`<button class="ch b-${ch.bio} ${done?'done':''} ${open?'':'locked'} ${next?'next':''}" data-ch="${ch.n}"><svg class="bgs"><use href="#bg-${ch.bio}"/></svg><div class="shade"></div>${pic(ch.foe.img,ch.foe.emo,"fe")}<div class="ct"><div class="k">Kapitel ${ch.n}</div><h3>${ch.title}</h3><div class="s">${ch.sub}</div></div><div class="st">${done?'Geschafft':open?'Bereit':'Gesperrt'}</div></button>`}).join('')}
+ $('#chList').innerHTML=CH.map(ch=>{const head=(ch.n===1||CH[ch.n-2].part!==ch.part)?`<h3 class="act">${ch.part}</h3>`:'';const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
+  return head+`<button class="ch b-${ch.bio} ${done?'done':''} ${open?'':'locked'} ${next?'next':''}" data-ch="${ch.n}"><svg class="bgs"><use href="#bg-${ch.bio}"/></svg><div class="shade"></div>${pic(ch.foe.img,ch.foe.emo,"fe")}<div class="ct"><div class="k">Kapitel ${ch.n}${ch.n>1?`<span class="dif" title="Stärke">${'●'.repeat(Math.max(1,Math.ceil(ch.n*5/CH.length)))}${'○'.repeat(5-Math.max(1,Math.ceil(ch.n*5/CH.length)))}</span>`:''}</div><h3>${ch.title}</h3><div class="s">${ch.sub}</div></div><div class="st">${done?'Geschafft':open?'Bereit':'Gesperrt'}</div></button>`}).join('')}
 $('#chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const ch=CH[+b.dataset.ch-1];if(SAVE.story<ch.n-1){toast('Schließe zuerst das vorige Kapitel ab');return}sfx('click');
  if(ch.tutch)playDialog(ch.intro,ch.bio,()=>startBattle(tutCfg('story',ch,!SAVE.tutDone)),ch);
  else playDialog(ch.intro,ch.bio,()=>openSetup('story',ch),ch)});
@@ -2036,8 +2054,8 @@ const ACH=[
  {id:'win1',n:'Erster Sieg',d:'Gewinne einen Kampf.',r:25,c:s=>s.wins>=1},
  {id:'win10',n:'Revierkenner',d:'Gewinne 10 Kämpfe.',r:50,c:s=>s.wins>=10,back:'rinde'},
  {id:'win50',n:'Revierlegende',d:'Gewinne 50 Kämpfe.',r:150,c:s=>s.wins>=50,board:'nacht'},
- {id:'akt1',n:'Die Quelle lebt',d:'Schließe Akt 1 der Story ab.',r:100,c:()=>SAVE.story>=7,back:'quelle'},
- {id:'akt2',n:'Feuer gelöscht',d:'Schließe Akt 2 der Story ab.',r:200,c:()=>SAVE.story>=14,back:'gold',board:'glut'},
+ {id:'akt1',n:'Halbzeit',d:'Schließe Kapitel 9 der Story ab.',r:100,c:()=>SAVE.story>=9,back:'quelle'},
+ {id:'akt2',n:'Feuer gelöscht',d:'Schließe die ganze Story ab.',r:200,c:()=>SAVE.story>=CH.length,back:'gold',board:'glut'},
  {id:'allbio',n:'Weltenbummler',d:'Gewinne mit Anführern aus 6 Biomen.',r:100,c:s=>Object.keys(s.bios||{}).length>=6,board:'polar'},
  {id:'flaw',n:'Unberührt',d:'Gewinne, ohne Lebenskraft zu verlieren.',r:75,c:s=>s.flaw},
  {id:'full',n:'Volles Revier',d:'Habe 6 Tiere gleichzeitig auf dem Feld.',r:40,c:s=>s.full6},
@@ -2318,7 +2336,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov.on').forEach(o=>{if(
 ART.forEach(a=>{const i=new Image();i.src=`img/${a}.webp`});
 buildTitle();buildRules();renderTitle();layout();fxResize();
 if(window.requestAnimationFrame)requestAnimationFrame(fxLoop);
-window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},MUS,rollPack,doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,entrance,legendIntro,eventScene,canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
+window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},MUS,rollPack,doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,entrance,legendIntro,eventScene,_t:{summon:(p,id)=>summon(p,id),playCard:(p,c,t)=>playCard(p,c,t),settle:()=>settle(),dmg:(m,n)=>dmg(m,n),allMins:()=>allMins(),attack:(a,t)=>attack(a,t),endTurn:()=>endTurn()},canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
 }
 </script>
 <script>
