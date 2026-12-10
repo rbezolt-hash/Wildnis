@@ -1887,7 +1887,7 @@ async function startBattle(cfg){
  await startTurn();
  if(G&&!G.over&&G.cur===0){G.busy=false;render();tutShow();matchSave()}}
 function tutCfg(mode,ch,hints){const L=LEAD.wald;return{mode,ch,tut:hints,me:{name:L.name,emo:L.emo,img:L.img,bio:'wald',pow:'lockruf',deck:TUT_ME,fixed:true},op:{name:'Frischlings-Rotte',emo:'🐗',img:'t_frischling',bio:'wald',pow:null,hp:20,diff:'tut',deck:TUT_OP,fixed:true}}}
-function leaveGame(){document.body.classList.remove('ingame','lost');$('#tut').classList.remove('on');FX.setMode('title');clearSel()}
+function leaveGame(){document.body.classList.remove('ingame','lost');if(window.__swPending&&window.__swApply)setTimeout(window.__swApply,400);$('#tut').classList.remove('on');FX.setMode('title');clearSel()}
 function endGame(win){
  if(!G)return;G.busy=true;matchClear();const cfg=G.cfg;G.endTrack=win?'sieg':'niederlage';music(G.endTrack);if(cfg.mode==='net'){netEmit({t:'end',hostWin:win});NET.ended=true}sfx(win?'win':'lose');$('#tut').classList.remove('on');render();
  if(win&&cfg.mode!=='net')SAVE.wins++;
@@ -2494,16 +2494,16 @@ window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume
 </script>
 <script>
 (()=>{if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;const B='../';
-let reload=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reload)return;reload=true;location.reload()});
-function banner(w){if(document.getElementById('swUpd'))return;const b=document.createElement('button');b.id='swUpd';b.textContent='Neue Version verfügbar – tippen zum Laden';
-b.style.cssText='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;padding:12px 18px;border:0;border-radius:14px;background:#e8a04a;color:#1b1408;font:700 15px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4)';
-b.onclick=()=>{b.textContent='Lade …';w.postMessage('skip')};document.body.appendChild(b)}
+let reload=false;function doReload(){if(reload)return;if(document.body.classList.contains('ingame')){window.__swPending=true;return}reload=true;location.reload()}navigator.serviceWorker.addEventListener('controllerchange',doReload);
+let reg=null;
+function tryApply(){const w=reg&&reg.waiting;if(w)w.postMessage('skip')}
+window.__swApply=()=>{if(window.__swPending){window.__swPending=false;doReload()}};
 window.addEventListener('load',async()=>{try{
  for(const r of await navigator.serviceWorker.getRegistrations())if(/\/wildnis[12]\/$/.test(r.scope))await r.unregister();
- const r=await navigator.serviceWorker.register(B+'sw.js',{scope:B});
- if(r.waiting&&navigator.serviceWorker.controller)banner(r.waiting);
- r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)banner(w)})});
- setInterval(()=>r.update().catch(()=>{}),30*60*1000)}catch(e){}})})();
+ reg=await navigator.serviceWorker.register(B+'sw.js',{scope:B});tryApply();
+ reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')tryApply()})});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().then(tryApply).catch(()=>{})});
+ setInterval(()=>reg.update().catch(()=>{}),10*60*1000)}catch(e){}})})();
 </script>
 </body>
 </html>
