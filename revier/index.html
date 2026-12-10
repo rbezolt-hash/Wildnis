@@ -611,7 +611,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 @media (prefers-reduced-motion:reduce){.mart .in img.pic,.hero .pin img.pic,.hc.drawn .card{animation:none}}
 
 /* Deckbau neu */
-.dkbar{display:flex;gap:6px;align-items:stretch;margin:4px 0 6px}
+.dkbar{display:flex;gap:6px;align-items:stretch;margin:4px 0 6px}.dkstyle:empty{display:none}.dkstyle{margin:0 0 6px}.dsrow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.dsb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:12px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff26;color:var(--parch);font:700 12px/1.1 'Alegreya Sans',sans-serif}.dsb span{font-size:18px}.dsb.on{background:linear-gradient(#f0c86a,#c98a26);color:#2a1b04;box-shadow:0 3px 0 #6e4a10}.dsd{margin:5px 2px 0;font-size:12px;opacity:.75;text-align:center}.dbrow{display:flex;gap:5px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none}.dbrow::-webkit-scrollbar{display:none}.dbb{flex:none;padding:5px 11px;border-radius:999px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff26;color:var(--parch);font:700 12px/1 'Alegreya Sans',sans-serif}.dbb.on{background:#3f6e45;box-shadow:inset 0 0 0 1px #9fd39f}
 .dkchip{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;background:#0004;border:2px solid #e9c46a55;border-radius:12px;padding:5px 10px;color:inherit;text-align:left;min-width:0;line-height:1.15}
 .dkchip b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.dkchip small{font-size:12px;opacity:.8}
 .dkchip.ld{flex-direction:row;align-items:center;gap:6px;flex:1 1 auto;max-width:300px}.dkchip.ld .pic{width:30px;height:28px;flex:none}.dkchip.ld .pt{display:flex;flex-direction:column;min-width:0}.dkchip small{white-space:nowrap}
@@ -852,6 +852,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 <section id="s-deck" class="scr panel">
  <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Meine Decks</h2><span class="amber" id="dkAmber"></span><span class="pill" id="dkCount">0/20</span></header>
  <div class="dkbar" id="dkBar"></div>
+ <div class="dkstyle" id="dkStyle"></div>
  <div class="dkseg" id="dkSeg"></div>
  <div class="tabs" id="dkTabs"></div>
  <div class="dkfilt" id="dkFilt"></div>
@@ -874,6 +875,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
   <h3>Bedienung</h3><ul><li><b>Karte ausspielen:</b> Karte antippen (sie wird groß), dann nochmal tippen. Braucht sie ein Ziel, leuchten die Ziele rot – Ziel antippen.</li><li><b>Angreifen:</b> Grün leuchtendes Tier antippen, dann ein rot leuchtendes Ziel. Die <b>Kampfvorschau</b> zeigt einen Totenkopf bei jedem Tier, das sterben würde, sonst das restliche Leben. Nochmal tippen greift an.</li><li><b>Handkarten lesen:</b> Karte antippen, sie wird groß und du kannst den Effekt lesen. Nach links oder rechts wischen blättert durch die Hand. Nochmal tippen spielt sie aus; braucht sie ein Ziel, wird sie kleiner und die Ziele leuchten rot.</li><li><b>Details:</b> Karte oder Tier gedrückt halten. Gegnerische Tiere einfach antippen.</li></ul>
   <h3>Story</h3><p>18 Kapitel führen dich durch Wald, Savanne, Küste, Eis, Berge und Wüste – und zurück in dein Tal. Jeder Gegner ist etwas stärker als der vorige: mehr Leben, klügeres Spiel, bessere Karten. Jeder Sieg bringt Bernstein und 2 Kartenpakete, manche schalten zusätzlich ein neues Biom frei. Kapitel lassen sich jederzeit wiederholen – auch für weitere Belohnungen.</p>
   <h3>Sammlung, Pakete und Bernstein</h3><p>Jeder Sieg bringt <b>Kartenpakete</b> mit 3 Karten (die dritte ist mindestens selten). Neue Karten landen in deiner Sammlung, und nur gesammelte Karten kannst du in deine eigenen Decks einbauen. Bessere Stufen sind seltener: In etwa jedem 4.–5. Paket steckt eine epische Karte, eine legendäre nur in etwa jedem 30. Paket. Ziehst du eine Karte, die du in genau dieser Stufe schon 2× hast (legendäre 1×), bekommst du stattdessen <b>Bernstein</b> (Gewöhnlich 5, Selten 12, Episch 30, Legendär 80). Ziehst du eine schwächere Stufe einer Karte, von der du schon genug bessere Exemplare hast (2×, bei legendären 1×), wird sie automatisch zur Hälfte in Bernstein umgewandelt (3, 6, 15, 40). Brauchst du sie noch als zweites Exemplar, landet sie in der Sammlung. Andere Karten, die du nicht brauchst, kannst du im Deckbau (Karte gedrückt halten) zum selben Preis <b>verkaufen</b>. Mit Bernstein stellst du gezielt Karten her: Der Preis steht im Deckbau oben an jeder Karte, die dir noch fehlt oder die du aufwerten kannst. Fehlende Karte antippen oder Karte gedrückt halten → „Herstellen“ (gewöhnlich 30, selten 80, episch 200, legendär 500).</p>
+  <h3>Auto-Decks</h3><p>Schaltest du bei einem Deck <b>Auto</b> ein, stellt es sich selbst aus deinen besten Karten zusammen – und aktualisiert sich, wenn du neue Karten bekommst. Wähle dazu einen <b>Stil</b>: <b>Ausgewogen</b>, <b>Angriff</b> (billige, schnelle Tiere und Schaden), <b>Verteidigung</b> (Wächter, Panzer, Heilung) oder <b>Schwarm</b> (viele kleine Tiere, Rudel, Stärkungen für alle). Darunter kannst du ein <b>Biom</b> wählen – dann entsteht das beste Deck nur aus diesem Biom, mit passendem Anführer. Jedes Auto-Deck enthält mindestens 3 Ereignisse.</p>
   <h3>Stufen</h3><p>Jede Karte gibt es in mehreren <b>Stufen</b>: Gewöhnlich (weiß), <b style="color:#7cc6ff">Selten</b> (blau), <b style="color:#cfa1ff">Episch</b> (lila) und <b style="color:#ffe57a">Legendär</b> (gold). Eine Karte startet in ihrer Grundstufe und kann nur höher vorkommen. Jede Stufe darüber macht sie stärker:</p><ul><li><b>Tiere:</b> +0/+1, dann +1/+1, dann +2/+2</li><li><b>Pflanzen:</b> +1, +2 oder +3 Leben</li><li><b>Ereignisse:</b> zusätzlich 2 Leben für dein Revier, dann 1 Nahrung billiger, dann 1 billiger und du ziehst eine Karte</li></ul><p>Du hast <b>drei eigene Decks</b>. Schaltest du bei einem <b>Automatisch</b> ein, stellt es sich selbst aus deinen besten Karten zusammen und aktualisiert sich bei jeder neuen Karte – Deck 1 ist anfangs automatisch. Vor jedem Kampf wählst du, welches Deck mitspielt. Pro Deck höchstens 2 gleiche Karten, egal welche Stufe – legendäre nur 1. <b>Auffüllen</b> ergänzt einmalig die fehlenden Plätze mit deinen stärksten Karten, die noch nicht im Deck sind – danach bleibt das Deck so, bis du es änderst. Im Deckbau siehst du jede Stufe als eigene Karte und wählst selbst, welche ins Deck kommt. Bekommst du eine bessere Stufe aus einem Paket oder durch Herstellen, wird sie automatisch gegen eine schwächere im Deck getauscht.</p><p><b>Aufwerten:</b> Karte im Deckbau gedrückt halten (oder eine fehlende antippen). Dort kannst du jede Stufe herstellen oder eine vorhandene Karte gegen Bernstein eine Stufe höher bringen (Gewöhnlich→Selten 50, Selten→Episch 120, Episch→Legendär 300).</p>
   <h3>Spielmodi</h3><ul><li><b>Freies Spiel:</b> Gegner und Schwierigkeit frei wählen.</li><li><b>Tägliche Herausforderung:</b> Jeden Tag ein anderer Gegner mit Sonderregel. Beim ersten Sieg des Tages: 30 Bernstein und ein Kartenpaket.</li><li><b>Expedition:</b> 7 Kämpfe am Stück, deine Lebenskraft bleibt erhalten. Nach jedem Sieg wählst du: neue Karte, Aufwertung, Rast (+10 Leben) oder eine Karte aussortieren. Am Ende wartet ein Boss.</li><li><b>Arena:</b> Du wählst 20-mal 1 von 3 zufälligen Karten und kämpfst, bis du 7 Siege oder 3 Niederlagen hast. Belohnung nach Siegen.</li></ul>
   <h3>Fortschritt</h3><p><b>Aufgaben:</b> Jeden Tag kommen neue dazu (bis zu 3), z. B. „Spiele 6 Pflanzen“. Eine Aufgabe pro Tag kannst du gegen eine andere tauschen. <b>Erfolge</b> geben Bernstein und schalten <b>Kartenrücken</b> und <b>Spielbretter</b> frei. Im <b>Album</b> siehst du, wie viele Karten pro Biom dir noch fehlen.</p>
@@ -2004,15 +2006,40 @@ const inDeck=id=>SAVE.custom.cards[id]||0;
 const baseInDeck=bid=>tiersOf(bid).reduce((a,v)=>a+inDeck(v),0);
 const bestOwned=bid=>{const ts=tiersOf(bid);for(let i=ts.length-1;i>=0;i--)if(owned(ts[i]))return ts[i];return null};
 function nextAdd(bid){if(baseInDeck(bid)>=maxBase(bid))return null;const ts=tiersOf(bid);for(let i=ts.length-1;i>=0;i--){const v=ts[i];if(owned(v)>inDeck(v)&&inDeck(v)<maxCopies(C[v]))return v}return null}
-function cardScore(v){const b=C[v.base||v.id];let sc;if(v.type==='tier')sc=(v.atk+v.hp*.9)/(v.cost+.6);else if(v.type==='pflanze')sc=(v.hp*.6+1)/(v.cost+.6);else sc=1.1+(v.lvl||0)*.35;
- sc+=v.kw.length*.35+(v.bc?.5:0)+(v.death?.4:0)+(v.start?.4:0)+(b.rar-1)*.35+(v.rar-b.rar)*.3;return sc}
-function autoFill(dk){const pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio));const cand=[];
+const AUTOSTY={bal:{n:'Ausgewogen',ic:'⚖️',d:'Starke Karten aus allen Bereichen, 3–5 Ereignisse',ev:[3,5],hi:5,top:2},
+ atk:{n:'Angriff',ic:'⚔️',d:'Billige, schnelle Tiere mit viel Angriff und Schadens-Ereignisse – schnell gewinnen',ev:[3,6],hi:3,top:1},
+ def:{n:'Verteidigung',ic:'🛡️',d:'Wächter, Panzer, viel Leben und Heilung – lange durchhalten, spät gewinnen',ev:[4,6],hi:7,top:3},
+ swarm:{n:'Schwarm',ic:'🐾',d:'Viele kleine Tiere, Rudel und Herde, Stärkungen für alle – das Feld überfluten',ev:[3,5],hi:2,top:1}};
+const EVV={e_stein:2.3,e_felssturz:2.1,e_blitz:2,e_strudel:2.1,e_treibsand:2,e_boe:1.6,e_bergnebel:1.1,e_flut:1.4,e_sand:1.6,e_feuer:1.5,e_hitze:2.1,e_lawine:2.1,e_schneesturm:1.6,e_brunft:1.9,e_hoehensonne:1.7,e_beute:1.7,e_hetzjagd:1.6,e_moos:1.3,e_scholle:1.5,e_tarn:1.2,e_gipfelsturm:1,e_nebel:.9,e_vorrat:1.5,e_perle:1.4,e_regen:1.1,e_wasserloch:1.3,e_oase:1.2,e_bienen:1.6,e_herde:2,e_polarnacht:1.5};
+const EVSTY={atk:{dmg:.6,buff:.5,stealth:.4,random:.4,aoe:.1,buffall:.3,summon:.3,heal:-.7,healself:-.7,freeze1:-.3,freezeall:-.2,shield:-.3,draw:-.2},
+ def:{heal:.7,healself:.8,shield:.7,freeze1:.5,freezeall:.7,aoe:.5,kill:.5,dmg:.2,buff:.1,stealth:-.4,summon:-.2,stealthall:-.5},
+ swarm:{buffall:1,summon:.9,stealthall:.6,buff:.2,aoe:-.8,dmg:0,heal:-.3,healself:-.4}};
+function cardScore(v,sty='bal'){const b=C[v.base||v.id];const kw=v.kw||[];let sc;
+ if(v.type==='ereignis'){const ai=v.fx&&v.fx.ai;sc=(EVV[b.id]??1.2)+(v.lvl||0)*.35+((EVSTY[sty]||{})[ai]||0);
+  if(b.id==='e_sand'||b.id==='e_feuer')sc+=sty==='def'?.3:sty==='swarm'?-.6:0;return sc}
+ if(v.type==='pflanze')sc=(v.hp*.6+1)/(v.cost+.6)+(sty==='def'?.5:sty==='atk'?-.5:0);
+ else if(sty==='atk')sc=(v.atk*1.2+v.hp*.75)/(v.cost+.6);
+ else if(sty==='def')sc=(v.atk*.6+v.hp*1.3)/(v.cost+.6);
+ else sc=(v.atk+v.hp*.9)/(v.cost+.6);
+ sc+=kw.length*.35+(v.bc?.5:0)+(v.death?.4:0)+(v.start?.4:0)+(b.rar-1)*.35+(v.rar-b.rar)*.3;
+ const has=k=>kw.includes(k);
+ if(sty==='atk'){sc+=(has('flink')?.6:0)+(has('jaeger')?.4:0)+(has('gift')?.4:0)+(has('flug')?.3:0)-(has('waechter')?.2:0)+(v.cost<=3?.25:0)-(v.cost>=6?.5:0)}
+ else if(sty==='def'){sc+=(has('waechter')?.7:0)+(has('panzer')?.6:0)+(has('dornen')?.4:0)+(has('winterfell')?.2:0)+(v.cost>=5?.2:0)-(has('flink')?.2:0)}
+ else if(sty==='swarm'){sc+=(v.cost<=2?.7:v.cost<=3?.35:0)+(has('rudel')||has('herde')||has('seil')?.7:0)+(v.bc&&/Rufe|herbei/.test(v.txt||'')?.6:0)-(v.cost>=5?.7:0)}
+ return sc}
+const BIONM={wald:'Wald',savanne:'Savanne',ozean:'Meer',arktis:'Arktis',gebirge:'Berge',wueste:'Wüste'};
+function autoFill(dk){const sty=AUTOSTY[dk.style]?dk.style:'bal',S=AUTOSTY[sty];const fb=dk.bio&&BIONM[dk.bio]&&unl(dk.bio)?dk.bio:null;
+ let pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio)&&(!fb||d.bio===fb||d.bio==='natur'));const cand=[];
  for(const b of pool){let left=maxBase(b.id);const ts=tiersOf(b.id);for(let i=ts.length-1;i>=0&&left>0;i--){const v=ts[i];const k=Math.min(left,owned(v),maxCopies(C[v]));for(let j=0;j<k;j++)cand.push(C[v]);left-=k}}
- cand.sort((a,b)=>cardScore(b)-cardScore(a));const pick=[],used=new Set();let hi=0,top=0;
- cand.forEach((v,i)=>{if(pick.length>=20)return;if(v.cost>=7&&top>=2)return;if(v.cost>=5&&hi>=5)return;pick.push(v);used.add(i);if(v.cost>=5)hi++;if(v.cost>=7)top++});
- cand.forEach((v,i)=>{if(pick.length<20&&!used.has(i)){pick.push(v);used.add(i)}});
+ const sc=new Map(cand.map(v=>[v,cardScore(v,sty)]));cand.sort((a,b)=>sc.get(b)-sc.get(a));
+ const pick=[],used=new Set();let hi=0,top=0,ev=0;
+ const take=(v,i)=>{pick.push(v);used.add(i);if(v.type==='ereignis')ev++;if(v.cost>=5&&v.type!=='ereignis')hi++;if(v.cost>=7)top++};
+ cand.forEach((v,i)=>{if(pick.length>=20)return;const isE=v.type==='ereignis';if(isE&&ev>=S.ev[1])return;if(!isE&&pick.length-ev>=20-S.ev[0])return;if(!isE&&v.cost>=7&&top>=S.top)return;if(!isE&&v.cost>=5&&hi>=S.hi)return;take(v,i)});
+ cand.forEach((v,i)=>{if(pick.length<20&&!used.has(i))take(v,i)});
+ if(fb&&pick.length<20){const extra=[];for(const b of Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio)&&d.bio!==fb&&d.bio!=='natur')){let left=maxBase(b.id);const ts=tiersOf(b.id);for(let i=ts.length-1;i>=0&&left>0;i--){const v=ts[i];const k=Math.min(left,owned(v),maxCopies(C[v]));for(let j=0;j<k;j++)extra.push(C[v]);left-=k}}
+  extra.forEach(v=>sc.set(v,cardScore(v,sty)));extra.sort((a,b)=>sc.get(b)-sc.get(a));for(const v of extra){if(pick.length>=20)break;pick.push(v)}}
  const cards={};pick.forEach(v=>cards[v.id]=(cards[v.id]||0)+1);
- const bs={};pick.forEach(v=>{if(v.bio!=='natur')bs[v.bio]=(bs[v.bio]||0)+cardScore(v)});const L=Object.keys(LEAD).filter(unl);const lead=L.slice().sort((a,b)=>(bs[b]||0)-(bs[a]||0))[0]||'wald';
+ const bs={};pick.forEach(v=>{if(v.bio!=='natur')bs[v.bio]=(bs[v.bio]||0)+sc.get(v)});const L=Object.keys(LEAD).filter(unl);const lead=fb&&LEAD[fb]?fb:L.slice().sort((a,b)=>(bs[b]||0)-(bs[a]||0))[0]||'wald';
  const nl=dk.leadLock&&LEAD[dk.lead]&&unl(dk.lead)?dk.lead:lead;const ch=JSON.stringify(cards)!==JSON.stringify(dk.cards)||dk.lead!==nl;dk.cards=cards;dk.lead=nl;return ch}
 function upgradeAll(){let ups=[];SAVE.decks.forEach(d=>{ups=ups.concat(upgradeDeck(d))});return ups}
 function upgradeDeck(dk=SAVE.custom){if(dk.auto){if(autoFill(dk))save();return[]}const per={};for(const[id,n]of Object.entries(dk.cards)){if(!C[id])continue;const b=baseOf(id);per[b]=(per[b]||0)+n}
@@ -2048,10 +2075,11 @@ function statsHTML(){const st=deckStats();const mx=Math.max(1,...st.curve);
  ${st.tips.map(t=>`<div class="tip">${t}</div>`).join('')}`}
 function renderDeck(){deckSanitize();const dk=SAVE.custom;const L=LEAD[dk.lead]||LEAD.wald;if(!unl(dk.lead))dk.lead='wald';
  const sd=$('#s-deck');sd.classList.toggle('v-grid',DK.view==='grid');sd.classList.toggle('v-list',DK.view==='list');sd.classList.toggle('autodk',!!dk.auto);
- $('#dkBar').innerHTML=`<button class="dkchip" id="dkPickDeck"><b>${esc(dk.name)}</b><small>${dk.auto?'Auto':customCount()+'/20'} ▾</small></button>
+ $('#dkBar').innerHTML=`<button class="dkchip" id="dkPickDeck"><b>${esc(dk.name)}</b><small>${dk.auto?'Auto · '+(AUTOSTY[dk.style]||AUTOSTY.bal).n:customCount()+'/20'} ▾</small></button>
   <button class="dkchip ld" id="dkPickLead">${pic(L.img,L.emo)}<span class="pt"><b>${esc(L.name)}</b><small>${POW[L.pow].n} ▾</small></span></button>
   <button class="dauto" id="dkAutoT"><span class="tog ${dk.auto?'on':''}"></span><span>Auto</span></button>
   <button class="dkinfo" id="dkInfo" aria-label="Sammlung">${ico('amber')}<span>${SAVE.amber}</span></button>`;
+ {const st=AUTOSTY[dk.style]?dk.style:'bal';$('#dkStyle').innerHTML=dk.auto?`<div class="dsrow">${Object.entries(AUTOSTY).map(([k,v])=>`<button class="dsb ${k===st?'on':''}" data-sty="${k}"><span>${v.ic}</span>${v.n}</button>`).join('')}</div><div class="dbrow"><button class="dbb ${!dk.bio||!unl(dk.bio)?'on':''}" data-dbio="">Alle Biome</button>${Object.keys(BIONM).filter(unl).map(b=>`<button class="dbb ${dk.bio===b?'on':''}" data-dbio="${b}">${BIONM[b]}</button>`).join('')}</div><p class="dsd">${AUTOSTY[st].d}${dk.bio&&BIONM[dk.bio]&&unl(dk.bio)?` · nur ${BIONM[dk.bio]}-Karten`:''}</p>`:''}
  $('#dkSeg').innerHTML=`<button class="${DK.view==='grid'?'on':''}" data-view="grid">Sammlung</button><button class="${DK.view==='list'?'on':''}" data-view="list">Im Deck · ${customCount()}/20</button>`;
  const tabs=['alle',...ORDER.filter(b=>!DK.own||unl(b))];if(!tabs.includes(DK.tab))DK.tab='alle';const fc=filtCount();
  $('#dkTabs').innerHTML=`<button class="fbtn ${DK.filt||fc?'on':''}" data-filt="1">Filter${fc?' · '+fc:''} ${DK.filt?'▴':'▾'}</button><button class="own ${DK.own?'on':''}" data-own="1">${DK.own?'✓ ':''}Nur meine</button>`+tabs.map(t=>`<button class="${DK.tab===t?'on':''}" data-tab="${t}">${t==='alle'?'Alle':BIO[t]}</button>`).join('');
@@ -2124,6 +2152,8 @@ $('#s-deck').addEventListener('click',e=>{
  if(e.target.closest('#dkPickDeck')){sfx('click');return openPick(deckPickHTML())}
  if(e.target.closest('#dkPickLead')){sfx('click');return openPick(leadPickHTML())}
  if(e.target.closest('#dkInfo')){sfx('click');return openPick(infoHTML())}
+ {const bb=e.target.closest('[data-dbio]');if(bb){const d=SAVE.custom;d.bio=bb.dataset.dbio||null;d.leadLock=false;sfx('click');autoFill(d);save();toast(d.bio?`${d.name}: bestes ${BIONM[d.bio]}-Deck zusammengestellt`:`${d.name}: beste Karten aus allen Biomen`);return renderDeck()}}
+ {const sb=e.target.closest('[data-sty]');if(sb){const d=SAVE.custom;d.style=sb.dataset.sty;sfx('click');autoFill(d);save();toast(`${d.name}: ${AUTOSTY[d.style].n}-Deck zusammengestellt`);return renderDeck()}}
  if(e.target.closest('#dkAutoT')){const d=SAVE.custom;d.auto=!d.auto;sfx('click');if(d.auto){autoFill(d);toast(`${d.name} stellt sich jetzt automatisch aus deinen besten Karten zusammen`)}else toast(`${d.name}: Du wählst die Karten jetzt selbst`);save();return renderDeck()}
  const rm=e.target.closest('[data-rem]');if(rm){if(SAVE.custom.auto)return;const id=rm.dataset.rem;SAVE.custom.cards[id]=(SAVE.custom.cards[id]||1)-1;if(SAVE.custom.cards[id]<=0)delete SAVE.custom.cards[id];sfx('click');save();return renderDeck()}
  const op=e.target.closest('[data-open]');if(op){sfx('click');return openSheet(op.dataset.open)}
