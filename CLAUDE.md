@@ -21,6 +21,7 @@ Touch, kleinen Bildschirmen (ab 375 px Breite) und im Querformat funktionieren.
 | `revier-dev/src/index.html` | **Quelle von Revier – hier wird programmiert** |
 | `revier-dev/build.py` | Baut `revier/index.html` aus der Quelle |
 | `revier-dev/tests/` | Test- und Simulations-Skripte |
+| `revier-dev/tools/` | Hilfswerkzeuge: Bilder freistellen, Musik loopbar machen |
 
 ## Revier – Arbeitsablauf
 1. Änderungen **nur in `revier-dev/src/index.html`** machen.
@@ -65,6 +66,30 @@ Natur-Kartenspiel ähnlich Hearthstone/Yu-Gi-Oh, **ohne Magie**: Tiere, Pflanzen
 - Bildschirme: `#s-title` (Hauptmenü, `renderTitle`), `#s-story`, `#s-deck`, `#s-game`, `#s-modes`, `#s-arena`, `#s-net`, `#s-opts` …
 - Test-Schnittstelle: `window.REVIER` (u. a. `startBattle`, `expand`, `setSpeed`, `autoFill`, `rollPack`, `_t`-Hooks).
 - CSS-Klassennamen prüfen, bevor neue vergeben werden – viele kurze Namen (`.tile`, `.hero`, `.bar`, `.go`) sind schon belegt.
+
+## Bilder und Musik (Werkzeuge in `revier-dev/tools/`)
+- Bilder und Musik erstellt Richard selbst mit **Gemini** und legt sie in **Google Drive** ab; Claude holt sie dort.
+- **Tiere/Pflanzen:** Gemini-Bild mit ruhigem, einfarbigem Hintergrund → `python3 revier-dev/tools/bild_freistellen.py quelle.jpg revier/img/<id>.webp`
+  (transparentes WebP, max. 300 px). Ergebnis immer ansehen; bei Resten die Toleranz (3. Argument) anpassen.
+- **Ereignisse:** ganze Szene, quadratisch auf **340×340** WebP verkleinern (kein Freistellen). Im Spiel bekommen `e_`-Bilder die Klasse `scene` und füllen das Kartenbild.
+- **Anführer-Bosse** (z. B. `L_feuer`) haben einen weichen runden Alpha-Rand.
+- **Musik:** `python3 revier-dev/tools/musik_loop.py quelle.mp3 revier/music/<name>.mp3 loop`
+  (`once` für `sieg` und `niederlage`, die nur einmal spielen – siehe `MONCE`).
+- Für neue Bilder Prompts schreiben, die zum vorhandenen Stil passen: vorhandene Bilder in `revier/img/` als Vorlage ansehen.
+
+## Getroffene Entscheidungen (nicht ohne Rückfrage ändern)
+- **Startdecks sind absichtlich gleich stark** (≈ 50 % gegeneinander). Neuere Biome sollen nicht stärker sein.
+- **Doppelte Karten** über dem Deck-Maximum werden zu Bernstein – so gewollt.
+- **Schlechtere Stufe gezogen**, obwohl genug bessere Exemplare vorhanden sind → automatisch Bernstein (halber Wert), Hinweis „Bessere Stufe da“.
+- **Story:** nur **eine** zusammenhängende Geschichte, jedes Kapitel etwas schwerer, aber machbar. Richard wollte danach mit neuem Spielstand von vorne beginnen.
+- **Auto-Decks** nehmen Ereigniskarten mit (je nach Stil unterschiedlich viele).
+- **Kein Update-Banner mehr** – Updates kommen automatisch (siehe oben).
+- Richard arbeitet in **normalen Claude-Chats im Projekt „Spiele“**, nicht in Claude Code (war ihm zu kompliziert).
+- Das alte Claude-Artefakt von Revier ist nur eine Kopie; **maßgeblich ist GitHub Pages**.
+
+## Offene Punkte
+- **Story-Kapitel 17** ist etwas zu leicht (Simulation ≈ 67 % Siege) im Vergleich zu Kapitel 16 (≈ 60 %).
+- Ideen für später: Kampf-Hintergründe je Biom, animierte Tierbilder, eigene Angriffsgeräusche je Tierart, gestaltete Kartenrahmen je Seltenheit, Effekte mit einer Grafik-Engine (PixiJS).
 
 ## Tests
 Einmalig: `cd revier-dev && npm install` (jsdom). Playwright für die Python-Skripte: `pip install playwright && playwright install chromium`.
