@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Test-Werkzeuge für Revier (jsdom)",
+  "dependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
