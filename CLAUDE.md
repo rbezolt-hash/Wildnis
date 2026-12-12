@@ -54,6 +54,7 @@ Natur-Kartenspiel ähnlich Hearthstone/Yu-Gi-Oh, **ohne Magie**: Tiere, Pflanzen
 - **Bernstein** ist die Währung (Pakete, Karten kaufen). Doppelte bzw. schlechtere Ziehungen werden zu Bernstein.
 - **Story:** ein durchgehender Handlungsstrang „Die Reise zur Quelle“, 18 Kapitel in `CH`,
   Schwierigkeit steigt gleichmäßig. Biome werden über `LOCKCH` freigeschaltet. Finale gegen den Feuer-Boss.
+- **Story 2 „Das Tal der Urzeit“:** 12 Kapitel in `CH2` (Feld `arc:2`), freigeschaltet nach Story 1, Fortschritt in `SAVE.story2`. Biom `urzeit` (Karten `u_…`), Schlüsselwort **Trampeln**, Bosse mit `boss:true`, Karten-Belohnungen über `cards`. Sonderregeln mit `both:true` wirken in beiden Zügen. Bilder von Gemini (Wasserzeichen unten rechts vor dem Freistellen übermalen).
 - **Wilder Honig:** Ausgleichskarte für den Spieler, der als Zweiter beginnt (für beide Seiten gleich).
 - **Auto-Decks:** Stile `AUTOSTY` (Ausgewogen, Angriff, Verteidigung, Schwarm) + Biom-Filter, Logik in `autoFill`.
 - **Weitere Modi:** Freies Spiel, Arena, Herausforderungen, Tutorial, Online-Duell (PeerJS, `NET`).
@@ -99,6 +100,7 @@ Einmalig: `cd revier-dev && npm install` (jsdom). Playwright für die Python-Skr
 | `node cardtest.js` | Spielt **alle Karten in allen Stufen** aus – `nbad` muss 0 sein |
 | `node rr.js wald:wueste,ozean:arktis 20 /tmp/rr.json` | Deck gegen Deck simulieren (Balance der Startdecks, Ziel ≈ 50 %) |
 | `node campaign.js 2 18 10 /tmp/c.json` | Story-Kampagne simulieren – Siegquote soll von ~100 % auf ~45 % fallen |
+| `node campaign2.js 1 12 8 /tmp/c2.json` | Story 2 simulieren (startet mit kompletter Story 1). Streut stark je nach Sammlung – mehrere Läufe parallel mitteln |
 | `node stylesim.js …`, `node styletest.js` | Auto-Deck-Stile prüfen |
 | `python3 mptest.py` | Online-Duell-Synchronisation (`mism` muss 0 sein) |
 | `python3 menushot.py`, `python3 fxtest2.py` | Screenshots von Menü bzw. Effekten nach `/tmp` |
