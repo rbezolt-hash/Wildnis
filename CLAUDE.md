@@ -54,7 +54,7 @@ Natur-Kartenspiel ähnlich Hearthstone/Yu-Gi-Oh, **ohne Magie**: Tiere, Pflanzen
 - **Bernstein** ist die Währung (Pakete, Karten kaufen). Doppelte bzw. schlechtere Ziehungen werden zu Bernstein.
 - **Story:** ein durchgehender Handlungsstrang „Die Reise zur Quelle“, 18 Kapitel in `CH`,
   Schwierigkeit steigt gleichmäßig. Biome werden über `LOCKCH` freigeschaltet. Finale gegen den Feuer-Boss.
-- **Story 2 „Das Tal der Urzeit“:** 12 Kapitel in `CH2` (Feld `arc:2`), freigeschaltet nach Story 1, Fortschritt in `SAVE.story2`. Biom `urzeit` (Karten `u_…`), Schlüsselwort **Trampeln**, Bosse mit `boss:true`, Karten-Belohnungen über `cards`. Sonderregeln mit `both:true` wirken in beiden Zügen. Bilder fehlen noch (Emoji-Platzhalter, Prompts im Konzept-Dokument).
+- **Story 2 „Das Tal der Urzeit“:** 12 Kapitel in `CH2` (Feld `arc:2`), freigeschaltet nach Story 1, Fortschritt in `SAVE.story2`. Biom `urzeit` (Karten `u_…`), Schlüsselwort **Trampeln**, Bosse mit `boss:true`, Karten-Belohnungen über `cards`. Sonderregeln mit `both:true` wirken in beiden Zügen. Bilder von Gemini (Wasserzeichen unten rechts vor dem Freistellen übermalen).
 - **Wilder Honig:** Ausgleichskarte für den Spieler, der als Zweiter beginnt (für beide Seiten gleich).
 - **Auto-Decks:** Stile `AUTOSTY` (Ausgewogen, Angriff, Verteidigung, Schwarm) + Biom-Filter, Logik in `autoFill`.
 - **Weitere Modi:** Freies Spiel, Arena, Herausforderungen, Tutorial, Online-Duell (PeerJS, `NET`).

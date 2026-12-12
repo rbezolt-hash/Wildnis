@@ -305,6 +305,17 @@ body.lost #field{filter:grayscale(.85) brightness(.7);transition:filter 1.2s}
 .mn.sel::after{opacity:1;box-shadow:0 0 0 .25em #ffe27a,0 0 1.5em .35em #ffd23a}
 .mn.tgt::after,.mn.aim::after{opacity:1;box-shadow:0 0 0 .25em #ff6a5a,0 0 1.4em .35em #ff3d2e;animation:pulse 1s ease-in-out infinite}
 .mn.born{animation:born .5s cubic-bezier(.2,1.6,.4,1)}
+.num.sbump{display:inline-block;animation:sbump .5s cubic-bezier(.3,1.6,.5,1)}
+.num.sbump.sup{animation-name:sbumpup}
+@keyframes sbump{0%{transform:scale(1)}30%{transform:scale(1.75);color:#ff8a7a}100%{transform:scale(1)}}
+@keyframes sbumpup{0%{transform:scale(1)}30%{transform:scale(1.75);color:#b6ff8a}100%{transform:scale(1)}}
+.stompw{position:fixed;z-index:64;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%) scale(.2);background:radial-gradient(closest-side,#0000 55%,#c9a46a99 70%,#7a5a2e55 85%,#0000);animation:stompw .6s ease-out forwards}
+@keyframes stompw{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.scr.on{animation:scrin .32s ease-out}
+#s-game.on{animation:scrfade .32s ease-out}
+@keyframes scrin{from{opacity:0;transform:translateY(14px)}}
+@keyframes scrfade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.scr.on,#s-game.on,.num.sbump{animation:none}}
 .mn.dying{animation:die .5s ease-in forwards}
 .shake{animation:shake .35s}
 @keyframes born{from{transform:scale(.2) translateY(2em);opacity:0}to{transform:none;opacity:1}}
@@ -1239,7 +1250,7 @@ const LEAD={
  gebirge:{name:'Ardo',title:'Steinbock-König',emo:'🐐',bio:'gebirge',pow:'seil'},
  urzeit:{name:'Runa',title:'Mammutkuh',emo:'🦣',bio:'urzeit',pow:'urinstinkt'}
 };
-const ART=new Set(["L_asha", "L_duerre", "L_feuer", "L_tava", "a_flechte", "a_hase", "a_moschus", "a_nanuq", "a_orca", "a_pinguin", "a_polarfuchs", "a_polarwolf", "a_rentier", "a_schneeeule", "a_vielfrass", "a_walross", "d_fennek", "d_kaefer", "d_kaktus", "d_kamel", "d_maus", "d_waran", "e_bergnebel", "e_beute", "e_bienen", "e_blitz", "e_boe", "e_brunft", "e_felssturz", "e_feuer", "e_flut", "e_gipfelsturm", "e_herde", "e_hetzjagd", "e_hitze", "e_hoehensonne", "e_honig", "e_lawine", "e_moos", "e_nebel", "e_oase", "e_perle", "e_polarnacht", "e_regen", "e_sand", "e_schneesturm", "e_scholle", "e_stein", "e_strudel", "e_tarn", "e_treibsand", "e_vorrat", "e_wasserloch", "g_adler", "g_ardo", "g_bartgeier", "g_dohle", "g_edelweiss", "g_gams", "g_latsche", "g_leopard", "g_luchs", "g_murmel", "g_salamander", "g_schneehuhn", "g_steinbock", "o_delfin", "o_hai", "o_hering", "o_kalmar", "o_koralle", "o_krabbe", "o_krake", "o_kugelfisch", "o_otter", "o_qualle", "o_schildkroete", "o_seehund", "o_wal", "s_ameise", "s_elefant", "s_geier", "s_gepard", "s_giraffe", "s_krokodil", "s_loewe", "s_mamba", "s_nashorn", "s_palme", "s_pavian", "s_skorpion", "s_zebra", "t_frischling", "t_gnu", "t_hase", "w_beere", "w_dachs", "w_eiche", "w_eichhorn", "w_fuchs", "w_hirsch", "w_igel", "w_keiler", "w_leitwolf", "w_pilz", "w_specht", "w_uhu", "w_ursa", "w_wolf"]);
+const ART=new Set(["L_asha", "L_duerre", "L_feuer", "L_rex", "L_runa", "L_spino", "L_tava", "L_trike", "a_flechte", "a_hase", "a_moschus", "a_nanuq", "a_orca", "a_pinguin", "a_polarfuchs", "a_polarwolf", "a_rentier", "a_schneeeule", "a_vielfrass", "a_walross", "d_fennek", "d_kaefer", "d_kaktus", "d_kamel", "d_maus", "d_waran", "e_bergnebel", "e_beute", "e_bienen", "e_blitz", "e_boe", "e_brunft", "e_eiszeit", "e_felssturz", "e_feuer", "e_flut", "e_geysir", "e_gipfelsturm", "e_herde", "e_hetzjagd", "e_hitze", "e_hoehensonne", "e_honig", "e_lawine", "e_moos", "e_nebel", "e_oase", "e_perle", "e_polarnacht", "e_regen", "e_sand", "e_schneesturm", "e_scholle", "e_stein", "e_strudel", "e_tarn", "e_teer", "e_treibsand", "e_vorrat", "e_vulkan", "e_wasserloch", "g_adler", "g_ardo", "g_bartgeier", "g_dohle", "g_edelweiss", "g_gams", "g_latsche", "g_leopard", "g_luchs", "g_murmel", "g_salamander", "g_schneehuhn", "g_steinbock", "o_delfin", "o_hai", "o_hering", "o_kalmar", "o_koralle", "o_krabbe", "o_krake", "o_kugelfisch", "o_otter", "o_qualle", "o_schildkroete", "o_seehund", "o_wal", "s_ameise", "s_elefant", "s_geier", "s_gepard", "s_giraffe", "s_krokodil", "s_loewe", "s_mamba", "s_nashorn", "s_palme", "s_pavian", "s_skorpion", "s_zebra", "t_frischling", "t_gnu", "t_hase", "u_anky", "u_brachio", "u_compy", "u_deino", "u_farn", "u_hoehlenbaer", "u_libelle", "u_mammut", "u_pteranodon", "u_raptor", "u_rex", "u_riesenhirsch", "u_saebelzahn", "u_tausend", "u_terror", "u_trike", "w_beere", "w_dachs", "w_eiche", "w_eichhorn", "w_fuchs", "w_hirsch", "w_igel", "w_keiler", "w_leitwolf", "w_pilz", "w_specht", "w_uhu", "w_ursa", "w_wolf"]);
 const pic=(img,emo,cls='')=>img&&ART.has(img)?`<img class="pic ${cls}${img.startsWith('e_')?' scene':''}" src="img/${img}.webp" alt="" draggable="false">`:`<span class="emo ${cls}">${emo}</span>`;
 ['w_fuchs','s_gepard','s_loewe','g_luchs','g_leopard','a_polarfuchs','o_hai'].forEach(id=>{if(C[id]&&!C[id].kw.includes('jaeger'))C[id].kw.push('jaeger')});
 ['s_zebra','t_gnu','a_rentier','a_moschus','s_giraffe','g_gams'].forEach(id=>{if(C[id]&&!C[id].kw.includes('herde'))C[id].kw.push('herde')});
@@ -1499,7 +1510,7 @@ async function usePower(p,t){const pw=p.power;p.food-=pw.cost;p.powerUsed=true;s
 async function attack(a,t){
  a.attacks++;a.stealth=false;render();
  const aa=atkOf(a),ta=t.isHero?0:atkOf(t);const jb=!t.isHero&&a.kw.has('jaeger')&&ta<aa?1:0;
- const lo={fly:a.kw.has('flug'),claw:!!jb,dmg:aa+jb,hero:!!t.isHero,bio:C[a.id]&&C[a.id].bio};
+ const lo={fly:a.kw.has('flug'),claw:!!jb,dmg:aa+jb,hero:!!t.isHero,bio:C[a.id]&&C[a.id].bio,stomp:!t.isHero&&!t.shield&&a.kw.has('trampeln')&&aa+jb>t.hp};
  const ae=elOf(a),te=elOf(t);netEmit({t:'lunge',a:keyOf(a),b:keyOf(t),o:lo});
  if(ae&&te&&!RM&&ae.animate)await lunge(ae,te,lo);
  sfx('hit');
@@ -1524,7 +1535,13 @@ function impactAt(te,ux,uy,o){if(RM||!te)return;const big=o.hero||o.dmg>=5;
  const[x,y]=ctr(te);particles(x,y,['#ffffff','#fff3c0','#ffd23a'].concat((BURSTC[o.bio]||[]).slice(0,1)),big?22:12,{spread:big?120:70,size:big?7:5,dur:600});
  ringAt(te,big?'#ffd23a':'#ffffffcc');
  if(te.animate){const kb=big?22:13;te.animate([{transform:'none',filter:'brightness(2.2)'},{transform:`translate(${ux*kb}px,${uy*kb}px) rotate(${ux*5}deg)`,filter:'brightness(1.4)',offset:.25},{transform:`translate(${-ux*3}px,${-uy*3}px)`,offset:.6},{transform:'none',filter:'none'}],{duration:420,easing:'ease-out'})}
- shakeScreen(big?9:4,big?420:240)}
+ shakeScreen(big?9:4,big?420:240);if(o.stomp)setTimeout(()=>stompFx(te),140)}
+function stompFx(te){if(RM||!te)return;const[x,y,r]=ctr(te);const s=Math.max(r.width,r.height)*3.2;
+ const w=document.createElement('div');w.className='stompw';w.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px`;document.body.appendChild(w);setTimeout(()=>w.remove(),650);
+ particles(x,y+r.height*.3,['#c9a46a','#8a6a3a','#e8d2a8'],18,{spread:110,up:30,size:7,dur:800});
+ const hs=$$('[data-key="h0"],[data-key="h1"]').map(h=>[h,Math.abs(ctr(h)[1]-y)]).sort((a,b)=>a[1]-b[1]);const h=hs[0]&&hs[0][0];
+ if(h){const hr=h.getBoundingClientRect();streak(r,hr,'urzeit');setTimeout(()=>{ringAt(h,'#ff9a3c');const[hx,hy]=ctr(h);particles(hx,hy,['#ff9a3c','#ffd23a','#ffffff'],14,{spread:80,size:6,dur:600})},160)}
+ shakeScreen(12,480)}
 function slashAt(el){if(RM||!el||!el.getBoundingClientRect)return;const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const s=Math.max(70,Math.min(170,r.width*1.35));
  const a=document.createElement('div');a.className='slash';a.style.cssText=`left:${cx}px;top:${cy}px;width:${s}px;height:${s}px`;a.innerHTML='<i></i><i></i><i></i>';
  const b=document.createElement('div');b.className='impact';b.style.cssText=`left:${cx}px;top:${cy}px;width:${s*1.1}px;height:${s*1.1}px`;
@@ -1657,11 +1674,21 @@ function computeTargets(){targetSet=new Set();if(!G||!UI.sel)return;const me=G.p
  else if(UI.sel.kind==='pow'&&me.power)validTargets(me,me.power.t).forEach(t=>targetSet.add(keyOf(t)))}
 function hasMoves(me){return me.hand.some(c=>canPlay(me,c))||me.board.some(m=>canAttack(m)&&attackTargets(m).length)||(me.power&&!me.powerUsed&&me.food>=me.power.cost&&powerUsable(me))}
 function zoneActive(){if(!UI.sel||UI.sel.kind!=='hand'||UI.sel.view)return false;const me=G.p[0];const c=me.hand.find(x=>x.uid===UI.sel.uid);if(!c)return false;const d=C[c.id];if(d.type==='ereignis')return!d.fx.t;return me.board.length<6&&!targetSet.size}
+/* Feld-Animationen: Tiere rutschen weich nach, geänderte Werte springen kurz auf */
+let STATS=null;
+function snapBoards(){const m=new Map();if(RM||SPEED<.05)return m;$$('#eBoard>[data-key],#pBoard>[data-key]').forEach(e=>m.set(e.dataset.key,e.getBoundingClientRect()));return m}
+function flipBoards(prev){if(!prev.size||!document.body.animate)return;$$('#eBoard>[data-key],#pBoard>[data-key]').forEach(e=>{const o=prev.get(e.dataset.key);if(!o)return;const r=e.getBoundingClientRect();const dx=o.left-r.left,dy=o.top-r.top;if(Math.abs(dx)<2&&Math.abs(dy)<2)return;e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.25,.9,.3,1.1)'})})}
+function statBumps(){const cur=new Map();G.p.forEach(p=>{cur.set('h'+p.idx,{hp:p.hp,arm:p.armor||0});p.board.forEach(m=>cur.set('m'+m.uid,{atk:atkOf(m),hp:m.hp}))});
+ const old=STATS&&STATS.g===G?STATS.v:null;STATS={g:G,v:cur};if(!old||RM)return;
+ cur.forEach((v,k)=>{const o=old.get(k);if(!o)return;const el=$(`[data-key="${k}"]`);if(!el)return;
+  [['atk','.atk .num'],['hp','.hp .num'],['arm','.arm .num']].forEach(([f,sel])=>{if(o[f]===undefined||v[f]===o[f])return;const n=el.querySelector(sel);if(n)n.classList.add('sbump',v[f]>o[f]?'sup':'sdn')})})}
 function render(){
  if(!G)return;netPush();computeTargets();const[me,op]=G.p;
  PVR=null;if(UI.sel&&UI.sel.kind==='atk'&&UI.pv&&targetSet.has(UI.pv)){const a=findMin(UI.sel.uid);const t=UI.pv[0]==='h'?G.p[+UI.pv.slice(1)]:findMin(+UI.pv.slice(1));if(a&&t)PVR={a:keyOf(a),t:UI.pv,r:preview(a,t)}}
+ const fl=snapBoards();
  $('#eHero').innerHTML=heroBlock(op);$('#pHero').innerHTML=heroBlock(me);
  $('#eBoard').innerHTML=op.board.map(mnHTML).join('');$('#pBoard').innerHTML=me.board.map(mnHTML).join('');
+ flipBoards(fl);statBumps();
  $('#pBoard').classList.toggle('zone',zoneActive());
  renderMid();renderHand();tutHL();$('#tut').classList.toggle('peek',!!UI.sel)}
 function renderMid(){const s=SEASONS[G.season];const left=4-((Math.max(1,G.gturn)-1)%4);const me=G.p[0];const myTurn=G.cur===0&&!G.busy&&!G.over;const moves=myTurn&&hasMoves(me);
@@ -1773,7 +1800,7 @@ async function eventVisual(id,t,mine=true){if(RM)return;const te=t?(t.nodeType?t
 function flyCard(d,fromR,toEl){return new Promise(res=>{if(RM||!fromR||!toEl||!document.body.animate){return res()}const[tx,ty]=ctr(toEl);const w=fromR.width;
  const f=document.createElement('div');f.className='fly';f.style.cssText=`left:${fromR.left}px;top:${fromR.top}px;width:${w}px;--cw:${w}px`;f.innerHTML=cardHTML(d);document.body.appendChild(f);
  const dx=tx-(fromR.left+w/2),dy=ty-(fromR.top+fromR.height/2);
- const a=f.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.45) rotate(-4deg)`,opacity:.9}],{duration:330*SPEED*(SAVE.fast?.6:1)+1,easing:'cubic-bezier(.5,0,.6,1)'});
+ const lift=Math.min(80,Math.abs(dx)*.25+30);const a=f.animate([{transform:'none',opacity:1,easing:'ease-out'},{transform:`translate(${dx*.4}px,${dy*.4-lift}px) scale(.8) rotate(${dx>0?6:-6}deg)`,opacity:1,offset:.4,easing:'ease-in'},{transform:`translate(${dx}px,${dy}px) scale(.45) rotate(0deg)`,opacity:.9}],{duration:380*SPEED*(SAVE.fast?.6:1)+1});
  a.onfinish=()=>{f.remove();particles(tx,ty,['#fff6c8','#ffe27a','#9dff7a'],10,{spread:50,size:5});res()}})}
 function handRect(uid){const el=$(`[data-k="h:${uid}"] .card`);return el?el.getBoundingClientRect():null}
 let LASTHAND=null,SHOWR=null;const DRAWN=new Map();
