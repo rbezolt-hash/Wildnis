@@ -169,7 +169,7 @@ h3.sec{font-size:22px;margin:6px 0 0}
 /* Biome */
 .b-wald{--f1:#5c9852;--f2:#22462a}.b-savanne{--f1:#d58f3c;--f2:#7a4416}.b-ozean{--f1:#3190c2;--f2:#123f63}
 .b-arktis{--f1:#a9d6ef;--f2:#4a7a9f}.b-wueste{--f1:#e2b266;--f2:#8a5a26}
-.chs .act{grid-column:1/-1;margin:10px 2px 0;font-size:18px;color:#f4e3b0}.chs .act small{font-size:13px;opacity:.7;font-weight:400}.b-gebirge{--f1:#8a9aa8;--f2:#323f4a}.b-natur{--f1:#8d91ab;--f2:#3c4058}
+.chs .act{grid-column:1/-1;margin:10px 2px 0;font-size:18px;color:#f4e3b0}.chs .act small{font-size:13px;opacity:.7;font-weight:400}.b-gebirge{--f1:#8a9aa8;--f2:#323f4a}.b-urzeit{--f1:#8a9a3e;--f2:#3d3a1c}.arcseg{display:flex;margin:4px 0 8px}.arcseg button{flex:1}.b-natur{--f1:#8d91ab;--f2:#3c4058}
 
 /* Karte */
 .card{--u:calc(var(--cw)/10);font-size:var(--u);width:10em;height:14em;position:relative;border-radius:.9em;padding:.4em;display:flex;flex-direction:column;background:linear-gradient(155deg,var(--f1),var(--f2));box-shadow:0 .25em .7em #000a,inset 0 0 0 .12em #ffffff38;color:var(--ink);flex:none;text-align:left}
@@ -708,6 +708,7 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102a4a"/><stop offset=".55" stop-color="#3f7fb0"/><stop offset="1" stop-color="#d6ecf7"/></linearGradient>
 <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6ec"/><stop offset=".75" stop-color="#eef3f6"/></linearGradient>
 <linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cc"/><stop offset=".8" stop-color="#f2a860"/></linearGradient>
+<linearGradient id="gU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c98a"/><stop offset=".7" stop-color="#d9e7a6"/></linearGradient>
 <linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4566"/><stop offset=".6" stop-color="#8d8fb0"/><stop offset="1" stop-color="#f0c88e"/></linearGradient>
 <symbol id="bg-wald" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
 <rect width="100" height="70" fill="url(#gW)"/><circle cx="74" cy="20" r="10" fill="#fff8dc" opacity=".9"/>
@@ -752,6 +753,13 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 <path d="M22 18 L28 27 L24 25 L19 29Z M48 14 L55 24 L50 22 L45 26 L43 21Z M78 26 L84 34 L80 33 L75 36Z" fill="#fff"/>
 <path d="M-5 60 Q25 46 52 56 T105 52 V70H-5Z" fill="#5d7a5a"/><path d="M-5 66 Q40 58 105 66 V70H-5Z" fill="#3f5a3f"/>
 <g fill="#2f4a35"><path d="M12 58 l3 -9 l3 9z"/><path d="M17 60 l2.5 -7 l2.5 7z"/><path d="M84 58 l3 -9 l3 9z"/></g>
+</symbol>
+<symbol id="bg-urzeit" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
+<rect width="100" height="70" fill="url(#gU)"/>
+<path d="M58 46 L72 16 L76 18 L80 15 L94 46Z" fill="#7a6a58"/><path d="M72 16 L76 18 L80 15 L78 22 L74 22Z" fill="#ff8a3a"/>
+<g fill="#fff" opacity=".35"><ellipse cx="78" cy="9" rx="7" ry="3.5"/><ellipse cx="84" cy="5" rx="5" ry="2.6"/></g>
+<path d="M-5 50 Q25 40 55 48 T105 46 V70H-5Z" fill="#7c9a46"/><path d="M-5 60 Q40 52 105 60 V70H-5Z" fill="#4f6a2c"/>
+<g fill="#3d5a24"><path d="M10 56 q-6 -10 -1 -16 q2 6 3 16z"/><path d="M12 56 q4 -12 10 -14 q-4 6 -8 14z"/><path d="M86 58 q-5 -9 0 -15 q2 6 2 15z"/><path d="M88 58 q4 -10 9 -12 q-4 6 -7 12z"/></g>
 </symbol>
 <symbol id="bg-natur" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">
 <rect width="100" height="70" fill="url(#gN)"/>
@@ -831,8 +839,8 @@ textarea{width:100%;min-height:86px;border-radius:12px;background:#0008;color:va
 </section>
 <section id="s-story" class="scr panel">
  <div class="wrap" style="display:flex;flex-direction:column;flex:1;min-height:0">
- <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2>Die Reise zur Quelle</h2><span class="pill" id="storyProg"></span></header>
- <div class="scroll-y"><p class="lead">Die Große Dürre bedroht das Tal. Gewinne die Anführer der Wildnis für dich – im Revierkampf.</p><div class="chs" id="chList"></div></div>
+ <header class="bar"><button class="bk" data-back aria-label="Zurück">‹</button><h2 id="storyH">Die Reise zur Quelle</h2><span class="pill" id="storyProg"></span></header>
+ <div class="scroll-y"><div class="seg arcseg" id="arcTabs" style="display:none"></div><p class="lead" id="storyLead">Die Große Dürre bedroht das Tal. Gewinne die Anführer der Wildnis für dich – im Revierkampf.</p><div class="chs" id="chList"></div></div>
  </div>
 </section>
 
@@ -973,7 +981,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- Spielstand ---------- */
 const KEY='revier_save_v1';
-const DEF={v:1,story:0,unl:{wald:1},custom:{lead:'wald',cards:{}},sound:true,music:true,fast:false,tutDone:false,wins:0,amber:0,owDeck:'wald',ow:{started:false,map:'wald',x:4,y:11,dir:'down',beaten:{}}};
+const DEF={v:1,story:0,story2:0,unl:{wald:1},custom:{lead:'wald',cards:{}},sound:true,music:true,fast:false,tutDone:false,wins:0,amber:0,owDeck:'wald',ow:{started:false,map:'wald',x:4,y:11,dir:'down',beaten:{}}};
 const freshSave=()=>JSON.parse(JSON.stringify(DEF));
 function normSave(S){if(!Array.isArray(S.decks)||S.decks.length!==3){const old=S.custom&&S.custom.cards?S.custom:{lead:'wald',cards:{}};const had=Object.keys(old.cards||{}).length>0;
   S.decks=[{name:'Deck 1',lead:'wald',cards:{},auto:true},{name:'Deck 2',lead:old.lead||'wald',cards:had?old.cards:{},auto:false},{name:'Deck 3',lead:'wald',cards:{},auto:false}];S.dk=had?1:0}
@@ -985,6 +993,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPEED*(SAVE.fast?.55:1)));
 
 /* ---------- Symbole ---------- */
 const IC={
+ stomp:'<ellipse cx="12" cy="15.5" rx="5.2" ry="6.2"/><circle cx="5.6" cy="6.8" r="2.1"/><circle cx="10" cy="3.6" r="2.1"/><circle cx="14.6" cy="3.8" r="2.1"/><circle cx="18.6" cy="7.2" r="2.1"/>',
  claw:'<path d="M5 21c2-6 2-11 0-17 3 4 4 9 3 17zM10 21c2-6 2-12 1-18 3 5 4 11 2 18zM15 21c2-5 3-10 3-15 2 5 2 10-1 15z"/>',
  herd:'<circle cx="7" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M1 20c0-4 3-6 6-6s6 2 6 6zM11 20c0-4 3-6 6-6s6 2 6 6z"/>',
  peak:'<path d="M1.5 20.5 8.5 7l3.6 5.6L15 8.5l7.5 12z"/><path d="M8.5 7l1.8 3.2-1.8-.8-1.6 1z" fill="#fff" opacity=".7"/>',
@@ -1026,10 +1035,11 @@ const KW={
  winterfell:{n:'Winterfell',i:'flake',d:'Verliert im Winter keinen Angriff.'},
  jaeger:{n:'Jäger',i:'claw',d:'Greift es ein Tier mit weniger Angriff an, verursacht es 1 Schaden mehr.'},
  herde:{n:'Herde',i:'herd',d:'Kommt es aufs Feld, erhält es +1 Leben für jedes andere eigene Tier mit Herde (höchstens +2).'},
+ trampeln:{n:'Trampeln',i:'stomp',d:'Tötet es beim Angriff ein Tier, trifft der übrige Schaden das gegnerische Revier.'},
  seil:{n:'Seilschaft',i:'peak',d:'Kommt es aufs Feld, während du schon ein anderes Gebirgstier hast, erhält es +1/+1.'}
 };
-const BIO={wald:'Wald',savanne:'Savanne',ozean:'Ozean',arktis:'Arktis',wueste:'Wüste',gebirge:'Gebirge',natur:'Natur'};
-const ORDER=['wald','savanne','ozean','arktis','wueste','gebirge','natur'];
+const BIO={wald:'Wald',savanne:'Savanne',ozean:'Ozean',arktis:'Arktis',wueste:'Wüste',gebirge:'Gebirge',urzeit:'Urzeit',natur:'Natur'};
+const ORDER=['wald','savanne','ozean','arktis','wueste','gebirge','urzeit','natur'];
 const WEATHER={
  sturm:{n:'Sturm',ic:'🌪️',d:'Alle Tiere mit Flug erleiden 1 Schaden.',f:()=>allMins().forEach(m=>{if(m.kw.has('flug'))dmg(m,1)})},
  gewitter:{n:'Gewitter',ic:'⛈️',d:'Ein Blitz trifft ein zufälliges Tier: 2 Schaden.',f:()=>{const t=rnd(allMins().filter(m=>alive(m)&&C[m.id].type==='tier'));if(t)dmg(t,2)}},
@@ -1169,13 +1179,36 @@ E('e_polarnacht','Polarnacht','🌌','arktis',4,'Alle gegnerischen Tiere erstarr
 E('e_treibsand','Treibsand','⏳','wueste',3,'Vernichte ein Tier mit 3 oder weniger Leben.',{t:'minion',tf:t=>t.hp<=3,ai:'kill',f:(p,t)=>{t.dead=true;fx(t,'Versunken!','dmg')}},2);
 E('e_oase','Oase','🏝️','wueste',3,'Dein Revier erhält 6 Leben zurück.',{ai:'healself',f:p=>heal(p,6)});
 
+/* ---------- Urzeit (Story 2) ---------- */
+T('u_compy','Kompsognathus','🦖','urzeit',1,1,2,'rudel');
+T('u_libelle','Riesenlibelle','🦟','urzeit',1,2,1,'flug');
+P('u_farn','Baumfarn','🌿','urzeit',2,4,'waechter');
+T('u_tausend','Riesentausendfüßer','🐛','urzeit',2,2,4,'dornen');
+T('u_riesenhirsch','Riesenhirsch','🦌','urzeit',4,4,6,'herde');
+T('u_raptor','Velociraptor','🦖','urzeit',3,3,4,'rudel jaeger',{},2);
+T('u_pteranodon','Pteranodon','🦅','urzeit',3,3,3,'flug',{txt:'<b>Auftauchen:</b> 1 Schaden an ein Tier.',bc:{t:'minion',ai:'dmg',v:1,f:(p,t,s)=>dmg(t,1,s)}},2);
+T('u_terror','Terrorvogel','🦤','urzeit',4,4,5,'flink jaeger',{},2);
+T('u_hoehlenbaer','Höhlenbär','🐻','urzeit',5,5,7,'waechter winterfell',{},2);
+T('u_saebelzahn','Säbelzahnkatze','🐅','urzeit',5,5,5,'tarnung jaeger winterfell',{},3);
+T('u_anky','Ankylosaurus','🦕','urzeit',5,3,7,'panzer waechter dornen',{},3);
+T('u_mammut','Wollmammut','🦣','urzeit',6,6,7,'trampeln herde winterfell',{},3);
+T('u_deino','Urkrokodil','🐊','urzeit',6,6,5,'tarnung',{txt:'<b>Auftauchen:</b> Vernichte ein gegnerisches Tier mit höchstens 2 Angriff.',bc:{t:'enemyMinion',tf:t=>atkOf(t)<=2,ai:'kill',f:(p,t)=>{t.dead=true;fx(t,'Verschlungen!','dmg')}}},3);
+T('u_trike','Triceratops','🦕','urzeit',7,6,8,'trampeln waechter',{txt:'<b>Auftauchen:</b> 2 Schaden an alle gegnerischen Tiere mit Flink.',bc:{f:p=>foe(p).board.forEach(m=>{if(m.kw.has('flink'))dmg(m,2)})}},4);
+T('u_brachio','Brachiosaurus','🦕','urzeit',8,5,12,'waechter',{txt:'<b>Auftauchen:</b> Dein Revier erhält 5 Leben zurück, du ziehst eine Karte.',bc:{f:p=>{heal(p,5);drawN(p,1)}}},4);
+T('u_rex','Tyrannosaurus','🦖','urzeit',9,8,9,'trampeln',{txt:'<b>Auftauchen:</b> 3 Schaden an ein Tier.',bc:{t:'minion',ai:'dmg',v:3,f:(p,t,s)=>dmg(t,3,s)}},4);
+E('e_geysir','Geysir','♨️','urzeit',2,'2 Schaden an ein Tier, dein Revier erhält 2 Leben.',{t:'minion',ai:'dmg',v:2,f:(p,t)=>{dmg(t,2);heal(p,2)}});
+E('e_teer','Teergrube','🕳️','urzeit',3,'Ein gegnerisches Tier erstarrt und verliert dauerhaft 2 Angriff.',{t:'enemyMinion',ai:'freeze1',f:(p,t)=>{freeze(t);if(t.atk>0){t.atk=Math.max(0,t.atk-2);fx(t,'−2 Angriff','dmg')}}},2);
+E('e_eiszeit','Kälteeinbruch','🥶','urzeit',4,'Alle Tiere ohne Winterfell erstarren einen Zug lang – auf beiden Seiten.',{ai:'freezeall',f:()=>allMins().forEach(m=>{if(!m.kw.has('winterfell')&&C[m.id].type==='tier')freeze(m)})},3);
+E('e_vulkan','Vulkanausbruch','🌋','urzeit',6,'3 Schaden an ALLE Tiere und 2 Schaden an beide Reviere.',{ai:'aoe',aoe:{n:3,who:'all'},f:()=>{allMins().forEach(m=>dmg(m,3));G.p.forEach(p=>dmg(p,2))}},3);
+
 const DECKS={
  wald:{n:'Waldbund',lead:'wald',c:{e_brunft:2,w_fuchs:2,w_dachs:2,w_specht:2,w_wolf:2,w_keiler:2,w_uhu:2,w_hirsch:1,w_leitwolf:1,w_ursa:1,w_eiche:1,e_stein:2}},
  savanne:{n:'Savannenherde',lead:'savanne',c:{s_ameise:2,s_skorpion:2,s_zebra:1,s_pavian:2,s_gepard:2,s_mamba:1,s_geier:2,s_krokodil:2,s_giraffe:1,s_loewe:1,s_nashorn:1,s_elefant:1,e_bienen:1,e_herde:1}},
  ozean:{n:'Gezeitenschwarm',lead:'ozean',c:{o_krabbe:2,o_hering:1,o_koralle:1,o_qualle:2,o_kugelfisch:1,o_otter:2,o_kalmar:2,o_seehund:2,o_delfin:2,o_schildkroete:1,o_krake:1,o_hai:1,o_wal:1,e_flut:1}},
  arktis:{n:'Nordwind',lead:'arktis',c:{a_pinguin:2,a_hase:2,a_polarfuchs:2,a_vielfrass:1,a_polarwolf:2,a_schneeeule:2,a_rentier:2,a_walross:1,a_flechte:1,a_moschus:1,a_orca:1,a_nanuq:1,e_boe:1,e_schneesturm:1}},
  wueste:{n:'Staubsturm',lead:'wueste',c:{d_maus:2,s_skorpion:2,d_fennek:2,d_kaefer:2,d_kaktus:2,d_kamel:2,s_geier:2,d_waran:1,s_mamba:1,e_sand:1,e_hitze:1,e_stein:1,e_oase:1}},
- gebirge:{n:'Bergwacht',lead:'gebirge',c:{g_dohle:2,g_murmel:2,g_gams:2,g_salamander:1,g_schneehuhn:1,g_steinbock:2,g_edelweiss:2,g_luchs:1,g_adler:1,g_bartgeier:1,g_leopard:1,g_ardo:1,g_latsche:1,e_felssturz:1,e_gipfelsturm:1}}
+ gebirge:{n:'Bergwacht',lead:'gebirge',c:{g_dohle:2,g_murmel:2,g_gams:2,g_salamander:1,g_schneehuhn:1,g_steinbock:2,g_edelweiss:2,g_luchs:1,g_adler:1,g_bartgeier:1,g_leopard:1,g_ardo:1,g_latsche:1,e_felssturz:1,e_gipfelsturm:1}},
+ urzeit:{n:'Urzeit-Herde',lead:'urzeit',c:{u_compy:2,u_farn:1,u_tausend:2,u_raptor:2,u_pteranodon:2,u_riesenhirsch:2,u_terror:2,u_hoehlenbaer:1,u_saebelzahn:1,u_mammut:1,e_geysir:1,e_teer:1,e_vorrat:1,u_anky:1}}
 };
 const WOLF={w_wolf:2,w_leitwolf:1,w_fuchs:2,w_dachs:2,w_eichhorn:2,w_keiler:2,w_uhu:1,w_specht:2,w_igel:2,w_hirsch:1,w_pilz:1,e_vorrat:1,e_stein:1};
 const upT=(c,map)=>{const o={};for(const[id,n]of Object.entries(c)){const r=C[id]?C[id].rar:1;const t=map[r];const v=t&&t>r&&C[id+'@'+t]?id+'@'+t:id;o[v]=(o[v]||0)+n}return o};
@@ -1190,6 +1223,10 @@ const POW={
  stroemung:{n:'Strömung',cost:2,t:'friendlyMinion',ai:'buff',txt:'Ein eigenes Tier erhält +1/+1.',i:'wave',f:(p,t)=>buff(t,1,1)},
  eisdecke:{n:'Eisdecke',cost:2,t:null,txt:'Dein Revier erhält 2 Schutz.',i:'flake',f:p=>armor(p,2)},
  seil:{n:'Seilsicherung',cost:2,t:'friendlyMinion',ai:'buff',txt:'Ein eigenes Tier erhält Panzer.',i:'ring',f:(p,t)=>{t.shield=true}},
+ urinstinkt:{n:'Urinstinkt',cost:2,t:'friendlyMinion',ai:'buff',txt:'Ein eigenes Tier erhält +1/+1 und Trampeln.',i:'paw',f:(p,t)=>{buff(t,1,1);t.kw.add('trampeln')}},
+ hornstoss:{n:'Hornstoß',cost:2,t:'enemyMinion',ai:'dmg',v:2,txt:'2 Schaden an ein gegnerisches Tier.',i:'claw',f:(p,t)=>dmg(t,2)},
+ flutwelle:{n:'Flutwelle',cost:2,t:'friendlyMinion',ai:'buff',txt:'Ein eigenes Tier erhält +2 Leben.',i:'wave',f:(p,t)=>buff(t,0,2)},
+ bruellen:{n:'Brüllen',cost:2,t:'enemyMinion',ai:'freeze',txt:'Ein gegnerisches Tier erstarrt einen Zug lang.',i:'bolt',f:(p,t)=>freeze(t)},
  flimmern:{n:'Hitzeflimmern',cost:3,t:null,txt:'1 Schaden an alle gegnerischen Tiere.',i:'sun',f:p=>foe(p).board.forEach(m=>dmg(m,1))}
 };
 for(const k in POW)POW[k].key=k;
@@ -1199,7 +1236,8 @@ const LEAD={
  ozean:{name:'Tava',title:'Buckelwal',emo:'🐋',bio:'ozean',pow:'stroemung'},
  arktis:{name:'Nanuq',title:'Eisbärin',emo:'🐻‍❄️',bio:'arktis',pow:'eisdecke'},
  wueste:{name:'Die Große Dürre',title:'Naturgewalt',emo:'🏜️',bio:'wueste',pow:'flimmern'},
- gebirge:{name:'Ardo',title:'Steinbock-König',emo:'🐐',bio:'gebirge',pow:'seil'}
+ gebirge:{name:'Ardo',title:'Steinbock-König',emo:'🐐',bio:'gebirge',pow:'seil'},
+ urzeit:{name:'Runa',title:'Mammutkuh',emo:'🦣',bio:'urzeit',pow:'urinstinkt'}
 };
 const ART=new Set(["L_asha", "L_duerre", "L_feuer", "L_tava", "a_flechte", "a_hase", "a_moschus", "a_nanuq", "a_orca", "a_pinguin", "a_polarfuchs", "a_polarwolf", "a_rentier", "a_schneeeule", "a_vielfrass", "a_walross", "d_fennek", "d_kaefer", "d_kaktus", "d_kamel", "d_maus", "d_waran", "e_bergnebel", "e_beute", "e_bienen", "e_blitz", "e_boe", "e_brunft", "e_felssturz", "e_feuer", "e_flut", "e_gipfelsturm", "e_herde", "e_hetzjagd", "e_hitze", "e_hoehensonne", "e_honig", "e_lawine", "e_moos", "e_nebel", "e_oase", "e_perle", "e_polarnacht", "e_regen", "e_sand", "e_schneesturm", "e_scholle", "e_stein", "e_strudel", "e_tarn", "e_treibsand", "e_vorrat", "e_wasserloch", "g_adler", "g_ardo", "g_bartgeier", "g_dohle", "g_edelweiss", "g_gams", "g_latsche", "g_leopard", "g_luchs", "g_murmel", "g_salamander", "g_schneehuhn", "g_steinbock", "o_delfin", "o_hai", "o_hering", "o_kalmar", "o_koralle", "o_krabbe", "o_krake", "o_kugelfisch", "o_otter", "o_qualle", "o_schildkroete", "o_seehund", "o_wal", "s_ameise", "s_elefant", "s_geier", "s_gepard", "s_giraffe", "s_krokodil", "s_loewe", "s_mamba", "s_nashorn", "s_palme", "s_pavian", "s_skorpion", "s_zebra", "t_frischling", "t_gnu", "t_hase", "w_beere", "w_dachs", "w_eiche", "w_eichhorn", "w_fuchs", "w_hirsch", "w_igel", "w_keiler", "w_leitwolf", "w_pilz", "w_specht", "w_uhu", "w_ursa", "w_wolf"]);
 const pic=(img,emo,cls='')=>img&&ART.has(img)?`<img class="pic ${cls}${img.startsWith('e_')?' scene':''}" src="img/${img}.webp" alt="" draggable="false">`:`<span class="emo ${cls}">${emo}</span>`;
@@ -1215,13 +1253,13 @@ for(const id of Object.keys(C)){const b=C[id];if(b.tok)continue;for(let t=b.rar+
  C[v.id]=v}}
 const baseOf=id=>id.split('@')[0];
 const tiersOf=bid=>{const b=C[bid];const a=[];for(let t=b.rar;t<=4;t++)a.push(t===b.rar?bid:bid+'@'+t);return a};
-Object.assign(LEAD.wald,{img:'w_hirsch'});Object.assign(LEAD.savanne,{img:'L_asha'});Object.assign(LEAD.ozean,{img:'L_tava'});Object.assign(LEAD.arktis,{img:'a_nanuq'});Object.assign(LEAD.wueste,{img:'L_duerre'});Object.assign(LEAD.gebirge,{img:'g_ardo'});
+Object.assign(LEAD.wald,{img:'w_hirsch'});Object.assign(LEAD.savanne,{img:'L_asha'});Object.assign(LEAD.ozean,{img:'L_tava'});Object.assign(LEAD.arktis,{img:'a_nanuq'});Object.assign(LEAD.wueste,{img:'L_duerre'});Object.assign(LEAD.gebirge,{img:'g_ardo'});Object.assign(LEAD.urzeit,{img:'L_runa'});
 const unl=b=>b==='wald'||b==='natur'||!!SAVE.unl[b];
-const LOCKCH={savanne:5,ozean:8,arktis:10,gebirge:12,wueste:16};
+const LOCKCH={savanne:5,ozean:8,arktis:10,gebirge:12,wueste:16,urzeit:'4 der Urzeit-Story'};
 
 const SPK={otti:{n:'Ottilie',t:'Uhu',e:'🦉'},eiko:{n:'Eiko',t:'Rothirsch',e:'🦌'},rotte:{n:'Frischling',e:'🐗'},grau:{n:'Graumähne',t:'Leitwolf',e:'🐺'},asha:{n:'Asha',t:'Löwin',e:'🦁'},mila:{n:'Mila',t:'Seehund',e:'🦭'},krake:{n:'Der Alte Krake',e:'🐙'},nanuq:{n:'Nanuq',t:'Eisbärin',e:'🐻‍❄️'},duerre:{n:'Die Große Dürre',e:'🏜️'}};
 const LEFTSPK=['eiko','otti'];
-const storyAmber=ch=>ch.n===CH.length?250:30+ch.n*5;
+const storyAmber=ch=>chArc(ch)===2?(ch.n===CH2.length?300:60+ch.n*5):(ch.n===CH.length?250:30+ch.n*5);
 Object.assign(SPK,{ardo:{n:'Ardo',t:'Steinbock-König',e:'🐐'},tava:{n:'Tava',t:'Buckelwalin',e:'🐋'},herde:{n:'Zara',t:'Leitstute',e:'🦓'},feuer:{n:'Das Feuer',e:'🔥'},borst:{n:'Borstenbart',t:'Keiler',e:'🐗'},sturm:{n:'Sturmfang',t:'Polarwolf',e:'🐺'},gams:{n:'Firn',t:'Gämse',e:'🐐'},waran:{n:'Der alte Waran',e:'🦎'}});
 Object.entries({borst:'w_keiler',sturm:'a_polarwolf',gams:'g_gams',waran:'d_waran',ardo:'g_ardo',tava:'L_tava',herde:'s_zebra',feuer:'L_feuer',otti:'w_uhu',eiko:'w_hirsch',rotte:'t_frischling',grau:'w_leitwolf',asha:'L_asha',mila:'o_seehund',krake:'o_krake',nanuq:'a_nanuq',duerre:'L_duerre'}).forEach(([k,v])=>SPK[k].img=v);
 const WELPEN={w_wolf:2,w_fuchs:2,w_dachs:2,w_eichhorn:2,w_keiler:2,w_specht:2,w_igel:2,t_welpe:4,w_pilz:1,e_stein:1};
@@ -1290,6 +1328,65 @@ const CH=[
  outro:[['otti','Hörst du das Zischen? Regen auf Glut.'],['tava','Ich habe gesungen, so laut ich konnte. Und Nanuqs Nordwind hat die Wolken schwer gemacht.'],['nanuq','Hmpf. Gern geschehen.'],['grau','Selbst die Welpen sind zurück. Alle.'],['borst','Und die Quelle! Sie sprudelt! Meine Kleinen planschen schon drin!'],['asha','Die Wasserlöcher füllen sich. Meine Herden kehren heim.'],['otti','Die Wildnis kennt keine Herrscher, Eiko. Nur Gleichgewicht. Feuer und Dürre gehören dazu – aber heute hast du dafür gesorgt, dass noch jemand da ist, der den neuen Wald wachsen sieht.']]}
 ];
 const REWARD={gebirge:'Neues Deck: <b>Bergwacht</b> mit Steinbock-König Ardo. Alle Gebirgskarten mit <b>Seilschaft</b> sind freigeschaltet.',savanne:'Neues Deck: <b>Savannenherde</b> mit Asha als Anführerin. Alle Savannenkarten stehen jetzt auch für dein eigenes Deck bereit.',ozean:'Neues Deck: <b>Gezeitenschwarm</b> mit Buckelwal Tava. Alle Meereskarten sind freigeschaltet.',arktis:'Neues Deck: <b>Nordwind</b> mit Eisbärin Nanuq. Alle Arktiskarten sind freigeschaltet.',wueste:'Die Wüstenkarten und das Deck <b>Staubsturm</b> sind freigeschaltet.'};
+/* ---------- Story 2: Das Tal der Urzeit ---------- */
+Object.assign(SPK,{runa:{n:'Runa',t:'Mammutkuh',e:'🦣'},grollo:{n:'Grollo',t:'Höhlenbär',e:'🐻'},schatten:{n:'Schatten',t:'Säbelzahnkatze',e:'🐅'},libelle:{n:'Riesenlibellen',e:'🦟'},tausend:{n:'Riesentausendfüßer',e:'🐛'},fress:{n:'Fresskiefer',t:'Urkrokodil',e:'🐊'},kreisch:{n:'Kreischer',t:'Terrorvogel',e:'🦤'},ptera:{n:'Flugechse',e:'🦅'},trike:{n:'Dreihorn',t:'Triceratops',e:'🦕'},kralle:{n:'Kralle',t:'Velociraptor',e:'🦖'},spino:{n:'Segelrücken',t:'Spinosaurus',e:'🦖'},rex:{n:'Der Urkönig',t:'Tyrannosaurus',e:'🦖'},brachio:{n:'Langhals',t:'Brachiosaurus',e:'🦕'}});
+Object.entries({runa:'L_runa',grollo:'u_hoehlenbaer',schatten:'u_saebelzahn',libelle:'u_libelle',tausend:'u_tausend',fress:'u_deino',kreisch:'u_terror',ptera:'u_pteranodon',trike:'L_trike',kralle:'u_raptor',spino:'L_spino',rex:'L_rex',brachio:'u_brachio'}).forEach(([k,v])=>SPK[k].img=v);
+REWARD.urzeit='Neues Deck: <b>Urzeit-Herde</b> mit Mammutkuh Runa. Alle Urzeit-Karten sind freigeschaltet und können ab jetzt in Kartenpaketen vorkommen.';
+const U_LIB={u_libelle:4,u_compy:4,u_tausend:2,u_pteranodon:1,g_dohle:2,w_specht:2,u_farn:2,w_uhu:2,e_stein:1};
+const U_HOEHLE={u_hoehlenbaer:2,a_vielfrass:2,a_polarfuchs:2,a_hase:2,a_pinguin:2,a_walross:1,a_moschus:1,u_riesenhirsch:2,u_tausend:2,a_flechte:1,e_boe:1,e_schneesturm:1,u_compy:1};
+const U_SCHATTEN={u_saebelzahn:1,w_fuchs:2,g_luchs:2,g_schneehuhn:2,a_polarwolf:2,u_raptor:2,u_compy:2,g_leopard:1,u_tausend:2,e_bergnebel:2,u_riesenhirsch:2};
+const U_HERDE={u_mammut:1,u_riesenhirsch:3,a_moschus:2,a_rentier:2,s_zebra:2,u_compy:2,u_farn:2,u_tausend:2,u_hoehlenbaer:1,e_herde:1,e_geysir:2};
+const U_SUMPF={u_tausend:4,s_skorpion:2,g_salamander:2,d_kaefer:2,u_libelle:2,u_farn:2,e_geysir:2,e_teer:1,e_bienen:1,s_mamba:1,u_deino:1};
+const U_TEER={u_deino:2,s_krokodil:2,o_schildkroete:1,u_tausend:2,u_farn:2,o_krabbe:2,u_compy:2,e_teer:2,e_geysir:2,u_anky:1,s_geier:2};
+const U_TERROR={u_terror:3,u_raptor:2,s_gepard:2,u_compy:2,g_gams:2,w_keiler:2,s_nashorn:1,u_riesenhirsch:2,e_hetzjagd:1,u_libelle:2,u_saebelzahn:1};
+const U_PTERA={u_pteranodon:4,u_libelle:3,g_adler:2,g_bartgeier:1,w_uhu:2,a_schneeeule:2,s_geier:2,u_farn:2,e_teer:1,e_geysir:1};
+const U_TRIKE={u_trike:1,u_anky:2,u_hoehlenbaer:2,u_farn:3,w_dachs:2,w_igel:2,u_riesenhirsch:2,u_mammut:1,u_tausend:2,e_geysir:2,e_eiszeit:1};
+const U_RAPTOR={u_raptor:2,u_compy:3,w_wolf:2,a_polarwolf:2,w_leitwolf:1,s_ameise:2,u_terror:2,u_farn:2,e_geysir:1,e_hetzjagd:1,e_teer:1,u_saebelzahn:1};
+const U_SPINO={u_deino:2,s_krokodil:2,o_hai:1,o_krake:1,u_tausend:2,u_anky:1,u_pteranodon:2,e_vulkan:1,e_geysir:2,u_mammut:1,u_terror:2,u_farn:2,e_teer:1};
+const U_REX={u_rex:1,u_raptor:3,u_terror:2,u_mammut:2,u_saebelzahn:2,u_anky:1,u_trike:1,u_deino:1,u_pteranodon:2,u_hoehlenbaer:1,u_riesenhirsch:1,e_vulkan:1,e_teer:1,e_eiszeit:1};
+const CH2=[
+{n:1,arc:2,part:'Die Eishöhlen',title:'Der Riss im Fels',sub:'Ein Schwarm aus einer anderen Zeit',bio:'urzeit',foe:{name:'Riesenlibellen',emo:'🦟',img:'u_libelle',bio:'urzeit',power:'glut',hp:28,diff:'normal',deck:upT(U_LIB,{1:2})},
+ intro:[['otti','Eiko, sieh dir das an. Das Beben nach dem Gewitter hat die Nordwand gespalten.'],['eiko','Warme Luft strömt aus dem Riss. Und sie riecht nach … Farn und Schwefel.'],['borst','Da kommen Viecher raus! Libellen, so groß wie meine Frischlinge!'],['otti','Sie suchen Futter in unserem Tal. Treib sie zurück, bevor sie die Bachufer leer fressen.']],
+ outro:[['libelle','Sssss … zurück … zurück ins warme Tal …'],['otti','Hinter dem Riss liegt ein Tal, das seit Urzeiten von der Welt abgeschnitten war. Heiße Quellen halten es warm.'],['eiko','Dann gehen wir hinein. Wenn der Riss offen bleibt, kommen bald größere Tiere als Libellen.']]},
+{n:2,arc:2,part:'Die Eishöhlen',title:'Die Eishöhle',sub:'Grollo bewacht den Durchgang',bio:'urzeit',foe:{name:'Grollo',emo:'🐻',img:'u_hoehlenbaer',bio:'urzeit',power:'eisdecke',hp:24,diff:'normal',rule:'winter',deck:U_HOEHLE},
+ intro:[['otti','Der Weg führt durch die Eishöhlen am Eingang. Hier ist es kälter als im tiefsten Winter.'],['grollo','Grrr. Seit tausend Wintern schläft mein Volk hier ungestört. Und jetzt weckt mich ein Hirsch?'],['eiko','Ich will nur hindurch, Grollo. Euer Tal und unseres müssen wieder getrennt werden.'],['grollo','Dann zeig mir, dass du stark genug für das Tal der Urzeit bist.']],
+ outro:[['grollo','Hmpf. Du kämpfst wie ein Bär, Hirsch. Geh. Aber hüte dich vor den Schatten im Schnee.'],['otti','Schatten? Ich habe ein ungutes Gefühl.']]},
+{n:3,arc:2,part:'Die Eishöhlen',title:'Schatten im Schnee',sub:'Die Säbelzahnkatze jagt lautlos',bio:'urzeit',foe:{name:'Schatten',emo:'🐅',img:'u_saebelzahn',bio:'urzeit',power:'glut',hp:32,diff:'normal',rule:'daemmerung',deck:upT(U_SCHATTEN,{1:3,2:3})},
+ intro:[['otti','Eiko, still! Da, zwischen den Eiszapfen – zwei lange, weiße Zähne.'],['schatten','Ein Hirsch. Wie lange habe ich keinen Hirsch mehr gesehen …'],['eiko','Ich bin nicht deine Beute. Ich bin hier, um euer Tal zu schützen.'],['schatten','In der Dämmerung sind alle Jäger unsichtbar. Mal sehen, wer hier wen schützt.']],
+ outro:[['schatten','Du siehst mehr, als ein Hirsch sehen sollte. Gut. Runa wird mit dir reden wollen.'],['otti','Runa? Wer ist Runa?'],['schatten','Die Älteste der Mammuts. Ihre Herde zieht gerade zum Ausgang der Höhlen.']]},
+{n:4,arc:2,part:'Die Eishöhlen',title:'Die Mammutherde',sub:'Runa, die Älteste',bio:'urzeit',reward:'urzeit',foe:{name:'Runa',emo:'🦣',img:'L_runa',bio:'urzeit',power:'urinstinkt',hp:28,diff:'hard',deck:upT(U_HERDE,{1:2})},
+ intro:[['runa','Halt, kleiner Hirsch. Meine Herde zieht durch den Riss in dein Tal. Dort ist das Gras frisch.'],['eiko','Eure Herde würde unsere Wiesen in einem Sommer zertrampeln, Runa. Und dann hungern alle.'],['runa','Worte sind leicht. Die Herde folgt nur der Stärke.'],['otti','Sie meint es ernst, Eiko. Halte stand!']],
+ outro:[['runa','Du bist klein, aber dein Herz ist groß. Meine Herde bleibt im Tal der Urzeit.'],['runa','Doch der Riss lässt sich nur schließen, wenn der Urkönig es erlaubt. Ihm gehört dieses Tal.'],['eiko','Dann bring mich zu ihm.'],['runa','Ich gehe mit dir, so weit meine Beine tragen. Und ein Teil meiner Herde kämpft ab jetzt an deiner Seite.']]},
+{n:5,arc:2,part:'Der Urwald-Sumpf',title:'Der dampfende Sumpf',sub:'Etwas Langes kriecht durch die Farne',bio:'urzeit',foe:{name:'Riesentausendfüßer',emo:'🐛',img:'u_tausend',bio:'urzeit',power:'glut',hp:32,diff:'hard',rule:'schwuele',deck:upT(U_SUMPF,{1:3,2:3})},
+ intro:[['otti','Puh, diese Hitze! Hinter den Höhlen dampft ein ganzer Urwald.'],['runa','Der Sumpf der Farne. Hier wächst alles schneller – und alles beißt.'],['tausend','Klick-klack, klick-klack. Ein Hirsch in meinem Farn? Das zählt als Mittagessen.'],['eiko','Ich habe nicht vor, irgendwessen Mittagessen zu werden.']],
+ outro:[['tausend','Klick … klack … zu zäh. Viel zu zäh.'],['runa','Weiter, bevor die Sonne sinkt. Der Pfad führt an der Teergrube vorbei.']]},
+{n:6,arc:2,part:'Der Urwald-Sumpf',title:'Die Teergrube',sub:'Fresskiefer lauert im schwarzen Schlamm',bio:'urzeit',foe:{name:'Fresskiefer',emo:'🐊',img:'u_deino',bio:'urzeit',power:'stroemung',hp:34,diff:'hard',rule:'teer',deck:upT(U_TEER,{1:3,2:3,3:4})},
+ intro:[['otti','Vorsicht, Eiko! Der schwarze Boden klebt. Wer hier einsinkt, kommt nie wieder heraus.'],['fress','Hrrrm. Wer am Rand der Grube stehen bleibt, gehört mir. So war es schon immer.'],['runa','Fresskiefer ist älter als jedes Mammut. Er kennt jeden Trick.'],['eiko','Dann lerne ich heute einen neuen.']],
+ outro:[['fress','Hrrrm. Zum ersten Mal entkommt mir einer. Lauf, Hirsch. Aber hör auf das Kreischen in der Ebene.']]},
+{n:7,arc:2,part:'Der Urwald-Sumpf',title:'Lauf um dein Leben',sub:'Kreischer, der Terrorvogel',bio:'urzeit',foe:{name:'Kreischer',emo:'🦤',img:'u_terror',bio:'urzeit',power:'glut',hp:30,diff:'hard',rule:'panik',deck:upT(U_TERROR,{1:3,2:3})},
+ intro:[['kreisch','KRRAAAH! Frische Beine! Wie schnell kannst du rennen, Hirsch?'],['otti','Ein Vogel, der nicht fliegt, aber rennt wie der Wind. Und dieser Schnabel!'],['runa','Alles hier gerät in Panik, wenn Kreischer jagt. Behalte einen kühlen Kopf!']],
+ outro:[['kreisch','KRRAH … du bist schneller, als du aussiehst.'],['otti','Eiko, schau nach oben! Flugechsen. Sie fliegen alle in dieselbe Richtung.'],['runa','Sie warnen den Urkönig. Jetzt weiß er, dass wir kommen.']]},
+{n:8,arc:2,part:'Der Urwald-Sumpf',title:'Schwingen über dem Tal',sub:'Die Flugechsen-Kolonie',bio:'urzeit',foe:{name:'Flugechsen-Kolonie',emo:'🦅',img:'u_pteranodon',bio:'urzeit',power:'glut',hp:28,diff:'hard',rule:'aufwind',deck:upT(U_PTERA,{1:2})},
+ intro:[['ptera','Kreeeh! Kein Fremder betritt das Reich des Urkönigs!'],['otti','Lass mich mit ihnen reden, ich bin schließlich auch ein Vogel. – Hallo da oben!'],['ptera','Eine Eule! Klein und weich! Kreeeh!'],['otti','Gut. Reden klappt nicht. Eiko, du bist dran.']],
+ outro:[['ptera','Kreeh … Dreihorn wird euch aufhalten. Niemand kommt an Dreihorn vorbei.'],['runa','Dreihorn. Der Wächter der Ebene. Er ist alt und stur – wie ich.']]},
+{n:9,arc:2,part:'Das Reich der Urzeit',title:'Dreihorn',sub:'Der Wächter der Ebene',bio:'urzeit',boss:true,cards:{u_trike:1},foe:{name:'Dreihorn',emo:'🦕',img:'L_trike',bio:'urzeit',power:'hornstoss',hp:36,diff:'hard',deck:upT(U_TRIKE,{1:3,2:3})},
+ intro:[['trike','HALT. Bis hierhin und nicht weiter. Diese Ebene gehört dem Urkönig.'],['eiko','Ich will dem Urkönig nichts nehmen, Dreihorn. Ich will nur, dass unsere Täler getrennt bleiben.'],['trike','Das sagen alle, bevor sie sich die Hörner einrennen.'],['runa','Gegen ihn hilft nur Geduld. Lass ihn anrennen, Eiko.']],
+ outro:[['trike','Hrrmpf. Du stehst noch. Das hat lange keiner geschafft.'],['trike','Ich lasse dich durch, Hirsch. Und wenn du es wünschst, kämpfe ich an deiner Seite.'],['otti','Eiko! Hinter den Felsen – Augen. Viele Augen. Und sie bewegen sich gemeinsam.']]},
+{n:10,arc:2,part:'Das Reich der Urzeit',title:'Die Rudeljagd',sub:'Kralle und ihr Raptoren-Rudel',bio:'urzeit',foe:{name:'Kralle',emo:'🦖',img:'u_raptor',bio:'urzeit',power:'glut',hp:30,diff:'hard',rule:'rudeljagd',deck:U_RAPTOR},
+ intro:[['kralle','Tsk-tsk-tsk. Ein Hirsch, eine Eule und ein altes Mammut. Das Rudel hat Hunger.'],['eiko','Bei uns daheim gibt es auch ein Rudel. Graumähne hat mir beigebracht, wie Rudel denken.'],['kralle','Dann weißt du ja, dass wir nie allein angreifen.']],
+ outro:[['kralle','Tsk. Ihr seid zäher, als ihr ausseht. Das Rudel zieht sich zurück.'],['runa','Der Feuerberg liegt vor uns. Dahinter wohnt der Urkönig. Aber erst müssen wir an Segelrücken vorbei.']]},
+{n:11,arc:2,part:'Das Reich der Urzeit',title:'Unter dem Feuerberg',sub:'Segelrücken, der Spinosaurus',bio:'urzeit',boss:true,foe:{name:'Segelrücken',emo:'🦖',img:'L_spino',bio:'urzeit',power:'flutwelle',hp:40,diff:'hard',rule:'vulkanasche',deck:upT(U_SPINO,{1:2,2:3})},
+ intro:[['otti','Der Berg raucht! Überall fällt Asche wie grauer Schnee.'],['spino','Wer stört mich am heißen Fluss? Hier fische ich, seit der Berg zum ersten Mal Feuer spie.'],['eiko','Wir müssen zum Urkönig. Lass uns durch, Segelrücken.'],['spino','Durch meinen Fluss? Dann musst du schon schwimmen, Hirsch.']],
+ outro:[['spino','Ssss … Mein Segel brennt vor Scham. Geh. Der Urkönig erwartet dich schon.'],['runa','Weiter kann ich dich nicht begleiten, Eiko. Den letzten Weg gehst du allein.'],['otti','Nicht allein. Ich bin bei dir.']]},
+{n:12,arc:2,part:'Das Reich der Urzeit',title:'Der Urkönig',sub:'Der letzte Revierkampf der Urzeit',bio:'urzeit',boss:true,cards:{u_rex:1,u_brachio:1},foe:{name:'Der Urkönig',emo:'🦖',img:'L_rex',bio:'urzeit',power:'bruellen',hp:37,diff:'hard',rule:'beben',deck:upT(U_REX,{1:2})},
+ intro:[['rex','So. Der kleine Hirsch, der mein ganzes Tal durchquert hat.'],['eiko','Ich komme nicht als Eroberer, Urkönig. Der Riss muss sich schließen, sonst verlieren beide Täler ihr Gleichgewicht.'],['rex','Mein Volk hat Eiszeiten und Feuerberge überlebt. Warum sollte es auf einen Hirsch hören?'],['eiko','Weil auch du dein Tal schützen willst. Genau wie ich meins.'],['rex','Dann beweise es. Die Erde bebt, wenn ich kämpfe!']],
+ outro:[['rex','Hrrr … Du hast Mut, kleiner Hirsch. Mehr Mut, als ich in tausend Jahren gesehen habe.'],['rex','Langhals! Schieb die Felsen vor den Riss. Unsere Täler sollen getrennt bleiben.'],['brachio','Mmmh. Gern, mein König. Ein paar Felsen, ein bisschen Schieben … so.'],['runa','Leb wohl, Eiko. Wir werden von dir erzählen, solange es Mammuts gibt.'],['otti','Manche Welten sollen verborgen bleiben, Eiko. Aber vergessen werden wir sie nie.']]}
+];
+const ARCS={1:{list:CH,key:'story',name:'Die Reise zur Quelle',lead:'Die Große Dürre bedroht das Tal. Gewinne die Anführer der Wildnis für dich – im Revierkampf.'},2:{list:CH2,key:'story2',name:'Das Tal der Urzeit',lead:'Hinter einem Riss im Fels liegt ein Tal voller Urzeit-Tiere. Schließe den Weg wieder – mit dem Segen des Urkönigs.'}};
+const chArc=ch=>ch&&ch.arc===2?2:1;
+const arcProg=a=>SAVE[ARCS[a].key]||0;
+const arc2Open=()=>SAVE.story>=CH.length;
+let ARC=1;
 
 const TUT=[
  {txt:'Willkommen zum <b>Revierkampf</b>! Oben die Frischlings-Rotte, unten du: Eiko. Wer die <b>Lebenskraft</b> (rote Zahl) des Gegners auf 0 bringt, gewinnt.',next:1,hl:'#eHero .hero'},
@@ -1331,7 +1428,7 @@ function mApply(){if(!MUS.unlocked)return;const want=SAVE.music&&!document.hidde
 ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!MUS.unlocked){MUS.unlocked=true;mApply()}else if(SAVE.music&&MUS.want&&MUS.ch.some(c=>c.track===MUS.want&&c.el.paused))mApply()},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)MUS.ch.forEach(c=>{try{c.el.pause()}catch(e){}});else mApply()});
 function battleTrack(){if(!G||!G.cfg)return'k_wald';const cfg=G.cfg,ob=G.p&&G.p[1]&&G.p[1].bio;
- if(cfg.mode==='story'&&cfg.ch){const ch=cfg.ch;if(ch.n>=CH.length-1||ob==='natur')return'finale';if(ch.reward)return'boss'}
+ if(cfg.mode==='story'&&cfg.ch){const ch=cfg.ch,L=ARCS[chArc(ch)].list;if(ch.n>=L.length-(chArc(ch)===2?0:1)||ob==='natur')return'finale';if(ch.reward||ch.boss)return'boss'}
  else if(ob==='natur')return'finale';else if((cfg.mode==='exp'||cfg.mode==='daily')&&G.rule)return'boss';
  const k='k_'+(ob||'wald');return MTR[k]?k:'k_wald'}
 function screenTrack(id){if(id==='s-game')return G&&G.over&&G.endTrack?G.endTrack:battleTrack();if(id==='s-dlg'||id==='s-story'||(id==='s-setup'&&SETUP.mode==='story'))return'story';return'menu'}
@@ -1367,14 +1464,17 @@ function summon(p,id){if(p.board.length>=6)return null;const d=C[id];
  const m={uid:++UID,id,owner:p.idx,atk:d.atk,hp:d.hp,maxHp:d.hp,kw:new Set(d.kw),shield:d.kw.includes('panzer'),stealth:d.kw.includes('tarnung'),fresh:true,attacks:0,frozen:0,born:true};
  if(G.season===0&&d.type==='tier'){m.hp++;m.maxHp++}
  if(G.rule==='panik'&&d.type==='tier')m.kw.add('flink');
+ if(G.rule==='daemmerung'&&d.type==='tier')m.stealth=true;
+ if(G.rule==='rudeljagd'&&d.kw.includes('rudel'))m.kw.add('flink');
  if(d.kw.includes('herde')){const k=Math.min(2,p.board.filter(x=>x.kw.has('herde')).length);if(k){m.hp+=k;m.maxHp+=k}}
  if(d.kw.includes('seil')&&p.board.some(x=>C[x.id].bio==='gebirge'&&C[x.id].type==='tier')){m.atk++;m.hp++;m.maxHp++;FXQ.push({key:'m'+m.uid,txt:'+1/+1',k:'buf'})}
  p.board.push(m);if(p.idx===0&&p.board.filter(x=>C[x.id].type==='tier').length>=6&&trackable()&&!ST().full6)statEvent('full6');return m}
 function atkOf(m){const d=C[m.id];if(d.type==='pflanze')return 0;let a=m.atk;
  if(m.kw.has('rudel'))a+=G.p[m.owner].board.filter(o=>o!==m&&o.kw.has('rudel')&&alive(o)).length;
+ if(G.rule==='aufwind'&&m.kw.has('flug'))a+=1;
  if(G.season===1)a+=1;else if(G.season===3&&!m.kw.has('winterfell'))a-=1;
  return Math.max(0,a)}
-function costOf(p,c){const d=C[c.id];let k=d.cost;if(G&&d.type==='ereignis'&&G.season===2)k-=1;if(G&&G.rule==='duenneluft'&&p.idx===0&&d.cost>=5)k+=1;return Math.max(0,k)}
+function costOf(p,c){const d=C[c.id];let k=d.cost;if(G&&d.type==='ereignis'&&G.season===2)k-=1;if(G&&d.type==='ereignis'&&G.rule==='schwuele')k-=1;if(G&&G.rule==='duenneluft'&&p.idx===0&&d.cost>=5)k+=1;return Math.max(0,k)}
 function canAttack(m){return m.owner===G.cur&&C[m.id].type==='tier'&&(!m.fresh||m.kw.has('flink'))&&m.attacks<1&&!m.frozen&&atkOf(m)>0&&alive(m)}
 function attackTargets(m){const op=G.p[1-m.owner];const mins=op.board.filter(x=>alive(x)&&!x.stealth);const ta=mins.filter(x=>x.kw.has('waechter'));if(ta.length&&!m.kw.has('flug'))return ta;return[...mins,op]}
 function validTargets(p,spec,tf){if(!spec)return[];const op=foe(p);const mins=allMins().filter(m=>alive(m)&&(m.owner===p.idx||!m.stealth));let r=[];
@@ -1403,7 +1503,9 @@ async function attack(a,t){
  const ae=elOf(a),te=elOf(t);netEmit({t:'lunge',a:keyOf(a),b:keyOf(t),o:lo});
  if(ae&&te&&!RM&&ae.animate)await lunge(ae,te,lo);
  sfx('hit');
+ const thp=t.isHero?0:t.hp,tsh=!t.isHero&&!!t.shield;
  dmg(t,aa+jb,a);
+ if(!t.isHero&&!tsh&&a.kw.has('trampeln')&&aa+jb>thp&&(t.hp<=0||t.dead)){const ex=aa+jb-Math.max(0,thp);dmg(G.p[t.owner],ex,a);fx(a,'Trampeln!','buf')}
  if(!t.isHero){const back=ta+(t.kw.has('dornen')?1:0);if(back>0)dmg(a,back,t)}
  await settle();
  if(G&&a.owner===0)tutEvent('attack')}
@@ -1449,7 +1551,7 @@ async function startTurn(){
  p.maxFood=Math.min(10,p.maxFood+1);p.food=p.maxFood+(G.weather&&G.weather.k==='wind'?1:0);p.powerUsed=false;
  for(const m of p.board){m.fresh=false;m.attacks=0}
  for(const m of [...p.board]){const d=C[m.id];if(d.start&&alive(m))d.start(p,m)}
- if(p.ai&&G.rule&&RULES[G.rule].turn){RULES[G.rule].turn(p);render();await sleep(300);await settle();if(!G||G.over)return}
+ if(G.rule&&RULES[G.rule]&&RULES[G.rule].turn&&(p.ai||RULES[G.rule].both)){RULES[G.rule].turn(p);render();await sleep(300);await settle();if(!G||G.over)return}
  drawN(p,1);
  render();await settle();if(!G||G.over)return;
  if(p.ai)await aiTurn();
@@ -1488,7 +1590,7 @@ function aiEventScore(me,op,d,t){const f=d.fx;switch(f.ai){
  case'healself':return me.maxHp-me.hp>=6?7:0}return 1}
 function aiBestPlay(me,op,diff){let best=null;
  for(const c of me.hand){if(!canPlay(me,c))continue;const d=C[c.id];let score=0,tgt=null;
-  if(d.type!=='ereignis'){score=10+d.cost*2;if(d.bc&&d.bc.t){const vt=validTargets(me,d.bc.t);tgt=aiPick(me,op,vt,d.bc.ai,d.bc.v);if(tgt)score+=3}}
+  if(d.type!=='ereignis'){score=10+d.cost*2;if(d.bc&&d.bc.t){const vt=validTargets(me,d.bc.t,d.bc.tf);tgt=aiPick(me,op,vt,d.bc.ai,d.bc.v);if(tgt)score+=3}}
   else if(c.id==='e_honig'){score=me.hand.some(o=>o!==c&&costOf(me,o)===me.food+1&&(C[o.id].type==='ereignis'||me.board.length<6))?50:0}
   else{if(d.fx.t){const vt=validTargets(me,d.fx.t,d.fx.tf);tgt=aiPick(me,op,vt,d.fx.ai,d.fx.v);if(!tgt)continue}score=aiEventScore(me,op,d,tgt)}
   if(diff==='easy')score+=Math.random()*6;
@@ -1551,7 +1653,7 @@ function heroBlock(p){const enemy=p.idx===1;
  return `<div class="hinfo">${info}</div>${heroHTML(p)}<div class="hside">${side}</div>`}
 function computeTargets(){targetSet=new Set();if(!G||!UI.sel)return;const me=G.p[0];
  if(UI.sel.kind==='atk'){const m=findMin(UI.sel.uid);if(m)attackTargets(m).forEach(t=>targetSet.add(keyOf(t)))}
- else if(UI.sel.kind==='hand'){const c=me.hand.find(x=>x.uid===UI.sel.uid);if(!c){UI.sel=null;return}if(UI.sel.view)return;const dd=C[c.id];const s=needTarget(dd);if(s)validTargets(me,s,dd.type==='ereignis'?dd.fx.tf:null).forEach(t=>targetSet.add(keyOf(t)))}
+ else if(UI.sel.kind==='hand'){const c=me.hand.find(x=>x.uid===UI.sel.uid);if(!c){UI.sel=null;return}if(UI.sel.view)return;const dd=C[c.id];const s=needTarget(dd);if(s)validTargets(me,s,dd.type==='ereignis'?dd.fx.tf:(dd.bc&&dd.bc.tf)).forEach(t=>targetSet.add(keyOf(t)))}
  else if(UI.sel.kind==='pow'&&me.power)validTargets(me,me.power.t).forEach(t=>targetSet.add(keyOf(t)))}
 function hasMoves(me){return me.hand.some(c=>canPlay(me,c))||me.board.some(m=>canAttack(m)&&attackTargets(m).length)||(me.power&&!me.powerUsed&&me.food>=me.power.cost&&powerUsable(me))}
 function zoneActive(){if(!UI.sel||UI.sel.kind!=='hand'||UI.sel.view)return false;const me=G.p[0];const c=me.hand.find(x=>x.uid===UI.sel.uid);if(!c)return false;const d=C[c.id];if(d.type==='ereignis')return!d.fx.t;return me.board.length<6&&!targetSet.size}
@@ -1593,7 +1695,7 @@ function shatter(el,bio){if(RM||!el.animate||SPEED<.05){el.classList.add('dying'
    const vx=(i%2?1:-1)*(20+Math.random()*50),up=30+Math.random()*40,rot=(Math.random()-.5)*120;
    c.animate([{transform:'none',filter:'brightness(1.6) grayscale(.4)',opacity:1},{transform:`translate(${vx*.6}px,${-up}px) rotate(${rot*.4}deg)`,opacity:1,offset:.3},{transform:`translate(${vx}px,${r.height*1.1}px) rotate(${rot}deg) scale(.85)`,filter:'brightness(.6) grayscale(1)',opacity:0}],{duration:780+Math.random()*200,easing:'cubic-bezier(.3,.1,.7,1)'}).onfinish=()=>c.remove()});
   burst(el,bio,14);const[x,y]=ctr(el);particles(x,y,['#ffffffcc','#e8e8e8aa'],8,{spread:24,up:90,size:12,dur:1100})},110)}
-const BURSTC={wald:['#7fc85a','#3f8a3a','#c9a24a'],savanne:['#f2b24a','#c46a22','#e8d27a'],ozean:['#7fd3ea','#ffffff','#2f86b6'],arktis:['#ffffff','#bfe6ff','#8fc3e3'],wueste:['#e8b45c','#c97a3a','#fff0c8'],gebirge:['#e6edf2','#8d9ba8','#5b6a76'],natur:['#dddddd','#9a9a9a','#ffffff']};
+const BURSTC={wald:['#7fc85a','#3f8a3a','#c9a24a'],savanne:['#f2b24a','#c46a22','#e8d27a'],ozean:['#7fd3ea','#ffffff','#2f86b6'],arktis:['#ffffff','#bfe6ff','#8fc3e3'],wueste:['#e8b45c','#c97a3a','#fff0c8'],gebirge:['#e6edf2','#8d9ba8','#5b6a76'],urzeit:['#c9d36a','#7a8a2e','#ff9a3c'],natur:['#dddddd','#9a9a9a','#ffffff']};
 function burst(el,bio,n){if(RM)return;const r=el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const cols=BURSTC[bio]||BURSTC.wald;
  for(let i=0;i<n;i++){const s=document.createElement('div');s.className='leafp';s.style.background=rnd(cols);s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.appendChild(s);
   const ang=Math.random()*Math.PI*2,dist=40+Math.random()*(n>20?220:70);
@@ -1894,7 +1996,7 @@ function endGame(win){
  if(win&&trackable())qEvent('win',{bio:G.p[0].bio,hp:G.p[0].hp,maxHp:G.p[0].maxHp});
  let txt='',btns='';
  if(cfg.mode==='story'){const ch=cfg.ch;
-  if(win){SAVE.story=Math.max(SAVE.story,ch.n);if(ch.reward&&!SAVE.unl[ch.reward]){SAVE.unl[ch.reward]=1;addDeckToColl(ch.reward)}if(ch.n===1)SAVE.tutDone=true;const last=ch.n===CH.length,am=storyAmber(ch);SAVE.amber+=am;txt=last?`Das Feuer ist gelöscht! +${am} Bernstein und 3 Kartenpakete.`:`${esc(cfg.op.name)} erkennt deine Stärke an. +${am} Bernstein und 2 Kartenpakete.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
+  if(win){const A=ARCS[chArc(ch)];SAVE[A.key]=Math.max(SAVE[A.key]||0,ch.n);if(ch.reward&&!SAVE.unl[ch.reward]){SAVE.unl[ch.reward]=1;addDeckToColl(ch.reward)}if(ch.cards)for(const[k,n]of Object.entries(ch.cards))if(C[k])SAVE.coll[k]=Math.max(owned(k),n);if(ch.n===1&&chArc(ch)===1)SAVE.tutDone=true;const last=ch.n===A.list.length,am=storyAmber(ch);SAVE.amber+=am;txt=last?`${chArc(ch)===2?'Der Riss ist verschlossen!':'Das Feuer ist gelöscht!'} +${am} Bernstein und 3 Kartenpakete.`:`${esc(cfg.op.name)} erkennt deine Stärke an. +${am} Bernstein und 2 Kartenpakete.`;btns=`<button class="btn" data-e="outro">Weiter</button>`}
   else{txt='Die Wildnis ist hart. Versuch es noch einmal – vielleicht mit einem anderen Deck?';btns=`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="map">Zur Karte</button>`}}
  else if(cfg.mode==='tut'){if(win)SAVE.tutDone=true;txt=win?'Du kennst jetzt alle Grundlagen. Als Belohnung gibt es ein Kartenpaket!':'Kein Problem – probier es gleich nochmal.';btns=win?`<button class="btn" data-e="fpack">Paket öffnen</button>`:`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="menu">Menü</button>`}
  else if(cfg.mode==='daily'){const first=win&&SAVE.dailyDone!==today();if(first){SAVE.dailyDone=today();SAVE.amber+=30;ST().dailies++}txt=win?(first?'Herausforderung gemeistert! +30 Bernstein und ein Kartenpaket.':'Wieder geschafft! Die Belohnung gibt es einmal am Tag.'):'Die Herausforderung bleibt – versuch es nochmal.';btns=first?`<button class="btn" data-e="dpack">Paket öffnen</button>`:`<button class="btn" data-e="retry">Nochmal</button><button class="btn ghost" data-e="modes">Spielmodi</button>`}
@@ -1916,15 +2018,17 @@ $('#ov-end').addEventListener('click',async e=>{const b=e.target.closest('[data-
  if(a==='exp')return openExp();
  if(a==='expwin')return expEnd(true);
  if(a==='explose')return expEnd(false);
- if(a==='map'||a==='world')return openStory();
+ if(a==='map'||a==='world')return openStory(chArc(cfg.ch));
  if(a==='fpack'){await openPacks(1,'Belohnung');const i=await msg(`<h2>Wie geht es weiter?</h2>`,[{t:cfg.mode==='tut'?'Zur Story':'Revanche'},{t:'Menü',cls:'ghost'}]);if(i===1)return goTitle();return cfg.mode==='tut'?openStory():startBattle(cfg)}
  if(a==='story')return openStory();
  if(a==='menu')return goTitle();
  if(a==='outro'){const ch=cfg.ch;playDialog(ch.outro,ch.bio,async()=>{
-   await openPacks(ch.n===CH.length?3:2,'Belohnung');
+   const A=ARCS[chArc(ch)];await openPacks(ch.n===A.list.length?3:2,'Belohnung');
    if(ch.reward){await msg(`${pic(LEAD[ch.reward].img,LEAD[ch.reward].emo,'endemo')}<h2>Belohnung</h2><p>${REWARD[ch.reward]}</p>`,[{t:'Super'}])}
-   if(ch.n===CH.length){await msg(`<div class="endemo emo">🌧️</div><h2>Das Tal ist gerettet</h2><p>Du hast die ganze Story geschafft. Neue Herausforderungen warten unter <b>Spielmodi</b>: Expedition, Arena und jeden Tag eine neue Herausforderung.</p>`,[{t:'Zum Menü'}]);return goTitle()}
-   openStory()})}});
+   if(ch.cards){const ks=Object.keys(ch.cards).filter(k=>C[k]);await msg(`${pic(C[ks[0]].img,C[ks[0]].emo,'endemo')}<h2>Legendäre Belohnung</h2><p>${ks.map(k=>'<b>'+esc(C[k].name)+'</b>').join(' und ')} ${ks.length>1?'kämpfen':'kämpft'} ab jetzt in deiner Sammlung mit.</p>`,[{t:'Super'}])}
+   if(chArc(ch)===2&&ch.n===CH2.length){await msg(`<div class="endemo emo">🦖</div><h2>Das Tal der Urzeit ist versiegelt</h2><p>Du hast auch die zweite Story geschafft. Der Urkönig und Langhals gehören jetzt als legendäre Karten zu deiner Sammlung.</p>`,[{t:'Zum Menü'}]);return goTitle()}
+   if(chArc(ch)===1&&ch.n===CH.length){await msg(`<div class="endemo emo">🌧️</div><h2>Das Tal ist gerettet</h2><p>Du hast die ganze Story geschafft. Eine neue Geschichte wartet: <b>Das Tal der Urzeit</b>. Weitere Herausforderungen findest du unter <b>Spielmodi</b>.</p>`,[{t:'Zum Menü'}]);return goTitle()}
+   openStory(chArc(ch))})}});
 function openGameMenu(){$('#gmSound').textContent='Ton: '+(SAVE.sound?'an':'aus');$('#gmFast').textContent='Animationen: '+(SAVE.fast?'schnell':'normal');$('#ov-menu').classList.add('on')}
 $('#ov-menu').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
  if(g==='resume')$('#ov-menu').classList.remove('on');
@@ -1963,13 +2067,15 @@ function renderTitle(){applyCos();const pb=progBadge();
  $('#goProg').querySelectorAll('.nwb').forEach(x=>x.remove());if(pb)$('#goProg').insertAdjacentHTML('beforeend',`<span class="nwb">${pb}</span>`);
  $('#goProg').querySelector('small').textContent=pb?`${pb} bereit`:'Aufgaben';
  $('#resumeBtn').style.display=matchHas()?'':'none';
- const done=SAVE.story>=CH.length,ch=CH[Math.min(SAVE.story,CH.length-1)],f=ch.foe;const pct=Math.round(Math.min(SAVE.story,CH.length)/CH.length*100);
- $('#storyCard').innerHTML=`<div><div class="k">${done?'Story abgeschlossen':SAVE.story?'Story · weiterspielen':'Story · los geht’s'}</div><div class="t">${done?'Die Reise zur Quelle':esc(ch.title)}</div><div class="s">${done?'Alle 18 Kapitel geschafft – spiel sie nochmal!':`Kapitel ${ch.n} von ${CH.length} · ${esc(f.name)}`}</div></div><div class="fo">${pic(done?'w_hirsch':f.img,f.emo)}</div><span class="sgo">${'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</span><div class="sbar"><i style="width:${Math.max(3,pct)}%"></i></div>`}
-function openStory(){renderStory();show('s-story')}
-function renderStory(){$('#storyProg').textContent=`${SAVE.story}/${CH.length}`;
- $('#chList').innerHTML=CH.map(ch=>{const head=(ch.n===1||CH[ch.n-2].part!==ch.part)?`<h3 class="act">${ch.part}</h3>`:'';const done=SAVE.story>=ch.n,open=SAVE.story>=ch.n-1,next=open&&!done;
-  return head+`<button class="ch b-${ch.bio} ${done?'done':''} ${open?'':'locked'} ${next?'next':''}" data-ch="${ch.n}"><svg class="bgs"><use href="#bg-${ch.bio}"/></svg><div class="shade"></div>${pic(ch.foe.img,ch.foe.emo,"fe")}<div class="ct"><div class="k">Kapitel ${ch.n}${ch.n>1?`<span class="dif" title="Stärke">${'●'.repeat(Math.max(1,Math.ceil(ch.n*5/CH.length)))}${'○'.repeat(5-Math.max(1,Math.ceil(ch.n*5/CH.length)))}</span>`:''}</div><h3>${ch.title}</h3><div class="s">${ch.sub}</div></div><div class="st">${done?'Geschafft':open?'Bereit':'Gesperrt'}</div></button>`}).join('')}
-$('#chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const ch=CH[+b.dataset.ch-1];if(SAVE.story<ch.n-1){toast('Schließe zuerst das vorige Kapitel ab');return}sfx('click');
+ const ta=arc2Open()?2:1,TA=ARCS[ta],LL=TA.list,pr=arcProg(ta),done=pr>=LL.length,ch=LL[Math.min(pr,LL.length-1)],f=ch.foe;const pct=Math.round(Math.min(pr,LL.length)/LL.length*100);
+ $('#storyCard').innerHTML=`<div><div class="k">${done?(ta===2?'Beide Storys geschafft':'Story abgeschlossen'):ta===2?(pr?'Story 2 · weiterspielen':'Neue Story · Das Tal der Urzeit'):pr?'Story · weiterspielen':'Story · los geht’s'}</div><div class="t">${done?TA.name:esc(ch.title)}</div><div class="s">${done?`Alle ${LL.length} Kapitel geschafft – spiel sie nochmal!`:`Kapitel ${ch.n} von ${LL.length} · ${esc(f.name)}`}</div></div><div class="fo">${pic(done?'w_hirsch':f.img,f.emo)}</div><span class="sgo">${'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</span><div class="sbar"><i style="width:${Math.max(3,pct)}%"></i></div>`}
+function openStory(a){ARC=a===1||a===2?a:(arc2Open()?2:1);if(ARC===2&&!arc2Open())ARC=1;renderStory();show('s-story')}
+function renderStory(){const A=ARCS[ARC],LL=A.list,pr=arcProg(ARC);$('#storyProg').textContent=`${pr}/${LL.length}`;$('#storyH').textContent=A.name;$('#storyLead').textContent=A.lead;
+ const at=$('#arcTabs');at.style.display=arc2Open()?'':'none';at.innerHTML=[1,2].map(a=>`<button data-arc="${a}" class="${a===ARC?'on':''}">${a===1?'Story 1':'Story 2'}</button>`).join('');
+ $('#chList').innerHTML=LL.map(ch=>{const head=(ch.n===1||LL[ch.n-2].part!==ch.part)?`<h3 class="act">${ch.part}</h3>`:'';const done=pr>=ch.n,open=pr>=ch.n-1,next=open&&!done;
+  return head+`<button class="ch b-${ch.bio} ${done?'done':''} ${open?'':'locked'} ${next?'next':''}" data-ch="${ch.n}"><svg class="bgs"><use href="#bg-${ch.bio}"/></svg><div class="shade"></div>${pic(ch.foe.img,ch.foe.emo,"fe")}<div class="ct"><div class="k">Kapitel ${ch.n}${ch.n>1?`<span class="dif" title="Stärke">${'●'.repeat(Math.max(1,Math.ceil(ch.n*5/LL.length)))}${'○'.repeat(5-Math.max(1,Math.ceil(ch.n*5/LL.length)))}</span>`:''}</div><h3>${ch.title}</h3><div class="s">${ch.sub}</div></div><div class="st">${done?'Geschafft':open?'Bereit':'Gesperrt'}</div></button>`}).join('')}
+$('#arcTabs').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(!b)return;sfx('click');ARC=+b.dataset.arc;renderStory()});
+$('#chList').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const ch=ARCS[ARC].list[+b.dataset.ch-1];if(arcProg(ARC)<ch.n-1){toast('Schließe zuerst das vorige Kapitel ab');return}sfx('click');
  if(ch.tutch)playDialog(ch.intro,ch.bio,()=>startBattle(tutCfg('story',ch,!SAVE.tutDone)),ch);
  else playDialog(ch.intro,ch.bio,()=>openSetup('story',ch),ch)});
 
@@ -1983,14 +2089,14 @@ function renderSetup(){
  {const di=$('#setupInfo');if(SETUP.mode==='daily'){const d=dailyInfo();const L=LEAD[DECKS[d.bio].lead];di.style.display='';di.innerHTML=`${pic(L.img,L.emo,'mi2')}<div><b>Heute: ${esc(L.name)} (${BIO[d.bio]}) mit seltenen Karten</b><br>Sonderregel <b>${RULES[d.rule].n}</b>: ${RULES[d.rule].d}<br><small>${d.done?'✓ Heute schon geschafft – du kannst trotzdem nochmal spielen.':'Belohnung beim ersten Sieg heute: 30 Bernstein und ein Kartenpaket.'}</small></div>`}else di.style.display='none'}
  $('#myDecks').innerHTML=deckList().map(d=>tileHTML(d,SETUP.deck===d.id,'deck')).join('');
  $('#foeSec').style.display=SETUP.mode==='story'||SETUP.mode==='daily'?'none':'';
- const foes=Object.keys(DECKS).filter(b=>(b!=='wueste'||SAVE.unl.wueste)&&(b!=='gebirge'||SAVE.unl.gebirge));if(!foes.includes(SETUP.foe))SETUP.foe='savanne';
+ const foes=Object.keys(DECKS).filter(b=>(b!=='wueste'||SAVE.unl.wueste)&&(b!=='gebirge'||SAVE.unl.gebirge)&&(b!=='urzeit'||SAVE.unl.urzeit));if(!foes.includes(SETUP.foe))SETUP.foe='savanne';
  $('#foeDecks').innerHTML=foes.map(b=>tileHTML({id:b,name:DECKS[b].n,lead:LEAD[DECKS[b].lead],bio:b},SETUP.foe===b,'foe')).join('');
  $$('#diffSeg button').forEach(b=>b.classList.toggle('on',b.dataset.d===SETUP.diff))}
 $('#s-setup').addEventListener('click',e=>{const d=e.target.closest('[data-deck]'),f=e.target.closest('[data-foe]'),df=e.target.closest('[data-d]');
  if(d){const x=deckList().find(q=>q.id===d.dataset.deck);if(x&&!x.ok){toast('Dein Deck braucht genau 20 Karten');return}SETUP.deck=d.dataset.deck;SETUP.picked=true;sfx('click');renderSetup()}
  if(f){SETUP.foe=f.dataset.foe;sfx('click');renderSetup()}
  if(df){SETUP.diff=df.dataset.d;sfx('click');renderSetup()}});
-$('#setupBack').onclick=()=>{SETUP.mode==='story'?openStory():openModes()};
+$('#setupBack').onclick=()=>{SETUP.mode==='story'?openStory(chArc(SETUP.ch)):openModes()};
 function buildMine(id){if(String(id).startsWith('custom')){const dk=SAVE.decks[+id.slice(6)||0];if(!dk||!customOk(dk))return null;const L=LEAD[dk.lead]||LEAD.wald;return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(dk.cards)}}const D=DECKS[id];const L=LEAD[D.lead];return{name:L.name,emo:L.emo,img:L.img,bio:L.bio,pow:L.pow,deck:expand(D.c)}}
 $('#setupGo').onclick=()=>{sfx('click');const mine=buildMine(SETUP.deck);if(!mine)return toast('Dein Deck braucht genau 20 gesammelte Karten');let op;
  if(SETUP.mode==='daily')op=dailyOp();
@@ -2027,7 +2133,7 @@ function cardScore(v,sty='bal'){const b=C[v.base||v.id];const kw=v.kw||[];let sc
  else if(sty==='def'){sc+=(has('waechter')?.7:0)+(has('panzer')?.6:0)+(has('dornen')?.4:0)+(has('winterfell')?.2:0)+(v.cost>=5?.2:0)-(has('flink')?.2:0)}
  else if(sty==='swarm'){sc+=(v.cost<=2?.7:v.cost<=3?.35:0)+(has('rudel')||has('herde')||has('seil')?.7:0)+(v.bc&&/Rufe|herbei/.test(v.txt||'')?.6:0)-(v.cost>=5?.7:0)}
  return sc}
-const BIONM={wald:'Wald',savanne:'Savanne',ozean:'Meer',arktis:'Arktis',gebirge:'Berge',wueste:'Wüste'};
+const BIONM={wald:'Wald',savanne:'Savanne',ozean:'Meer',arktis:'Arktis',gebirge:'Berge',wueste:'Wüste',urzeit:'Urzeit'};
 function autoFill(dk){const sty=AUTOSTY[dk.style]?dk.style:'bal',S=AUTOSTY[sty];const fb=dk.bio&&BIONM[dk.bio]&&unl(dk.bio)?dk.bio:null;
  let pool=Object.values(C).filter(d=>!d.tok&&!d.base&&unl(d.bio)&&(!fb||d.bio===fb||d.bio==='natur'));const cand=[];
  for(const b of pool){let left=maxBase(b.id);const ts=tiersOf(b.id);for(let i=ts.length-1;i>=0&&left>0;i--){const v=ts[i];const k=Math.min(left,owned(v),maxCopies(C[v]));for(let j=0;j<k;j++)cand.push(C[v]);left-=k}}
@@ -2207,6 +2313,7 @@ const ACH=[
  {id:'win10',n:'Revierkenner',d:'Gewinne 10 Kämpfe.',r:50,c:s=>s.wins>=10,back:'rinde'},
  {id:'win50',n:'Revierlegende',d:'Gewinne 50 Kämpfe.',r:150,c:s=>s.wins>=50,board:'nacht'},
  {id:'akt1',n:'Halbzeit',d:'Schließe Kapitel 9 der Story ab.',r:100,c:()=>SAVE.story>=9,back:'quelle'},
+ {id:'urzeit',n:'Der Urkönig',d:'Schließe die Urzeit-Story ab.',r:200,c:()=>(SAVE.story2||0)>=CH2.length},
  {id:'akt2',n:'Feuer gelöscht',d:'Schließe die ganze Story ab.',r:200,c:()=>SAVE.story>=CH.length,back:'gold',board:'glut'},
  {id:'allbio',n:'Weltenbummler',d:'Gewinne mit Anführern aus 6 Biomen.',r:100,c:s=>Object.keys(s.bios||{}).length>=6,board:'polar'},
  {id:'flaw',n:'Unberührt',d:'Gewinne, ohne Lebenskraft zu verlieren.',r:75,c:s=>s.flaw},
@@ -2434,6 +2541,13 @@ const RULES={
  walgesang:{n:'Walgesang',d:'Zu Beginn jedes ihrer Züge erhalten Tavas Tiere +1 Leben.',turn:p=>p.board.forEach(m=>{if(C[m.id].type==='tier')buff(m,0,1)})},
  panik:{n:'Panik',d:'Alle Tiere – deine und seine – sind Flink.'},
  funkenflug:{n:'Funkenflug',d:'Zu Beginn jedes seiner Züge erleidet ein zufälliges Tier (egal auf welcher Seite) 2 Schaden.',turn:p=>{const t=rnd(allMins().filter(m=>alive(m)&&C[m.id].type!=='pflanze'));if(t)dmg(t,2)}},
+ daemmerung:{n:'Dämmerung',d:'Alle Tiere – deine und seine – kommen mit Tarnung aufs Feld.'},
+ schwuele:{n:'Schwüle',d:'Ereignisse kosten für beide Seiten 1 Nahrung weniger.'},
+ teer:{n:'Teer',both:true,d:'Zu Beginn jedes Zuges erstarrt das stärkste Tier des Spielers am Zug – bei dir und bei ihm.',turn:p=>{const t=maxBy(p.board.filter(m=>alive(m)&&C[m.id].type==='tier'&&atkOf(m)>0),atkOf);if(t)freeze(t)}},
+ aufwind:{n:'Aufwind',d:'Alle Tiere mit Flug – deine und seine – haben +1 Angriff.'},
+ rudeljagd:{n:'Rudeljagd',d:'Alle Tiere mit Rudel – deine und seine – sind Flink.'},
+ vulkanasche:{n:'Vulkanasche',both:true,d:'Zu Beginn jedes Zuges erleidet ein zufälliges Tier des Spielers am Zug 2 Schaden – bei dir und bei ihm.',turn:p=>{const t=rnd(p.board.filter(m=>alive(m)&&C[m.id].type==='tier'));if(t)dmg(t,2)}},
+ beben:{n:'Beben',both:true,d:'Zu Beginn jedes Zuges erleiden alle Tiere des Spielers am Zug 1 Schaden – bei dir und bei ihm.',turn:p=>{p.board.forEach(m=>dmg(m,1))}},
  duerre:{n:'Ausdörren',d:'Zu Beginn jedes ihrer Züge verlieren alle deine Tiere 1 Leben.',turn:p=>{foe(p).board.forEach(m=>dmg(m,1))}}
 };
 function ruleInfo(){const R=G&&G.rule&&RULES[G.rule];if(R)msg(`<h2>${R.n}</h2><p>${R.d}</p>`,[{t:'Verstanden'}])}
@@ -2489,7 +2603,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.ov.on').forEach(o=>{if(
 ART.forEach(a=>{const i=new Image();i.src=`img/${a}.webp`});
 buildTitle();buildRules();renderTitle();layout();fxResize();
 if(window.requestAnimationFrame)requestAnimationFrame(fxLoop);
-window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},MUS,rollPack,doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,renderTitle:()=>renderTitle(),entrance,legendIntro,eventScene,_t:{summon:(p,id)=>summon(p,id),playCard:(p,c,t)=>playCard(p,c,t),settle:()=>settle(),dmg:(m,n)=>dmg(m,n),allMins:()=>allMins(),attack:(a,t)=>attack(a,t),endTurn:()=>endTurn()},canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,LEAD,expand,tutCfg};
+window.REVIER={render:()=>render(),forceEnd:()=>checkEnd(),openPacks,matchResume,get SAVE(){return SAVE},startBattle,setSpeed:v=>{SPEED=v},get G(){return G},get NET(){return NET},MUS,rollPack,doAct,autoFill,customCount,customOk,buildMine,upgradeAll,eventVisual,fxVisual,renderTitle:()=>renderTitle(),entrance,legendIntro,eventScene,_t:{summon:(p,id)=>summon(p,id),playCard:(p,c,t)=>playCard(p,c,t),settle:()=>settle(),dmg:(m,n)=>dmg(m,n),allMins:()=>allMins(),attack:(a,t)=>attack(a,t),endTurn:()=>endTurn()},canPlay,needTarget,validTargets,keyOf,attackTargets,canAttack,C,DECKS,CH,CH2,ARCS,LEAD,expand,tutCfg};
 }
 </script>
 <script>
