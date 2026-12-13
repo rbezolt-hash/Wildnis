@@ -66,6 +66,7 @@ Natur-Kartenspiel ähnlich Hearthstone/Yu-Gi-Oh, **ohne Magie**: Tiere, Pflanzen
 - Daten: `C` (Karten), `KW` (Schlüsselwörter), `LEAD`, `POW`, `DECKS`, `CH`, `ART`, `RULES`, `SAVE`.
 - Bildschirme: `#s-title` (Hauptmenü, `renderTitle`), `#s-story`, `#s-deck`, `#s-game`, `#s-modes`, `#s-arena`, `#s-net`, `#s-opts` …
 - Test-Schnittstelle: `window.REVIER` (u. a. `startBattle`, `expand`, `setSpeed`, `autoFill`, `rollPack`, `_t`-Hooks).
+- **Leistung (iPhone):** Dauer-Animationen nur über `transform`/`opacity` (kein animiertes `box-shadow`, `background-position`, `filter`, keine CSS-Variablen in Verläufen). Der Hintergrund-Partikel-Canvas (`fxLoop`) läuft absichtlich mit 30 Bildern/s in einfacher Auflösung. Layout-Abfragen (`getBoundingClientRect`, `offsetLeft`) nicht bei jedem `render()`.
 - CSS-Klassennamen prüfen, bevor neue vergeben werden – viele kurze Namen (`.tile`, `.hero`, `.bar`, `.go`) sind schon belegt.
 
 ## Bilder und Musik (Werkzeuge in `revier-dev/tools/`)
