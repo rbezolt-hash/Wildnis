@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wildfang">
+<meta name="theme-color" content="#0d1a13">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Revier: Wildfang</title>
+<style>
+:root{--bg:#0d1a13;--parch:#f4ead0;--ink:#231c10;--gold:#e6b94f;--gold2:#a87a22;--f1:#5c9852;--f2:#22462a;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--parch);font-family:Georgia,"Times New Roman",serif;
+-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+.btn{background:linear-gradient(#f6d985,#d29d36);color:var(--ink);border:2px solid #5c4313;border-radius:12px;font-weight:700;padding:8px 12px;box-shadow:0 3px 0 #5c4313}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5c4313}
+.btn.g{background:linear-gradient(#86c470,#3f7a3a);color:#fff;border-color:#1d3a1c;box-shadow:0 3px 0 #1d3a1c}
+.btn:disabled{opacity:.45}
+.btn small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.hide{display:none!important}
+/* Karte: HUD */
+#hud{position:fixed;z-index:5;top:calc(var(--sat) + 8px);left:calc(var(--sal) + 8px);right:calc(var(--sar) + 8px);display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#hud>*{pointer-events:auto}
+.chip{background:rgba(13,26,19,.82);border:1px solid rgba(230,185,79,.55);border-radius:12px;padding:6px 10px;font-size:14px}
+#lead{min-width:140px}
+#lead b{font-size:15px}
+.sp{flex:1}
+.bar{height:7px;background:#3b2f1e;border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:100%;background:#5fb04c;transform-origin:left;transition:transform .4s}
+.bar.xp i{background:#4a8fd0}
+#actBtn{position:fixed;z-index:5;right:calc(var(--sar) + 18px);bottom:calc(var(--sab) + 22px);width:86px;height:86px;border-radius:50%;font-size:15px;padding:0}
+#joy{position:fixed;z-index:4;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(244,234,208,.18);border:2px solid rgba(244,234,208,.45);pointer-events:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(244,234,208,.75)}
+#toast{position:fixed;z-index:30;left:50%;bottom:calc(var(--sab) + 124px);transform:translateX(-50%);width:max-content;max-width:min(88vw,420px);background:rgba(13,26,19,.92);border:2px solid var(--gold2);border-radius:14px;padding:10px 14px;font-size:16px;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+/* Überlagerungen */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(5,12,8,.72);display:flex;align-items:center;justify-content:center;padding:calc(var(--sat) + 12px) calc(var(--sar) + 12px) calc(var(--sab) + 12px) calc(var(--sal) + 12px);box-sizing:border-box}
+.box{background:linear-gradient(#2c5533,#16301d);border:3px solid var(--gold2);border-radius:18px;padding:16px;width:min(560px,100%);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+.box h2{margin:0 0 8px;color:var(--gold);font-size:20px}
+#title .box{text-align:center;background:linear-gradient(#3d7a3f,#16301d)}
+#title h1{margin:4px 0;color:var(--gold);font-size:34px;letter-spacing:.5px;text-shadow:0 2px 0 #000}
+#title .pics{display:flex;justify-content:center;gap:4px;margin:6px 0}
+#title .pics img{width:22%;max-width:110px;aspect-ratio:1;object-fit:contain}
+#title p{line-height:1.4;margin:8px 0 14px}
+#title .btn{display:block;width:100%;margin-top:10px;font-size:18px;padding:12px}
+.mrow{display:flex;gap:10px;align-items:center;background:rgba(244,234,208,.08);border:1px solid rgba(230,185,79,.35);border-radius:12px;padding:6px 8px;margin:6px 0}
+.mrow img{width:58px;height:58px;object-fit:contain;flex:none}
+.mrow .inf{flex:1;min-width:0}
+.mrow .btn{flex:none;font-size:14px;padding:6px 10px}
+.tb{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;color:#fff;vertical-align:2px;font-family:system-ui,sans-serif}
+.inv{display:flex;flex-wrap:wrap;gap:6px}
+.dex{font-size:14px;line-height:1.35}
+.dex .mrow img.no{filter:brightness(0) opacity(.5)}
+.chain{font-size:14px;line-height:1.5;margin:4px 0 0;padding-left:18px}
+/* Kampf */
+#battle{position:fixed;inset:0;z-index:10;display:grid;grid-template-rows:1fr auto;background:linear-gradient(#a8d5ea 0%,#d6ecc8 34%,#86bd62 35%,#4c8a3b 100%);transition:opacity .35s}
+#battle.fade{opacity:0}
+#field{position:relative;overflow:hidden}
+.plat{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,#3a7431 0%,#4f8d3f 50%,rgba(79,141,63,0) 71%)}
+.plat.e{right:2%;top:33%;width:52%;height:14%}
+.plat.p{left:0;bottom:3%;width:62%;height:16%}
+.mw{position:absolute}
+.mw img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+#eW{right:8%;top:8%;width:42%;height:33%}
+#pW{left:4%;bottom:8%;width:52%;height:44%}
+.card{position:absolute;background:rgba(244,234,208,.95);color:var(--ink);border:2px solid var(--gold2);border-radius:12px;padding:6px 10px;width:44%;max-width:250px;box-sizing:border-box;box-shadow:0 3px 10px rgba(0,0,0,.3);font-size:15px}
+.card b{font-size:16px}
+.card .hpt{font-size:12px;text-align:right;font-family:system-ui,sans-serif}
+#eC{left:3%;top:calc(var(--sat) + 10px)}
+#pC{right:3%;bottom:12px}
+#panel{background:linear-gradient(#22462a,#0d1a13);border-top:3px solid var(--gold2);padding:10px calc(var(--sar) + 12px) calc(var(--sab) + 12px) calc(var(--sal) + 12px)}
+#log{min-height:46px;font-size:17px;line-height:1.3;margin-bottom:8px}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#acts .btn{min-height:52px;font-size:16px}
+#acts .wide{grid-column:span 2;min-height:40px}
+#crate{position:absolute;right:20%;top:17%;width:18%;aspect-ratio:1;box-sizing:border-box;border:4px solid #4a2c14;border-radius:6px;
+background:repeating-linear-gradient(90deg,#9a6532 0 22%,#6b4220 22% 25%);box-shadow:inset 0 0 0 4px #7a4a22;opacity:0;transform:translateY(-300%)}
+#crate::before,#crate::after{content:"";position:absolute;left:-4px;right:-4px;height:12%;background:#4a2c14;top:18%}
+#crate::after{top:auto;bottom:18%}
+#crate.drop{animation:drop .45s ease-in forwards}
+#crate.wob{opacity:1;transform:none;animation:wob .5s ease-in-out}
+#crate.ok{opacity:1;transform:none}
+#crate.burst{animation:burst .4s ease-out forwards}
+@keyframes drop{0%{opacity:1;transform:translateY(-300%)}100%{opacity:1;transform:none}}
+@keyframes wob{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes burst{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-60%) scale(1.4) rotate(20deg)}}
+.inE{animation:inE .5s ease-out}.inP{animation:inP .5s ease-out}
+@keyframes inE{from{transform:translateX(120%)}}
+@keyframes inP{from{transform:translateX(-120%)}}
+.hit{animation:hit .45s}
+@keyframes hit{0%,100%{transform:none;opacity:1}20%{transform:translateX(-8%);opacity:.3}40%{transform:translateX(7%);opacity:1}60%{transform:translateX(-4%);opacity:.4}80%{transform:translateX(2%)}}
+.lungeP{animation:lungeP .35s}.lungeE{animation:lungeE .35s}
+@keyframes lungeP{50%{transform:translate(14%,-8%)}}
+@keyframes lungeE{50%{transform:translate(-14%,8%)}}
+.faint{animation:faint .5s forwards}
+@keyframes faint{to{transform:translateY(30%);opacity:0}}
+.gone{opacity:0}
+#flash{position:fixed;inset:0;z-index:15;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:fl .5s}
+@keyframes fl{0%,100%{opacity:0}25%,60%{opacity:.9}}
+@media (orientation:landscape){
+ #battle{grid-template-rows:1fr;grid-template-columns:1fr minmax(270px,36%)}
+ #panel{border-top:0;border-left:3px solid var(--gold2);display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--sat) + 10px)}
+ #eW{top:10%;height:36%;width:36%}
+ #pW{height:46%;width:42%}
+ #pC{right:3%}
+}
+@media (orientation:landscape) and (max-height:500px){
+ #log{font-size:15px;min-height:40px}
+ #acts .btn{min-height:44px;font-size:15px}
+ #acts .wide{min-height:34px}
+ .card{font-size:13px;padding:4px 8px}.card b{font-size:14px}
+ #actBtn{width:74px;height:74px}
+}
+</style></head><body>
+<canvas id="map"></canvas>
+<div id="hud">
+ <div class="chip" id="lead"></div>
+ <div class="sp"></div>
+ <button class="btn" id="teamBtn">Team</button>
+</div>
+<div id="joy" class="hide"><div id="knob"></div></div>
+<button class="btn g" id="actBtn">Umsehen</button>
+<div id="toast"></div>
+<div id="flash"></div>
+
+<div id="battle" class="hide">
+ <div id="field">
+  <div class="plat e"></div><div class="plat p"></div>
+  <div class="mw" id="eW"><img id="eImg" alt=""></div>
+  <div class="mw" id="pW"><img id="pImg" alt=""></div>
+  <div id="crate"></div>
+  <div class="card" id="eC"></div>
+  <div class="card" id="pC"></div>
+ </div>
+ <div id="panel"><div id="log"></div><div id="acts"></div></div>
+</div>
+
+<div id="teamOv" class="ov hide"><div class="box" id="teamBox"></div></div>
+
+<div id="title" class="ov">
+ <div class="box">
+  <h1>Revier: Wildfang</h1>
+  <div class="pics"><img src="../revier/img/w_fuchs.webp" alt=""><img src="../revier/img/t_hase.webp" alt=""><img src="../revier/img/w_igel.webp" alt=""><img src="../revier/img/w_uhu.webp" alt=""></div>
+  <p>Erkunde die Lichtung. Im hohen Gras leben wilde Tiere.<br>Locke sie mit dem richtigen <b>Köder</b> an und fange sie mit einer <b>Falle</b>.</p>
+  <button class="btn g" id="contBtn">Weiter</button>
+  <button class="btn" id="newBtn">Neues Spiel</button>
+  <p style="font-size:13px;opacity:.75;margin:12px 0 0">Prototyp · Wischen = laufen, Tippen = hinlaufen</p>
+ </div>
+</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// ---------- Daten ----------
+const TY={raub:{n:'Raubtier',c:'#b3502b'},flink:{n:'Flink',c:'#b8901e'},stachel:{n:'Stacheln',c:'#6e5c3c'},greif:{n:'Greifvogel',c:'#4d76a3'}};
+// Nahrungskette: Angreifer-Typ -> Verteidiger-Typ -> Faktor
+const EFF={raub:{flink:1.5,stachel:.6},greif:{flink:1.5,stachel:1.5},stachel:{raub:1.5,greif:.6},flink:{}};
+// face: Blickrichtung des Bildes (1 = nach rechts, -1 = nach links, 0 = frontal)
+const SP={
+ fuchs:{n:'Fuchs',img:'w_fuchs',t:'raub',hp:44,atk:13,def:10,spd:12,face:-1,food:'fleisch',mv:['biss','schleichen'],rare:0,txt:'Schlauer Jäger. Jagt Hasen, beißt sich am Igel aber die Zähne aus.'},
+ hase:{n:'Feldhase',img:'t_hase',t:'flink',hp:36,atk:10,def:8,spd:16,face:1,food:'beeren',mv:['tritt','haken'],rare:0,txt:'Sehr schnell. Schlägt Haken und weicht Jägern oft aus.'},
+ igel:{n:'Igel',img:'w_igel',t:'stachel',hp:46,atk:10,def:14,spd:6,face:1,food:'wuermer',mv:['stoss','kugel'],rare:0,txt:'Seine Stacheln schützen vor Raubtieren – aber nicht vor dem Uhu.'},
+ uhu:{n:'Uhu',img:'w_uhu',t:'greif',hp:40,atk:14,def:10,spd:13,face:0,food:'fleisch',mv:['krallen','sturz'],rare:.15,txt:'Großer Greifvogel am Waldrand. Selten und schwer zu fangen.'}
+};
+const MV={
+ biss:{n:'Biss',p:40,a:.95},
+ schleichen:{n:'Anschleichen',e:'charge',d:'nächster Angriff stärker'},
+ tritt:{n:'Hasentritt',p:38,a:.95},
+ haken:{n:'Haken schlagen',e:'dodge',d:'weicht dem nächsten Angriff aus'},
+ stoss:{n:'Stachelstoß',p:36,a:.95},
+ kugel:{n:'Einrollen',e:'curl',d:'schützt und sticht zurück'},
+ krallen:{n:'Krallen',p:40,a:.95},
+ sturz:{n:'Sturzflug',p:62,a:.75}
+};
+const BAIT={beeren:'Beeren',wuermer:'Würmer',fleisch:'Fleisch'};
+const KEY='wildfang_save_v1',TEAMMAX=4;
+const IMG=s=>'../revier/img/'+SP[s].img+'.webp';
+const MAP=[
+'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+'T....,,,,,....TTT....~~~~~...T',
+'T...,,,,,,,...TT....~~~~~~~..T',
+'T...,,,,,,,.........~~~~~~~..T',
+'T....,,,,,....=====..~~~~~...T',
+'T.............=...=.......,,,T',
+'TTT...........=...=......,,,,T',
+'T.............=.H.=.....,,,,,T',
+'T..,,,,.......=...=......,,,.T',
+'T.,,,,,,......=====..........T',
+'T.,,,,,,,.......=............T',
+'T..,,,,,........=.....TTT....T',
+'T...............=....TTTT,,..T',
+'T....~~~~.......=....TT,,,,..T',
+'T...~~~~~~......=.....,,,,,..T',
+'T....~~~~...,,,,=,,,.,,,,....T',
+'T..........,,,,,=,,,,........T',
+'T...TT......,,,,=,,,.....TT..T',
+'T..TTTT.........=........TT..T',
+'T...TT..........=............T',
+'T...............=............T',
+'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT'];
+const MW=MAP[0].length,MH=MAP.length,HUT={x:16,y:7};
+const tile=(x,y)=>(x<0||y<0||x>=MW||y>=MH)?'T':MAP[y][x];
+const solid=c=>c==='T'||c==='~'||c==='H';
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+// ---------- Spielstand ----------
+const st=(m,k)=>Math.max(1,Math.floor(SP[m.s][k]*(.5+m.l*.1)));
+const maxhp=m=>st(m,'hp');
+const need=l=>8*l+10;
+function mk(s,l){const m={s,l,xp:0,hp:0};m.hp=maxhp(m);return m}
+function fresh(){return{v:1,x:16,y:8,dir:0,team:[mk('fuchs',6)],pen:[],inv:{beeren:5,wuermer:5,fleisch:5,falle:5},seen:{fuchs:1},caught:{fuchs:1},fav:{},cd:0}}
+let S=null;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.team&&d.team.length)return Object.assign(fresh(),d)}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function healAll(){for(const m of S.team.concat(S.pen))m.hp=maxhp(m)}
+// ---------- Karte zeichnen ----------
+const cv=$('map'),ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1,TS=48,off=null,dirty=true;
+function rnd(x,y,k){let h=(x*374761393+y*668265263+k*1442695041)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function drawTile(g,c,x,y){
+ const X=x*TS,Y=y*TS,s=TS,r=k=>rnd(x,y,k);
+ const grass=()=>{g.fillStyle=['#6cab4c','#6fae4f','#72b151'][Math.floor(r(1)*3)];g.fillRect(X,Y,s,s);
+  g.strokeStyle='#5a9640';g.lineWidth=s*.04;g.beginPath();
+  for(let i=0;i<3;i++){const a=X+r(10+i)*s,b=Y+r(20+i)*s;g.moveTo(a,b);g.lineTo(a+s*.04,b-s*.12)}g.stroke();
+  if(r(5)<.14){g.fillStyle=r(6)<.5?'#fff6d8':'#f2d24b';g.beginPath();g.arc(X+r(7)*s*.8+s*.1,Y+r(8)*s*.8+s*.1,s*.05,0,7);g.fill()}};
+ if(c==='.'||c==='T'||c==='H')grass();
+ if(c===','){g.fillStyle='#4c963c';g.fillRect(X,Y,s,s);g.lineWidth=s*.06;g.lineCap='round';
+  for(let i=0;i<6;i++){const a=X+(i%3)*s/3+s/6+(r(30+i)-.5)*s*.15,b=Y+(i<3?.45:.95)*s;
+   g.strokeStyle='#2c6a2a';g.beginPath();g.moveTo(a-s*.1,b-s*.3);g.lineTo(a,b);g.lineTo(a+s*.1,b-s*.32);g.moveTo(a,b);g.lineTo(a,b-s*.38);g.stroke();
+   g.strokeStyle='#86c866';g.beginPath();g.moveTo(a,b-s*.05);g.lineTo(a,b-s*.34);g.stroke()}}
+ if(c==='~'){g.fillStyle='#3d8cc0';g.fillRect(X,Y,s,s);g.strokeStyle='#8fcbea';g.lineWidth=s*.04;
+  for(let i=0;i<2;i++){const a=X+r(40+i)*s*.6,b=Y+(.3+i*.4)*s;g.beginPath();g.arc(a+s*.15,b,s*.12,Math.PI*1.1,Math.PI*1.9);g.stroke()}
+  g.fillStyle='rgba(214,236,200,.55)';const e=s*.09;
+  if(tile(x,y-1)!=='~')g.fillRect(X,Y,s,e);if(tile(x,y+1)!=='~')g.fillRect(X,Y+s-e,s,e);
+  if(tile(x-1,y)!=='~')g.fillRect(X,Y,e,s);if(tile(x+1,y)!=='~')g.fillRect(X+s-e,Y,e,s)}
+ if(c==='='){g.fillStyle='#cfae72';g.fillRect(X,Y,s,s);g.fillStyle='#b8955a';
+  for(let i=0;i<3;i++){g.beginPath();g.arc(X+r(50+i)*s,Y+r(60+i)*s,s*.04,0,7);g.fill()}}
+ if(c==='T'){g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(X+s*.5,Y+s*.86,s*.36,s*.12,0,0,7);g.fill();
+  g.fillStyle='#6b4a2b';g.fillRect(X+s*.42,Y+s*.55,s*.16,s*.32);
+  g.fillStyle='#285f2a';g.beginPath();g.arc(X+s*.5,Y+s*.42,s*.42,0,7);g.fill();
+  g.fillStyle='#3a8136';g.beginPath();g.arc(X+s*.4,Y+s*.33,s*.26,0,7);g.fill();
+  g.fillStyle='#57a24a';for(let i=0;i<3;i++){g.beginPath();g.arc(X+s*(.3+r(70+i)*.4),Y+s*(.2+r(80+i)*.35),s*.05,0,7);g.fill()}}
+}
+function drawHut(g){const s=TS,X=HUT.x*s+s/2,Yb=HUT.y*s+s*.95,w=s*1.5,h=s*.8;
+ g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(X,Yb,w*.55,s*.14,0,0,7);g.fill();
+ g.fillStyle='#9a6a3a';g.fillRect(X-w*.42,Yb-h,w*.84,h);
+ g.strokeStyle='#7a4f28';g.lineWidth=s*.04;for(let i=1;i<4;i++){g.beginPath();g.moveTo(X-w*.42,Yb-h*i/4);g.lineTo(X+w*.42,Yb-h*i/4);g.stroke()}
+ g.fillStyle='#8a3322';g.beginPath();g.moveTo(X-w*.56,Yb-h+s*.05);g.lineTo(X,Yb-h-s*.7);g.lineTo(X+w*.56,Yb-h+s*.05);g.closePath();g.fill();
+ g.fillStyle='#6a2418';g.fillRect(X-w*.56,Yb-h,w*1.12,s*.08);
+ g.fillStyle='#4a2c14';g.fillRect(X-s*.14,Yb-s*.5,s*.28,s*.5);
+ g.fillStyle='#f6d985';g.fillRect(X+w*.18,Yb-h*.72,s*.2,s*.2);g.fillRect(X-w*.18-s*.2,Yb-h*.72,s*.2,s*.2)}
+function buildMap(){off=document.createElement('canvas');off.width=MW*TS*dpr;off.height=MH*TS*dpr;
+ const g=off.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)drawTile(g,tile(x,y),x,y);drawHut(g)}
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(2,devicePixelRatio||1);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ const ts=Math.round(Math.max(36,Math.min(56,Math.min(W,H)/8.5)));
+ if(ts!==TS||!off||off.width!==MW*ts*dpr){TS=ts;buildMap()}dirty=true}
+addEventListener('resize',resize);
+// ---------- Spielfigur ----------
+const pl={fx:0,fy:0,t:1,moving:false};
+let path=[],keys={},jv={on:false,x:0,y:0},hutT=0;
+function drawPlayer(x,y){const s=TS,c=ctx,d=S.dir,walk=pl.moving?Math.sin(pl.t*Math.PI*2):0;
+ c.save();c.translate(x+s/2,y+s*.55-Math.abs(walk)*s*.04);
+ c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(0,s*.36,s*.24,s*.08,0,0,7);c.fill();
+ c.fillStyle='#3b2a1a';c.fillRect(-s*.13,s*.14+walk*s*.04,s*.1,s*.2);c.fillRect(s*.03,s*.14-walk*s*.04,s*.1,s*.2);
+ if(d!==2){c.fillStyle='#b88a4a';c.fillRect(d===1?-s*.24:d===3?s*.1:-s*.15,-s*.12,d===0?s*.3:s*.14,s*.26)}
+ c.fillStyle='#2f6a36';c.beginPath();c.roundRect?c.roundRect(-s*.17,-s*.14,s*.34,s*.32,s*.06):c.rect(-s*.17,-s*.14,s*.34,s*.32);c.fill();
+ c.fillStyle='#f0c89a';c.beginPath();c.arc(0,-s*.27,s*.15,0,7);c.fill();
+ c.fillStyle='#7a5226';c.beginPath();c.ellipse(0,-s*.33,s*.23,s*.06,0,0,7);c.fill();c.fillRect(-s*.12,-s*.47,s*.24,s*.14);
+ c.fillStyle='#231c10';
+ if(d===2){c.fillRect(-s*.07,-s*.27,s*.04,s*.05);c.fillRect(s*.03,-s*.27,s*.04,s*.05)}
+ else if(d===1)c.fillRect(s*.06,-s*.27,s*.04,s*.05);else if(d===3)c.fillRect(-s*.1,-s*.27,s*.04,s*.05);
+ c.restore();
+ if(tile(S.x,S.y)===','&&!pl.moving||pl.moving&&pl.t>.5&&tile(S.x,S.y)===','){ // Gras vor den Füßen
+  c.lineWidth=s*.06;c.lineCap='round';c.strokeStyle='#2c6a2a';c.beginPath();
+  for(let i=0;i<4;i++){const a=x+s*(.2+i*.2),b=y+s*.98;c.moveTo(a-s*.08,b-s*.22);c.lineTo(a,b);c.lineTo(a+s*.08,b-s*.24)}c.stroke()}}
+function draw(){dirty=false;
+ const fx=pl.moving?pl.fx+(S.x-pl.fx)*pl.t:S.x,fy=pl.moving?pl.fy+(S.y-pl.fy)*pl.t:S.y,px=fx*TS,py=fy*TS;
+ const mw=MW*TS,mh=MH*TS;let cx=px+TS/2-W/2,cy=py+TS/2-H/2;
+ cx=mw<=W?(mw-W)/2:Math.max(0,Math.min(mw-W,cx));cy=mh<=H?(mh-H)/2:Math.max(0,Math.min(mh-H,cy));
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1d3a1c';ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.drawImage(off,Math.round(-cx*dpr),Math.round(-cy*dpr));
+ ctx.setTransform(dpr,0,0,dpr,0,0);drawPlayer(px-cx,py-cy);}
+function inputDir(){
+ if(jv.on&&Math.hypot(jv.x,jv.y)>16)return Math.abs(jv.x)>Math.abs(jv.y)?(jv.x>0?1:3):(jv.y>0?2:0);
+ if(keys.ArrowUp||keys.w)return 0;if(keys.ArrowRight||keys.d)return 1;if(keys.ArrowDown||keys.s)return 2;if(keys.ArrowLeft||keys.a)return 3;return null}
+function tryStep(d){S.dir=d;dirty=true;const nx=S.x+DX[d],ny=S.y+DY[d],c=tile(nx,ny);
+ if(c==='H'){path=[];hut();return}
+ if(solid(c)){path=[];updAct();return}
+ pl.fx=S.x;pl.fy=S.y;S.x=nx;S.y=ny;pl.t=0;pl.moving=true}
+function arrive(){pl.moving=false;save();updAct();
+ if(tile(S.x,S.y)===','){if(S.cd>0)S.cd--;else if(Math.random()<.11){path=[];encounter()}}}
+function update(dt){
+ if(pl.moving){pl.t+=dt/170;dirty=true;if(pl.t>=1){pl.t=1;arrive()}}
+ if(!pl.moving&&!inBattle&&!paused()){const d=inputDir();if(d!==null){path=[];tryStep(d)}else if(path.length)tryStep(path.shift())}}
+const paused=()=>!$('title').classList.contains('hide')||!$('teamOv').classList.contains('hide');
+let last=0;function loop(t){const dt=Math.min(50,t-last||16);last=t;if(!inBattle)update(dt);if(dirty&&!inBattle)draw();requestAnimationFrame(loop)}
+function pathTo(tx,ty){const goalSolid=solid(tile(tx,ty)),prev=new Map(),q=[[S.x,S.y]],k=(x,y)=>x+','+y;prev.set(k(S.x,S.y),null);let end=null;
+ while(q.length){const [x,y]=q.shift();
+  if(goalSolid?Math.abs(x-tx)+Math.abs(y-ty)===1:(x===tx&&y===ty)){end=[x,y];break}
+  for(let d=0;d<4;d++){const nx=x+DX[d],ny=y+DY[d];if(solid(tile(nx,ny))||prev.has(k(nx,ny)))continue;prev.set(k(nx,ny),[x,y,d]);q.push([nx,ny])}}
+ if(!end)return;const p=[];let cur=end;while(prev.get(k(cur[0],cur[1]))){const [x,y,d]=prev.get(k(cur[0],cur[1]));p.unshift(d);cur=[x,y]}
+ if(goalSolid){const d=DX.findIndex((v,i)=>end[0]+v===tx&&end[1]+DY[i]===ty);if(tile(tx,ty)==='H')p.push(d);else if(!p.length)S.dir=d}
+ path=p;dirty=true}
+// Touch: Wischen = Joystick, kurzes Tippen = hinlaufen
+let ptr=null,p0=null;
+cv.addEventListener('pointerdown',e=>{if(ptr!==null||inBattle)return;ptr=e.pointerId;p0={x:e.clientX,y:e.clientY};jv={on:false,x:0,y:0};try{cv.setPointerCapture(ptr)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(e.pointerId!==ptr)return;let dx=e.clientX-p0.x,dy=e.clientY-p0.y;const m=Math.hypot(dx,dy);
+ if(!jv.on&&m>14){jv.on=true;path=[];const j=$('joy');j.style.left=p0.x+'px';j.style.top=p0.y+'px';j.classList.remove('hide')}
+ if(jv.on){if(m>45){dx*=45/m;dy*=45/m}jv.x=dx;jv.y=dy;$('knob').style.transform=`translate(${dx}px,${dy}px)`}});
+function pend(e){if(e.pointerId!==ptr)return;ptr=null;if(!jv.on&&e.type==='pointerup'&&!inBattle&&!paused())tapAt(p0.x,p0.y);jv.on=false;$('joy').classList.add('hide')}
+cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
+function tapAt(sx,sy){const fx=S.x*TS,fy=S.y*TS,mw=MW*TS,mh=MH*TS;let cx=fx+TS/2-W/2,cy=fy+TS/2-H/2;
+ cx=mw<=W?(mw-W)/2:Math.max(0,Math.min(mw-W,cx));cy=mh<=H?(mh-H)/2:Math.max(0,Math.min(mh-H,cy));
+ pathTo(Math.floor((sx+cx)/TS),Math.floor((sy+cy)/TS))}
+addEventListener('keydown',e=>{keys[e.key]=1;if(e.key===' '||e.key==='Enter')action()});addEventListener('keyup',e=>{keys[e.key]=0});
+// ---------- Karte: Aktionen ----------
+let toastT=0;function toast(t,ms=2600){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms)}
+const facing=()=>tile(S.x+DX[S.dir],S.y+DY[S.dir]);
+function updAct(){$('actBtn').textContent=facing()==='H'?'Rasten':tile(S.x,S.y)===','?'Pirschen':'Umsehen';hud()}
+function action(){if(inBattle||paused()||pl.moving)return;
+ if(facing()==='H')return hut();
+ if(tile(S.x,S.y)===','){if(Math.random()<.5)encounter();else toast('Du pirschst durchs Gras … nichts zu sehen.');return}
+ const near=S.x>=20&&S.y>=10&&S.y<=16;
+ toast(near?'Am Waldrand rascheln Federn. Hier jagt der Uhu.':'Im hohen Gras verstecken sich wilde Tiere. Die Hütte ist dein Rastplatz.')}
+function hut(){const n=performance.now();if(n-hutT<1500)return;hutT=n;healAll();
+ for(const k of ['beeren','wuermer','fleisch','falle'])S.inv[k]=Math.max(5,S.inv[k]);save();hud();
+ toast('Hütte: Deine Tiere haben sich ausgeruht. Köder und Fallen sind aufgefüllt.')}
+function bar(f,xp){return `<div class="bar${xp?' xp':''}"><i style="transform:scaleX(${Math.max(0,Math.min(1,f))})"></i></div>`}
+const tb=s=>`<span class="tb" style="background:${TY[SP[s].t].c}">${TY[SP[s].t].n}</span>`;
+function hud(){const m=S.team.find(m=>m.hp>0)||S.team[0];$('lead').innerHTML=`<b>${SP[m.s].n}</b> Lv ${m.l}${bar(m.hp/maxhp(m))}`}
+// ---------- Team-Fenster ----------
+function teamView(){const inv=S.inv;let h=`<h2>Dein Team</h2>`;
+ S.team.forEach((m,i)=>{h+=`<div class="mrow"><img src="${IMG(m.s)}" alt=""><div class="inf"><b>${SP[m.s].n}</b> Lv ${m.l} ${tb(m.s)}<br><small>${m.hp}/${maxhp(m)} LP</small>${bar(m.hp/maxhp(m))}${bar(m.xp/need(m.l),1)}</div>${i?`<button class="btn" data-lead="${i}">Anführen</button>`:''}</div>`});
+ if(S.pen.length){h+=`<h2 style="margin-top:12px">Gehege</h2>`;S.pen.forEach((m,i)=>{h+=`<div class="mrow"><img src="${IMG(m.s)}" alt=""><div class="inf"><b>${SP[m.s].n}</b> Lv ${m.l} ${tb(m.s)}</div><button class="btn" data-pen="${i}">Ins Team</button></div>`})}
+ h+=`<h2 style="margin-top:12px">Rucksack</h2><div class="inv"><span class="chip">Fallen ${inv.falle}</span>${Object.keys(BAIT).map(k=>`<span class="chip">${BAIT[k]} ${inv[k]}</span>`).join('')}</div>`;
+ h+=`<h2 style="margin-top:12px">Tierbuch</h2><div class="dex">`;
+ for(const s in SP){const seen=S.seen[s];h+=`<div class="mrow"><img class="${seen?'':'no'}" src="${IMG(s)}" alt=""><div class="inf">${seen?`<b>${SP[s].n}</b> ${tb(s)} ${S.caught[s]?'· gefangen':''}<br>${SP[s].txt}<br><small>Lieblingsköder: ${S.fav[s]?BAIT[SP[s].food]:'?'}</small>`:'<b>???</b><br>Noch nicht entdeckt.'}</div></div>`}
+ h+=`</div><h2 style="margin-top:12px">Nahrungskette</h2><ul class="chain"><li>Raubtier jagt Flink (stark), aber Stacheln stechen (schwach)</li><li>Greifvogel jagt Flink und Stacheln (stark)</li><li>Stacheln wehren Raubtiere ab (stark), gegen Greifvögel hilft das wenig</li><li>Flinke Tiere weichen Jägern manchmal aus</li></ul>`;
+ h+=`<button class="btn g" id="closeTeam" style="width:100%;margin-top:12px;padding:12px">Schließen</button>`;
+ $('teamBox').innerHTML=h}
+$('teamBtn').onclick=()=>{teamView();$('teamOv').classList.remove('hide')};
+$('teamBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='closeTeam'){$('teamOv').classList.add('hide');dirty=true;return}
+ if(b.dataset.lead){const i=+b.dataset.lead;S.team.unshift(S.team.splice(i,1)[0])}
+ if(b.dataset.pen){const i=+b.dataset.pen,m=S.pen.splice(i,1)[0];if(S.team.length>=TEAMMAX)S.pen.push(S.team.pop());S.team.push(m)}
+ save();hud();teamView()});
+// ---------- Kampf ----------
+let B=null,inBattle=false,SPD=1,skipFn=null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms/SPD));
+function say(t,ms=1100){$('log').textContent=t;return new Promise(r=>{const to=setTimeout(done,ms/SPD);function done(){clearTimeout(to);skipFn=null;r()}skipFn=done})}
+$('panel').addEventListener('pointerdown',()=>{if(skipFn&&B&&B.busy)skipFn()});
+const cur=()=>S.team[B.act];
+const nm=(side,m)=>(side==='e'?'Der wilde ':'Dein ')+SP[m.s].n;
+function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function setImg(side){const m=side==='e'?B.w:cur(),f=SP[m.s].face,img=$(side+'Img');img.src=IMG(m.s);
+ img.style.transform=(side==='p'?f<0:f>0)?'scaleX(-1)':'none';$(side+'W').className='mw'}
+function card(side){const m=side==='e'?B.w:cur(),mx=maxhp(m);
+ $(side+'C').innerHTML=`<b>${SP[m.s].n}</b> Lv ${m.l} ${tb(m.s)}${bar(m.hp/mx)}${side==='p'?`<div class="hpt">${m.hp}/${mx} LP</div>${bar(m.xp/need(m.l),1)}`:''}`}
+function upd(){card('e');card('p')}
+function encounter(){const east=S.x>=20&&S.y>=10&&S.y<=16;
+ const tbl=east?[['igel',.4],['hase',.2],['fuchs',.15],['uhu',.25]]:[['hase',.55],['igel',.35],['fuchs',.1]];
+ let r=Math.random(),s=tbl[0][0];for(const [k,p] of tbl){if(r<p){s=k;break}r-=p}
+ const lo=east?4:2,hi=east?7:5;startBattle(mk(s,lo+Math.floor(Math.random()*(hi-lo+1))))}
+function startBattle(w){inBattle=true;path=[];jv.on=false;$('joy').classList.add('hide');S.seen[w.s]=1;
+ if(!S.team.some(m=>m.hp>0))healAll();
+ B={w,trust:0,buf:{p:{},e:{}},act:S.team.findIndex(m=>m.hp>0),busy:true};
+ anim($('flash'),'on');
+ setTimeout(async()=>{const bt=$('battle');bt.classList.remove('hide','fade');$('crate').className='';
+  setImg('e');setImg('p');upd();$('acts').innerHTML='';anim($('eW'),'inE');anim($('pW'),'inP');
+  await say(`Ein wilder ${SP[w.s].n} taucht im Gras auf!`);await say(`Los, ${SP[cur().s].n}!`,800);menu()},260/SPD)}
+function acts(list){const a=$('acts');a.innerHTML='';
+ for(const [lab,fn,cls,dis] of list){const b=document.createElement('button');b.className='btn '+(cls||'');b.innerHTML=lab;b.disabled=!!dis;
+  b.onclick=()=>{if(!B||B.busy)return;fn()};a.appendChild(b)}}
+function menu(){B.busy=false;const P=cur();$('log').textContent=`Was soll ${SP[P.s].n} tun?`;
+ acts([['Angreifen',movesMenu,'g'],[`Falle<small>${S.inv.falle} übrig</small>`,()=>go({k:'trap'}),'',S.inv.falle<=0],
+  ['Köder',baitMenu],['Team',teamMenu,'',S.team.filter(m=>m.hp>0).length<2],['Flucht',()=>go({k:'run'}),'wide']])}
+function mulOf(a,d){return(EFF[SP[a.s].t]||{})[SP[d.s].t]||1}
+function movesMenu(){const P=cur(),mul=mulOf(P,B.w);
+ acts(SP[P.s].mv.map(k=>{const m=MV[k];return[`${m.n}<small>${m.e?m.d:mul>1?'sehr wirksam':mul<1?'kaum wirksam':'Stärke '+m.p}</small>`,()=>go({k:'mv',m:k}),m.e?'':'g']}).concat([['Zurück',menu,'wide']]))}
+function baitMenu(){acts(Object.keys(BAIT).map(k=>[`${BAIT[k]}<small>${S.inv[k]} übrig</small>`,()=>go({k:'bait',b:k}),'',S.inv[k]<=0]).concat([['Zurück',menu,'wide']]))}
+function teamMenu(){acts(S.team.map((m,i)=>[`${SP[m.s].n}<small>Lv ${m.l} · ${m.hp}/${maxhp(m)} LP</small>`,()=>go({k:'swap',i}),'',m.hp<=0||i===B.act]).concat([['Zurück',menu,'wide']]))}
+async function doMove(att,def,ak,dk,mk_){const m=MV[mk_],ab=B.buf[ak],db=B.buf[dk];
+ anim($(ak+'W'),ak==='p'?'lungeP':'lungeE');await say(`${nm(ak,att)} setzt ${m.n} ein!`,900);
+ if(m.e){ab[m.e]=1;await say(m.e==='charge'?`${SP[att.s].n} duckt sich ins Gras …`:m.e==='dodge'?`${SP[att.s].n} ist bereit, Haken zu schlagen.`:`${SP[att.s].n} rollt sich zur Stachelkugel ein.`,900);return}
+ if(Math.random()>m.a){ab.charge=0;await say('Daneben!',800);return}
+ if(db.dodge){db.dodge=0;if(Math.random()<.85){ab.charge=0;await say(`${SP[def.s].n} schlägt einen Haken und weicht aus!`);return}}
+ const at=SP[att.s].t;if(SP[def.s].t==='flink'&&(at==='raub'||at==='greif')&&Math.random()<.18){ab.charge=0;await say(`${SP[def.s].n} ist zu flink und entwischt!`);return}
+ const mul=mulOf(att,def);let d=m.p*st(att,'atk')/st(def,'def')*.2*mul*(.85+Math.random()*.15);
+ if(ab.charge){d*=1.8;ab.charge=0}
+ let refl=0;if(db.curl){db.curl=0;d*=.4;refl=Math.max(1,Math.round(st(att,'atk')*.35))}
+ d=Math.max(1,Math.round(d));def.hp=Math.max(0,def.hp-d);anim($(dk+'W'),'hit');upd();
+ if(mul>1)await say('Sehr wirksam – das ist seine Beute!',900);else if(mul<1)await say('Kaum Wirkung …',900);else await wait(500);
+ if(refl){att.hp=Math.max(0,att.hp-refl);anim($(ak+'W'),'hit');upd();await say(`Autsch! Die Stacheln stechen ${SP[att.s].n}.`,900)}}
+async function enemyTurn(){const W=B.w,ms=SP[W.s].mv;let k=ms[Math.random()<.35?1:0];if(MV[k].e&&B.buf.e[MV[k].e])k=ms[0];await doMove(W,cur(),'e','p',k)}
+async function checkEnd(){ // gibt true zurück, wenn der Kampf vorbei ist
+ if(B.w.hp<=0){anim($('eW'),'faint');await say(`${nm('e',B.w)} ist erschöpft und flieht ins Unterholz.`);await giveXP(cur(),Math.round(6*B.w.l*(1+SP[B.w.s].rare*3)));endBattle();return true}
+ if(cur().hp<=0){anim($('pW'),'faint');await say(`${SP[cur().s].n} ist erschöpft.`);
+  const i=S.team.findIndex(m=>m.hp>0);
+  if(i<0){await say('Alle deine Tiere sind erschöpft …');healAll();S.x=HUT.x;S.y=HUT.y+1;S.dir=0;pl.moving=false;endBattle('Du trägst deine Tiere zur Hütte. Dort haben sie sich erholt.');return true}
+  B.act=i;setImg('p');upd();anim($('pW'),'inP');await say(`Los, ${SP[cur().s].n}!`,800)}
+ return false}
+async function giveXP(m,g){m.xp+=g;upd();await say(`${SP[m.s].n} erhält ${g} Erfahrung.`,900);
+ while(m.xp>=need(m.l)&&m.l<30){m.xp-=need(m.l);const old=maxhp(m);m.l++;m.hp+=maxhp(m)-old;upd();await say(`${SP[m.s].n} erreicht Level ${m.l}!`)}}
+async function go(a){B.busy=true;for(const b of $('acts').children)b.disabled=true;
+ const P=cur(),Wd=B.w;
+ if(a.k==='mv'){const first=st(P,'spd')>st(Wd,'spd')||(st(P,'spd')===st(Wd,'spd')&&Math.random()<.5);
+  if(first){await doMove(P,Wd,'p','e',a.m);if(await checkEnd())return;await enemyTurn()}
+  else{await enemyTurn();if(await checkEnd())return;await doMove(cur(),Wd,'p','e',a.m)}
+  if(await checkEnd())return}
+ else if(a.k==='bait'){S.inv[a.b]--;await say(`Du wirfst ${BAIT[a.b]} ins Gras.`,900);
+  if(SP[Wd.s].food===a.b){B.trust=Math.min(3,B.trust+1);S.fav[Wd.s]=1;await say(`${nm('e',Wd)} frisst gierig und wird zutraulicher.`)}
+  else{await say(`${nm('e',Wd)} zeigt kein Interesse.`);await enemyTurn();if(await checkEnd())return}}
+ else if(a.k==='trap'){S.inv.falle--;const r=await trap();if(r)return;await enemyTurn();if(await checkEnd())return}
+ else if(a.k==='swap'){await say(`Komm zurück, ${SP[P.s].n}!`,800);B.act=a.i;B.buf.p={};setImg('p');upd();anim($('pW'),'inP');await say(`Los, ${SP[cur().s].n}!`,800);await enemyTurn();if(await checkEnd())return}
+ else if(a.k==='run'){if(Math.random()<.8){await say('Du ziehst dich leise zurück.',900);endBattle();return}
+  await say('Der Rückzug misslingt!',900);await enemyTurn();if(await checkEnd())return}
+ save();menu()}
+async function trap(){const Wd=B.w,c=$('crate'),f=Wd.hp/maxhp(Wd);
+ const ch=Math.max(.05,Math.min(.95,.12+.55*(1-f)+.12*B.trust-SP[Wd.s].rare-(Wd.l-cur().l)*.03)),ok=Math.random()<ch;
+ await say('Du stellst eine Falle auf …',700);c.className='drop';await wait(450);$('eW').classList.add('gone');
+ const n=ok?3:1+Math.floor(Math.random()*2);for(let i=0;i<n;i++){await wait(250);anim(c,'wob');await wait(500)}
+ if(ok){c.className='ok';await say(`Gefangen! ${SP[Wd.s].n} gehört jetzt zu dir.`);S.caught[Wd.s]=1;
+  const m={s:Wd.s,l:Wd.l,xp:0,hp:Wd.hp};if(S.team.length<TEAMMAX)S.team.push(m);else{S.pen.push(m);await say(`Dein Team ist voll – ${SP[Wd.s].n} kommt ins Gehege.`)}
+  await giveXP(cur(),Math.round(3*Wd.l));endBattle();return true}
+ c.className='burst';$('eW').classList.remove('gone');anim($('eW'),'hit');await say(`${nm('e',Wd)} bricht aus der Falle aus!`);return false}
+function endBattle(msg){S.cd=3;save();const bt=$('battle');bt.classList.add('fade');
+ setTimeout(()=>{bt.classList.add('hide');inBattle=false;B=null;dirty=true;updAct();if(msg)toast(msg,3500)},350/SPD)}
+// ---------- Start ----------
+let armed=false;
+function begin(s){S=s;$('title').classList.add('hide');pl.moving=false;resize();updAct();save()}
+$('contBtn').onclick=()=>begin(load());
+$('newBtn').onclick=()=>{if(load()&&!armed){armed=true;$('newBtn').textContent='Sicher? Alter Spielstand wird gelöscht';return}begin(fresh())};
+if(!load())$('contBtn').classList.add('hide');
+S=load()||fresh();resize();requestAnimationFrame(loop);
+window.WF={get S(){return S},get B(){return B},startBattle:(s,l)=>startBattle(mk(s,l)),go,setSpeed:v=>{SPD=v},begin,fresh,pathTo,get inBattle(){return inBattle}};
+</script>
+</body></html>
